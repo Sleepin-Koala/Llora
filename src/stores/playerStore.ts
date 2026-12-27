@@ -7,6 +7,8 @@ interface PlayerStoreProps {
   is_playing: boolean;
   is_finished: boolean;
   current_time: number;
+  listened_secs: number;
+  has_counted_play: boolean;
   duration: number;
   volume: number;
   queue : TrackItem[];
@@ -17,6 +19,8 @@ interface PlayerStoreProps {
   set_is_finished: (value : boolean) => void;
   toggle_is_finished: () => void;
   set_current_time: (value: number) => void;
+  add_listened_secs: (delta: number) => void;
+  set_has_counted_play: (value: boolean) => void;
   set_duration: (value: number) => void;
   set_volume: (value: number) => void;
 
@@ -37,10 +41,12 @@ export const usePlayerStore = create<PlayerStoreProps>((set) => ({
   current_track: null,
   is_playing: false,
   current_time: 0,
+  listened_secs: 0,
+  has_counted_play: false,
   is_finished : false,
   duration: 0,
   volume: initialVolume,
-  queue : [],
+  queue : [], 
   current_index : 0,
 
   
@@ -48,6 +54,8 @@ export const usePlayerStore = create<PlayerStoreProps>((set) => ({
     set({
       current_track: track,
       current_time: 0,
+      listened_secs: 0,
+      has_counted_play: false,
       duration : track.duration_secs,
       is_playing: true,
       is_finished : false
@@ -65,6 +73,12 @@ export const usePlayerStore = create<PlayerStoreProps>((set) => ({
 
   set_current_time: (value) =>
     set({ current_time: value }),
+
+  add_listened_secs: (delta) =>
+    set((state) => ({ listened_secs: state.listened_secs + delta })),
+
+  set_has_counted_play: (value) =>
+    set({ has_counted_play: value }),
 
   set_duration: (value) =>
     set({ duration: value }),

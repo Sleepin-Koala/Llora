@@ -11,3 +11,4 @@ pub use select::get_all_tracks::get_all_tracks;
 pub use select::get_musics_path::get_musics_path;
 pub use delete::delete_music::delete_music;
 pub use update::update_album::update_album;
+pub use update::increment_play_count::increment_track_play_count;

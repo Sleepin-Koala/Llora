@@ -109,3 +109,13 @@ pub fn get_player_status(state: State<'_, Mutex<AudioState>>) -> serde_json::Val
         "queue_len": audio.player.len() // Nombre de morceaux dans le Sink
     })
 }
+
+#[tauri::command]
+pub fn increment_play_count(app: tauri::AppHandle, track_id: String) -> Result<(), String> {
+    let app_data_path = crate::cache::get_app_data_path(&app)?;
+    let path_str = app_data_path
+        .to_str()
+        .ok_or_else(|| "Invalid app data path".to_string())?;
+    let conn = crate::database::create_database(path_str)?;
+    crate::database::increment_track_play_count(&conn, &track_id)
+}

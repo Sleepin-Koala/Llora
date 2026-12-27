@@ -27,6 +27,7 @@ pub fn create_database(app_data_path: &str) -> Result<Connection, String> {
             album_id TEXT,
             duration_secs INTEGER NOT NULL,
             file_path TEXT UNIQUE NOT NULL,
+            play_count INTEGER NOT NULL DEFAULT 0,
 
             FOREIGN KEY (album_id)
                 REFERENCES albums(id)
@@ -63,6 +64,12 @@ pub fn create_database(app_data_path: &str) -> Result<Connection, String> {
         &format!("{ALBUM_TABLE} \n {TRACKS_TABLE} \n {PLAYLIST_TABLE} \n {PLAYLIST_TRACKS_TABLE}"),
     )
     .map_err(|e| e.to_string())?;
+
+    // Migration for existing databases created before play_count existed
+    let _ = conn.execute(
+        "ALTER TABLE tracks ADD COLUMN play_count INTEGER NOT NULL DEFAULT 0",
+        [],
+    );
 
     Ok(conn)
 }

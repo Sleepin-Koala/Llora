@@ -53,6 +53,7 @@ pub fn run() {
             audio::commands::skip_current,
             audio::commands::get_position,
             audio::commands::get_player_status,
+            audio::commands::increment_play_count,
             #[cfg(target_os = "linux")]
             audio::mpris::command::mpris_update_metadata,
             #[cfg(target_os = "linux")]

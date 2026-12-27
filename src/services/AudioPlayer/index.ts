@@ -1,14 +1,19 @@
 import { ChangeEvent } from "react";
-import { VOLUME_KEY } from "../../stores/const";
+import { invoke } from "@tauri-apps/api/core";
+import { THRESHOLD_FOR_ONE_ADDED_SONG, VOLUME_KEY } from "../../stores/const";
 import { usePlayerStore } from "../../stores/playerStore";
 import { useSettingsStore } from "../../stores/settingsStore";
 import { TrackItem } from "../../types/Track";
 import { ajustSound } from "../../utils/ajustSound";
 import { audioPlayerBackend } from "./AudioPlayer";
+
+let lastPositionTickMs: number | null = null;
+
 const audio =  {
 
   async HandlePlay(track: TrackItem) {
   try {
+    lastPositionTickMs = Date.now();
     const playerStore = usePlayerStore.getState()
     playerStore.set_current_track(track)
     await audioPlayerBackend.play(track.file_path);
@@ -24,6 +29,7 @@ const audio =  {
     const playerStore = usePlayerStore.getState()
     playerStore.is_playing ? await audioPlayerBackend.pause() : await audioPlayerBackend.resume()
     playerStore.toggle_is_playing()
+    lastPositionTickMs = usePlayerStore.getState().is_playing ? Date.now() : null;
     
   }
   catch {
@@ -109,12 +115,39 @@ const audio =  {
 
  async  handlePostion(){
   const  p = await audioPlayerBackend.getPosition()
-  usePlayerStore.getState().set_current_time(p);
+  const store = usePlayerStore.getState();
+  store.set_current_time(p);
 
-  const current_track = usePlayerStore.getState().current_track;
+  const current_track = store.current_track;
+  if (!current_track) {
+    lastPositionTickMs = null;
+    return;
+  }
 
-  if (!current_track) return;
-  if (p >= current_track.duration_secs) usePlayerStore.getState().toggle_is_finished();
+  const now = Date.now();
+  if (store.is_playing) {
+    if (lastPositionTickMs !== null) {
+      const delta = Math.min((now - lastPositionTickMs) / 1000, 1.5);
+      store.add_listened_secs(delta);
+    }
+    lastPositionTickMs = now;
+
+
+    // check whether the time recorded is above the limit for one added song 
+    const updated = usePlayerStore.getState();
+    if (
+      !updated.has_counted_play &&
+      current_track.duration_secs > 0 &&
+      updated.listened_secs >= current_track.duration_secs * THRESHOLD_FOR_ONE_ADDED_SONG
+    ) {
+      updated.set_has_counted_play(true);
+      invoke("increment_play_count", { trackId: current_track.id }).catch(console.error);
+    }
+  } else {
+    lastPositionTickMs = null;
+  }
+
+  if (p >= current_track.duration_secs) store.toggle_is_finished();
 
 },
 

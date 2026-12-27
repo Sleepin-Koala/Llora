@@ -33,6 +33,8 @@ interface SettingsState {
   togglePlayerBarBlur: () => void;
   queueListOnClick: boolean;
   toggleQueueListOnClick: () => void;
+  allowProgressSeek: boolean;
+  toggleAllowProgressSeek: () => void;
 }
 
 export const useSettingsStore = create<SettingsState>()(
@@ -65,6 +67,9 @@ export const useSettingsStore = create<SettingsState>()(
       queueListOnClick: true,
       toggleQueueListOnClick: () =>
         set((state) => ({ queueListOnClick: !state.queueListOnClick })),
+      allowProgressSeek: true,
+      toggleAllowProgressSeek: () =>
+        set((state) => ({ allowProgressSeek: !state.allowProgressSeek })),
     }),
     {
       name: "llora-settings",
