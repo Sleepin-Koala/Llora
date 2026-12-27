@@ -3,12 +3,11 @@ import { usePlayerStore } from '../../../stores/playerStore';
 import { useSettingsStore } from '../../../stores/settingsStore';
 import { TrackRow } from './components/TrackRow';
 import { TrackTableProps } from './types/types';
-import { invoke } from '@tauri-apps/api/core';
 import { Loader2, FolderOpen, ArrowUp, ArrowDown, ArrowUpDown } from 'lucide-react';
 import { useState, useEffect, useMemo } from 'react';
-import { TrackItem } from '../../../types/Track';
 import { open } from "@tauri-apps/plugin-dialog";
 import AudioPlayer from '../../../services/AudioPlayer';
+import { DatabaseService } from '../../../services/database';
 
 type SortKey = "title" | "artist" | "album" | "duration_secs";
 type SortDirection = "asc" | "desc";
@@ -131,7 +130,7 @@ export default function LibraryView() {
     setError(null);
     setIsLoading(true);
     try {
-      const listTracks = await invoke<TrackItem[]>('scan_folder', { path: folderPath });
+      const listTracks = await DatabaseService.scanFolder(folderPath);
       updateMusics(listTracks);
     } catch (e) {
       setError(String(e));

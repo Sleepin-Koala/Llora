@@ -1,4 +1,4 @@
-import { TrackItem } from "../../../types/Track";
+import { TrackItem } from "../../../../types/Track";
 
 export interface TrackRowProps {
   track: TrackItem;
