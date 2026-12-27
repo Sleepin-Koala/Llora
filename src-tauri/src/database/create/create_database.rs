@@ -11,19 +11,31 @@ pub fn create_database(app_data_path: &str) -> Result<Connection, String> {
 
 
 
-    const ALBUM_TABLE: &str = "CREATE TABLE IF NOT EXISTS albums (
+    const ALBUM_TABLE: &str = "
+    CREATE TABLE IF NOT EXISTS albums (
             id TEXT PRIMARY KEY,
             title TEXT NOT NULL,
-            artist TEXT NOT NULL,
+            artist_id TEXT,
             release_year INTEGER,
             artwork_path TEXT,
-            UNIQUE(title, artist)
+
+            UNIQUE(title, artist_id),
+
+            FOREIGN KEY (artist_id)
+                REFERENCES artists(id)
+                ON DELETE SET NULL
+        );";
+
+
+    const ARTISTS_TABLE: &str = "CREATE TABLE IF NOT EXISTS artists (
+            id TEXT PRIMARY KEY,
+            name TEXT UNIQUE NOT NULL,
+            play_count INTEGER NOT NULL DEFAULT 0
         );";
 
     const TRACKS_TABLE: &str = "CREATE TABLE IF NOT EXISTS tracks (
             id TEXT PRIMARY KEY,
             title TEXT NOT NULL,
-            artist TEXT NOT NULL,
             album_id TEXT,
             duration_secs INTEGER NOT NULL,
             file_path TEXT UNIQUE NOT NULL,
@@ -32,6 +44,20 @@ pub fn create_database(app_data_path: &str) -> Result<Connection, String> {
             FOREIGN KEY (album_id)
                 REFERENCES albums(id)
                 ON DELETE SET NULL
+        );";
+
+    const TRACK_ARTISTS_TABLE: &str = "CREATE TABLE IF NOT EXISTS track_artists (
+            track_id TEXT NOT NULL,
+            artist_id TEXT NOT NULL,
+            PRIMARY KEY (track_id, artist_id),
+
+            FOREIGN KEY (track_id)
+                REFERENCES tracks(id)
+                ON DELETE CASCADE,
+
+            FOREIGN KEY (artist_id)
+                REFERENCES artists(id)
+                ON DELETE CASCADE
         );";
 
     const PLAYLIST_TABLE: &str = "CREATE TABLE IF NOT EXISTS playlists (
@@ -61,7 +87,7 @@ pub fn create_database(app_data_path: &str) -> Result<Connection, String> {
 
     // Création des tables
     conn.execute_batch(
-        &format!("{ALBUM_TABLE} \n {TRACKS_TABLE} \n {PLAYLIST_TABLE} \n {PLAYLIST_TRACKS_TABLE}"),
+        &format!("{ARTISTS_TABLE} \n {ALBUM_TABLE} \n {TRACKS_TABLE} \n {TRACK_ARTISTS_TABLE} \n {PLAYLIST_TABLE} \n {PLAYLIST_TRACKS_TABLE}"),
     )
     .map_err(|e| e.to_string())?;
 
