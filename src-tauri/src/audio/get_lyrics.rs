@@ -53,7 +53,6 @@ pub async fn get_lyrics(music_path: String , lyrics_type: LyricsType) -> Result<
 
     if let Some(prop) = tagged_file.read().ok() {
         let pro = prop.tags();
-        println!("{}",pro.len());
         if  lyrics_type == LyricsType::SYNCED {
             return  Ok(get_sylt(&music_path));
         }

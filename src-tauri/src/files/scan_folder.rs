@@ -42,12 +42,13 @@ pub fn load_library(path: &str, conn: &Connection, app_data_path: &Path) {
 }
 
 #[tauri::command]
-pub fn scan_folder(path: &str, app: AppHandle) -> Result<Vec<TrackItem>, String> {
+pub async fn scan_folder(path: &str, app: AppHandle) -> Result<Vec<TrackItem>, String> {
     let app_data_path = get_app_data_path(&app)?;
     let app_data_path_str = app_data_path.to_str().ok_or("path error".to_string())?;
 
     let db_exists = app_data_path.join("music.db").exists();
     let conn = create_database(app_data_path_str)?;
+    artwork::resize_existing_covers(&app_data_path);
 
     if db_exists {
         update_library(&conn, path, &app_data_path);
