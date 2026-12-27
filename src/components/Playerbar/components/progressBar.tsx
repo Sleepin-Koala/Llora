@@ -1,7 +1,7 @@
-import { ChangeEvent, InputEventHandler, useState, type CSSProperties } from "react";
+import { ChangeEvent, type CSSProperties } from "react";
 import { TrackItem } from "../../../types/Track";
 import { formatDuration } from "../../../utils/format";
-import { audioPlayerBackend } from "../../../services/AudioPlayer/AudioPlayer";
+import { useSettingsStore } from "../../../stores/settingsStore";
 import AudioPlayer from "../../../services/AudioPlayer";
 
 export interface ProgressBarProps {
@@ -27,11 +27,10 @@ export function ProgressBar({
   const timeLabelClass =
     "w-9 font-(family-name:--font-mono) text-(length:--text-2xs) tabular-nums text-(--color-text-muted) select-none";
 
-  const [plainDuration , setPlainDuration] = useState<number>(clampedTime)
-
+  const allowProgressSeek = useSettingsStore((s) => s.allowProgressSeek);
 
   async function handleChange(e : ChangeEvent<HTMLInputElement>){
-    setPlainDuration(Number(e.target.value))
+    if (!allowProgressSeek) return;
     await AudioPlayer.handleSeekPostion(e)
   }
 
@@ -58,7 +57,7 @@ export function ProgressBar({
         value={clampedTime}
         style={progressStyle}
         aria-label="Seek"
-        disabled={!currentTrack || safeDuration === 0}
+        disabled={!currentTrack || safeDuration === 0 || !allowProgressSeek }
         onChange={handleChange}
       />
 

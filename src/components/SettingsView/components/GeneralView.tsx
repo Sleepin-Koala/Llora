@@ -13,6 +13,8 @@ export function GeneralView() {
   const setFolderPath = useSettingsStore((s) => s.setMusicFolder);
   const queueListOnClick = useSettingsStore((s) => s.queueListOnClick);
   const toggleQueueListOnClick = useSettingsStore((s) => s.toggleQueueListOnClick);
+  const allowProgressSeek = useSettingsStore((s) => s.allowProgressSeek);
+  const toggleAllowProgressSeek = useSettingsStore((s) => s.toggleAllowProgressSeek);
   const [isScanning, setIsScanning] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -101,7 +103,7 @@ export function GeneralView() {
           </h2>
         </div>
 
-        <div className="rounded-(--radius-md) bg-(--color-surface) border border-(--color-border-subtle)">
+        <div className="divide-y divide-(--color-border-subtle) rounded-(--radius-md) bg-(--color-surface) border border-(--color-border-subtle)">
           <div className="flex items-center justify-between gap-(--space-4) p-(--space-4)">
             <div>
               <div className="text-(length:--text-base) font-medium text-(--color-text-primary)">
@@ -127,6 +129,36 @@ export function GeneralView() {
               <span
                 className={`block w-4 h-4 rounded-full bg-(--color-text-primary) transition-transform ${
                   queueListOnClick ? "translate-x-5" : "translate-x-0.5"
+                }`}
+              />
+            </button>
+          </div>
+
+          <div className="flex items-center justify-between gap-(--space-4) p-(--space-4)">
+            <div>
+              <div className="text-(length:--text-base) font-medium text-(--color-text-primary)">
+                Allow seeking on progress bar
+              </div>
+              <div className="text-(length:--text-xs) text-(--color-text-muted)">
+                {allowProgressSeek
+                  ? "Drag or click the progress bar to jump to any timestamp."
+                  : "Progress bar is read-only; seeking is disabled."}
+              </div>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={allowProgressSeek}
+              onClick={toggleAllowProgressSeek}
+              className={`relative w-10 h-5.5 rounded-full transition-colors cursor-pointer ${
+                allowProgressSeek
+                  ? "bg-(--color-accent)"
+                  : "bg-(--color-surface-elevated) border border-(--color-border)"
+              }`}
+            >
+              <span
+                className={`block w-4 h-4 rounded-full bg-(--color-text-primary) transition-transform ${
+                  allowProgressSeek ? "translate-x-5" : "translate-x-0.5"
                 }`}
               />
             </button>
