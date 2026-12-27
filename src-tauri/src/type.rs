@@ -21,12 +21,14 @@ pub struct TrackItem {
 
     pub title: String,
     pub artist: String,
+    pub artists: Vec<String>,
     pub album: String,
-    pub album_artist : String,
+    pub album_artist: String,
+    pub album_artist_id: Option<String>,
 
     pub duration_secs: i64,
     pub file_path: String,
-    pub artwork_path: Option<String>
+    pub artwork_path: Option<String>,
 }
 
 pub struct AudioState {
