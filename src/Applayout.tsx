@@ -5,6 +5,7 @@ import { PlayerBar } from "./components/Playerbar";
 import { usePlayerStore } from "./stores/playerStore";
 import { useEffect } from "react";
 import AudioPlayer from "./services/AudioPlayer";
+import { useSettingsStore } from "./stores/settingsStore";
 import {
   listenToMprisActions,
   updateMprisMetadata,
@@ -43,7 +44,12 @@ export function AppLayout() {
 
 
   useEffect(()=>{
-    AudioPlayer.changeVolumeTo(usePlayerStore.getState().volume)
+    AudioPlayer.changeVolumeTo(usePlayerStore.getState().volume);
+    const { playbackSpeed, rememberLastTrack, lastTrack } = useSettingsStore.getState();
+    AudioPlayer.changeSpeed(playbackSpeed);
+    if (rememberLastTrack && lastTrack && !usePlayerStore.getState().current_track) {
+      usePlayerStore.getState().restore_last_track(lastTrack);
+    }
   } , [])
 
   useEffect(() => {
@@ -59,6 +65,10 @@ export function AppLayout() {
   useEffect(() => {
     if (current_track) {
       updateMprisMetadata(current_track);
+      const { rememberLastTrack, setLastTrack } = useSettingsStore.getState();
+      if (rememberLastTrack) {
+        setLastTrack(current_track);
+      }
     }
   }, [current_track]);
 
