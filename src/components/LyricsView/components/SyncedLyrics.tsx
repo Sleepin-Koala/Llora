@@ -1,13 +1,16 @@
 import { useEffect, useRef } from "react";
 import { usePlayerStore } from "../../../stores/playerStore";
+import { useSettingsStore } from "../../../stores/settingsStore";
 import { SyncedLyricsProps } from "../types";
 
 const SCROLL_DURATION_MS = 550;
 
 export function SyncedLyrics({ data }: SyncedLyricsProps) {
   const currentPositionMs = usePlayerStore((p) => p.current_time * 1000);
+  const customColorsEnabled = useSettingsStore((s) => s.lyricsCustomColorsEnabled);
+  const lyricsColors = useSettingsStore((s) => s.lyricsColors);
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const activeLineRef = useRef<HTMLDivElement | null>(null);
+  const activeLineRef = useRef<HTMLDivElement | null>(null); // i forgot his purpose , but its for center the others lyris arround it
 
   let activeIdx = -1;
   for (let i = 0; i < data.length; i++) {
@@ -59,16 +62,25 @@ export function SyncedLyrics({ data }: SyncedLyricsProps) {
           const distance = activeIdx >= 0 ? Math.abs(index - activeIdx) : index + 1;
 
           const blurClass = isActive
-            ? "opacity-100 scale-105 text-(--color-text-primary)"
+            ? `opacity-100 scale-105 ${customColorsEnabled ? "" : "text-(--color-text-primary)"}`
             : distance <= 2
-              ? "opacity-55 scale-95 text-(--color-text-muted)"
-              : "opacity-30 scale-95 blur-[0.6px] text-(--color-text-muted)";
+              ? `opacity-55 scale-95 ${customColorsEnabled ? "" : "text-(--color-text-muted)"}`
+              : `opacity-30 scale-95 blur-[0.6px] ${customColorsEnabled ? "" : "text-(--color-text-muted)"}`;
+
+          const customColor = customColorsEnabled
+            ? isActive
+              ? lyricsColors.active
+              : distance <= 2
+                ? lyricsColors.near
+                : lyricsColors.far
+            : undefined;
 
           return (
             <div
               key={`${timestamp}-${index}`}
               ref={isActive ? activeLineRef : null}
-              className={`max-w-2xl transition-all duration-300 ease-out origin-center ${blurClass}`}
+              style={customColor ? { color: customColor } : undefined}
+              className={`max-w-2xl transition-[transform,color] ease-out origin-center ${blurClass}`}
             >
               {isEmptyBreak ? (
                 <span className="inline-flex items-center gap-2 py-1 text-(--color-accent)/80">

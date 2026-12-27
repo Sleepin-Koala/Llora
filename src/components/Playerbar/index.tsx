@@ -10,7 +10,6 @@ export interface PlayerBarProps {
   onPrevious?: () => void;
   isPlaying: boolean;
   duration: number;
-  current_time: number;
 }
 
 export function PlayerBar({
@@ -19,9 +18,9 @@ export function PlayerBar({
   onPrevious,
   isPlaying,
   duration,
-  current_time,
 }: PlayerBarProps) {
   const currentTrack = usePlayerStore((s) => s.current_track);
+  const current_time = usePlayerStore(s => s.current_time)
 
   return (
     <footer

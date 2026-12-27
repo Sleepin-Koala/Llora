@@ -3,22 +3,25 @@ import { getCoreStore } from "./stores/core";
 import { Sidebar } from "./components/Sidebar";
 import { TopBar } from "./components/Topbar";
 import { PlayerBar } from "./components/Playerbar";
-import { changeVolumeTo, HandleNext, handlePostion, HandlePrevious, HandleTogglePlay } from "./services/handlers";
 import { usePlayerStore } from "./stores/playerStore";
 import { useEffect } from "react";
-import { VOLUME_KEY } from "./stores/const";
+import AudioPlayer from "./services/AudioPlayer";
+
 
 export function AppLayout() {
   const theme = getCoreStore(p => p.theme);
-  const AudioStore = usePlayerStore();
+  const music_playing = usePlayerStore(p=>p.is_playing)
+  const music_current_index = usePlayerStore(p=>p.current_index)
+  const music_queue = usePlayerStore(p=>p.queue)
+  const music_duration = usePlayerStore(p=>p.duration)
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
 
   function handlePlaying(){
-      if (!AudioStore.is_playing && AudioStore.current_index + 1 < AudioStore.queue.length) {
-        HandleNext()
+      if (!music_playing && music_current_index + 1 < music_queue.length) {
+        AudioPlayer.HandleNext()
       }
   }
 
@@ -26,12 +29,12 @@ export function AppLayout() {
 
   useEffect(()=> {
     handlePlaying();
-    let id = setInterval(handlePostion, 500);
+    let id = setInterval(AudioPlayer.handlePostion, 500);
     return ()=>clearInterval(id)
-  } , [AudioStore.is_playing])
+  } , [music_playing])
 
   useEffect(()=>{
-    changeVolumeTo(Number(localStorage.getItem(VOLUME_KEY)))
+    AudioPlayer.changeVolumeTo(usePlayerStore.getState().volume)
   } , [])
 
   useEffect(() => {
@@ -49,13 +52,13 @@ export function AppLayout() {
       if (e.code === "Space" || e.key === "MediaPlayPause") {
         if (!usePlayerStore.getState().current_track) return;
         e.preventDefault();
-        HandleTogglePlay();
+        AudioPlayer.HandleTogglePlay();
       } else if (e.key === "ArrowRight" || e.key === "MediaTrackNext") {
         e.preventDefault();
-        HandleNext();
+        AudioPlayer.HandleNext();
       } else if (e.key === "ArrowLeft" || e.key === "MediaTrackPrevious") {
         e.preventDefault();
-        HandlePrevious();
+        AudioPlayer.HandlePrevious();
       }
     }
 
@@ -85,8 +88,8 @@ export function AppLayout() {
       </div>
 
       {/* player bar */}
-      <PlayerBar onTogglePlay={HandleTogglePlay} isPlaying={AudioStore.is_playing} duration={AudioStore.duration} 
-      current_time={AudioStore.current_time} onNext={HandleNext} onPrevious={HandlePrevious}/>
+      <PlayerBar onTogglePlay={AudioPlayer.HandleTogglePlay} isPlaying={music_playing} duration={music_duration} 
+      onNext={AudioPlayer.HandleNext} onPrevious={AudioPlayer.HandlePrevious}/>
     </div>
   );
 }
