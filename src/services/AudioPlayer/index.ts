@@ -119,20 +119,18 @@ const audio =  {
 },
 
 
- async  handleSeekPostion(e : ChangeEvent<HTMLInputElement>){ 
-  try {
-    const position = Number(e.target.value)
-      await audioPlayerBackend.seekPosition(position)
+  async seekTo(position: number) {
+    try {
+      await audioPlayerBackend.seekPosition(position);
       usePlayerStore.getState().set_current_time(position);
+    } catch (err) {
+      console.error(err);
+    }
+  },
 
+  async handleSeekPostion(e: ChangeEvent<HTMLInputElement>) {
+    await audio.seekTo(Number(e.target.value));
   }
-  catch (e) {
-    console.error(e)
-  }
-
-
-
-}
 
   
 

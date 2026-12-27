@@ -17,15 +17,28 @@ pub mod utils;
 pub fn run() {
     let sink: MixerDeviceSink =
         rodio::DeviceSinkBuilder::open_default_sink().expect("no audio sink declared");
-        
+
     let player: Player = Player::connect_new(&sink.mixer());
     let engine: AudioState = AudioState { sink, player };
 
-    tauri::Builder::default()
+    #[cfg(target_os = "linux")]
+    let mpris_handle = audio::mpris::MprisHandle::new();
+
+    let builder = tauri::Builder::default()
         .manage(Mutex::new(engine))
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_fs::init())
-        .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_dialog::init());
+
+    #[cfg(target_os = "linux")]
+    let builder = builder
+        .manage(mpris_handle.clone())
+        .setup(move |app| {
+            mpris_handle.spawn(app.handle().clone());
+            Ok(())
+        });
+
+    builder
         .invoke_handler(tauri::generate_handler![
             files::scan_folder::scan_folder,
             audio::get_lyrics::get_lyrics,
@@ -39,7 +52,11 @@ pub fn run() {
             audio::commands::set_speed,
             audio::commands::skip_current,
             audio::commands::get_position,
-            audio::commands::get_player_status
+            audio::commands::get_player_status,
+            #[cfg(target_os = "linux")]
+            audio::mpris::command::mpris_update_metadata,
+            #[cfg(target_os = "linux")]
+            audio::mpris::command::mpris_update_status
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
