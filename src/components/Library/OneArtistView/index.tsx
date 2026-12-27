@@ -1,5 +1,5 @@
-import { useMemo } from "react";
-import { ArrowLeft, Disc3, Mic2, Play, Shuffle } from "lucide-react";
+import { useMemo, useState } from "react";
+import { ArrowLeft, Disc3, Mic2, Play, Shuffle, Split } from "lucide-react";
 import { Link, useNavigate, useParams } from "react-router";
 import { convertFileSrc } from "@tauri-apps/api/core";
 import { TracksStore } from "../../../stores/music";
@@ -8,6 +8,8 @@ import AudioPlayer from "../../../services/AudioPlayer";
 import { loadAlbums } from "../../../utils/loadAlbum";
 import { formatDuration } from "../../../utils/format";
 import { getAlbumKey, getAlbumRoute, getSongRoute } from "../../../utils/routes";
+import { DatabaseService } from "../../../services/database";
+import { NavigationPath } from "../../../stores/core";
 
 export default function OneArtistView() {
   const { name } = useParams();
@@ -16,6 +18,27 @@ export default function OneArtistView() {
   const currentTrack = usePlayerStore((s) => s.current_track);
   const setQueue = usePlayerStore((s) => s.set_queue);
   const toggleShuffle = usePlayerStore((s) => s.toggle_shuffle);
+  const updateMusics = TracksStore((s) => s.updateMusics);
+  const [isSplitting, setIsSplitting] = useState(false);
+
+
+
+    async function handleConfirmSplit() {
+      setIsSplitting(true);
+      try {
+        const updated = await DatabaseService.splitArtist(artistName);
+        updateMusics(updated);
+      } catch (e) {
+        console.error("Failed to split artist:", e);
+      } finally {
+        setIsSplitting(false);
+      }
+    }
+
+    function onSliping(){
+      handleConfirmSplit()
+      navigate(NavigationPath.Artists)
+    }
 
   const artistName = name ? decodeURIComponent(name) : "";
   const artistTracks = useMemo(
@@ -31,6 +54,8 @@ export default function OneArtistView() {
     () => loadAlbums(artistTracks),
     [artistTracks]
   );
+
+
 
   const artwork = artistTracks.find((t) => t.artwork_path)?.artwork_path ?? null;
 
@@ -52,6 +77,8 @@ export default function OneArtistView() {
       </div>
     );
   }
+
+  const hasComma = artistName.includes(",");
 
   function handlePlayAll() {
     setQueue(artistTracks, 0);
@@ -127,6 +154,44 @@ export default function OneArtistView() {
           </div>
         </div>
       </header>
+
+      {hasComma && 
+      <section className="flex flex-col sm:flex-row items-start sm:items-end gap-(--space-6) p-(--space-6) rounded-(--radius-md) bg-(--color-surface) border border-(--color-border-subtle)">
+          <p className="text-(length:--text-xl)  font-semibold text-(--color-text-primary) truncate">
+             THIS ARTIST NAME CONTAIN A COMMA , DO YOU WANT TO SPLIT ? 
+          </p>
+
+          <div className="mt-(--space-3) flex items-center gap-(--space-3)">
+            <button
+                  type="button"
+                  title="Split combined artist"
+                  aria-label={`Split ${artistName}`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onSliping();
+                  }}
+                  className=" inline-flex items-center rounded-sm px-(--space-3) py-(--space-2) bg-surface-elevated border border-(--color-border) text-(length:--text-2xs) text-(--color-accent) hover:border-(--color-accent) transition-colors cursor-pointer z-10"
+                >
+                  <Split size={14} aria-hidden="true" />
+                  Split
+                </button>
+
+            <button
+              type="button"
+              onClick={handleShuffleAll}
+              disabled={artistTracks.length <= 1}
+              className="inline-flex items-center gap-2 px-(--space-3) py-(--space-2) rounded-(--radius-sm) bg-danger border border-(--color-border) text-(length:--text-xs) text-(--color-text-primary) hover:border-(--color-accent) disabled:opacity-45 transition-colors cursor-pointer"
+            >
+              NO
+            </button>
+
+
+          </div>
+      </section>
+
+}
+
+
 
       <section className="flex flex-col gap-(--space-3)">
         <h2 className="font-(family-name:--font-mono) text-(length:--text-2xs) uppercase tracking-(--tracking-wider) text-(--color-text-muted)">

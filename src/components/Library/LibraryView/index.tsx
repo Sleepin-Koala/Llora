@@ -3,11 +3,16 @@ import { usePlayerStore } from '../../../stores/playerStore';
 import { useSettingsStore } from '../../../stores/settingsStore';
 import { TrackRow } from './components/TrackRow';
 import { TrackTableProps } from './types/types';
-import { Loader2, FolderOpen, ArrowUp, ArrowDown, ArrowUpDown } from 'lucide-react';
+import { Loader2, FolderOpen, ArrowUp, ArrowDown, ArrowUpDown, Music } from 'lucide-react';
 import { useState, useEffect, useMemo } from 'react';
+import { Link } from 'react-router';
+import { convertFileSrc, } from '@tauri-apps/api/core';
 import { open } from "@tauri-apps/plugin-dialog";
 import AudioPlayer from '../../../services/AudioPlayer';
 import { DatabaseService } from '../../../services/database';
+import { formatDuration, formatTotalDuration } from '../../../utils/format';
+import { groupByLetter } from '../../../utils/groupByLetter';
+import { getArtistRoute, getSongRoute } from '../../../utils/routes';
 
 type SortKey = "title" | "artist" | "album" | "duration_secs";
 type SortDirection = "asc" | "desc";
@@ -120,6 +125,31 @@ function TrackTable({
 export default function LibraryView() {
   const tracks = TracksStore((p) => p.musics);
   const updateMusics = TracksStore((p) => p.updateMusics);
+  const currentTrack = usePlayerStore((p) => p.current_track);
+  const groupLetters = useSettingsStore((s) => s.groupByLetter);
+  const toggleGroupByLetter = useSettingsStore((s) => s.toggleGroupByLetter);
+
+  const stats = useMemo(() => {
+    let totalDuration = 0;
+    const albums = new Set<string>();
+    const artists = new Set<string>();
+    for (const t of tracks) {
+      totalDuration += t.duration_secs;
+      albums.add(t.album_id ?? t.album);
+      const names = t.artists && t.artists.length > 0 ? t.artists : [t.artist];
+      for (const n of names) artists.add(n);
+    }
+    return {
+      totalDuration,
+      albumCount: albums.size,
+      artistCount: artists.size,
+    };
+  }, [tracks]);
+
+  const letterGroups = useMemo(
+    () => (groupLetters ? groupByLetter(tracks, (t) => t.title) : []),
+    [tracks, groupLetters]
+  );
 
 
   const [isLoading, setIsLoading] = useState(false);
@@ -205,5 +235,105 @@ export default function LibraryView() {
       </div>
     );
   }
-  return <TrackTable tracks={tracks} onPlay={AudioPlayer.HandlePlay} />;
+  return (
+    <div className="py-(--space-6) flex flex-col gap-(--space-4) h-full min-h-0">
+      <header className="flex flex-wrap items-center justify-between gap-(--space-4) pb-(--space-3) border-b border-(--color-border-subtle) flex-none">
+        <div className="flex flex-col gap-0.5">
+          <h1 className="text-(length:--text-xl) font-medium text-(--color-text-primary)">
+            Library
+          </h1>
+          <p className="font-(family-name:--font-mono) text-(length:--text-xs) text-(--color-text-muted)">
+            {tracks.length} {tracks.length === 1 ? "song" : "songs"} ·{" "}
+            {formatTotalDuration(stats.totalDuration)} · {stats.albumCount}{" "}
+            {stats.albumCount === 1 ? "album" : "albums"} · {stats.artistCount}{" "}
+            {stats.artistCount === 1 ? "artist" : "artists"}
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={toggleGroupByLetter}
+          aria-pressed={groupLetters}
+          className={`px-(--space-3) py-1.5 rounded-(--radius-sm) border font-(family-name:--font-mono) text-(length:--text-xs) transition-colors cursor-pointer ${
+            groupLetters
+              ? "bg-(--color-accent-soft) border-(--color-accent) text-(--color-accent)"
+              : "bg-(--color-surface) border-(--color-border-subtle) text-(--color-text-secondary) hover:text-(--color-text-primary)"
+          }`}
+        >
+          A–Z
+        </button>
+      </header>
+
+      {groupLetters ? (
+        <div className="flex-1 overflow-y-auto flex flex-col gap-(--space-6) pr-1">
+          {letterGroups.map((group) => (
+            <section key={group.letter} className="flex flex-col gap-(--space-3)">
+              <div className="flex items-center gap-(--space-2)">
+                <span className="font-(family-name:--font-mono) text-(length:--text-sm) font-semibold text-(--color-accent)">
+                  {group.letter}
+                </span>
+                <span className="font-(family-name:--font-mono) text-(length:--text-2xs) text-(--color-text-muted)">
+                  ({group.items.length})
+                </span>
+              </div>
+
+              <div className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-(--space-3)">
+                {group.items.map((track) => {
+                  const active = currentTrack?.id === track.id;
+                  return (
+                    <div
+                      key={track.id}
+                      onClick={() => AudioPlayer.handleTrackClick(track, group.items)}
+                      className={`group flex items-center gap-(--space-3) p-(--space-2) rounded-(--radius-md) border transition-colors cursor-pointer ${
+                        active
+                          ? "bg-(--color-accent-soft) border-(--color-accent)"
+                          : "bg-(--color-surface) border-(--color-border-subtle) hover:bg-(--color-surface-hover) hover:border-(--color-border)"
+                      }`}
+                    >
+                      <div className="w-10 h-10 rounded-(--radius-artwork) overflow-hidden bg-(--color-surface-elevated) flex items-center justify-center flex-none">
+                        {track.artwork_path ? (
+                          <img
+                            src={convertFileSrc(track.artwork_path)}
+                            alt={track.title}
+                            loading="lazy"
+                            decoding="async"
+                            className="w-full h-full object-cover"
+                          />
+                        ) : (
+                          <Music size={15} strokeWidth={1.6} className="text-(--color-text-muted)" aria-hidden="true" />
+                        )}
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <Link
+                          to={getSongRoute(track.id)}
+                          onClick={(e) => e.stopPropagation()}
+                          className={`block truncate text-(length:--text-sm) font-medium hover:underline ${
+                            active ? "text-(--color-accent)" : "text-(--color-text-primary)"
+                          }`}
+                        >
+                          {track.title}
+                        </Link>
+                        <Link
+                          to={getArtistRoute(track.artist)}
+                          onClick={(e) => e.stopPropagation()}
+                          className="block truncate text-(length:--text-xs) text-(--color-text-secondary) hover:text-(--color-accent) hover:underline"
+                        >
+                          {track.artist}
+                        </Link>
+                      </div>
+                      <span className="font-(family-name:--font-mono) text-(length:--text-2xs) text-(--color-text-muted) flex-none">
+                        {formatDuration(track.duration_secs)}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          ))}
+        </div>
+      ) : (
+        <TrackTable tracks={tracks} onPlay={AudioPlayer.HandlePlay} />
+      )}
+    </div>
+  );
 }

@@ -123,8 +123,10 @@ const THEMES: ThemeOption[] = [
 export function AppearanceView() {
     const currentTheme = getCoreStore((s) => s.theme);
     const setTheme = getCoreStore((s) => s.setTheme);
-    const playerBarBlur = useSettingsStore((s) => s.playerBarBlur);
-    const togglePlayerBarBlur = useSettingsStore((s) => s.togglePlayerBarBlur);
+  const playerBarBlur = useSettingsStore((s) => s.playerBarBlur);
+  const togglePlayerBarBlur = useSettingsStore((s) => s.togglePlayerBarBlur);
+  const groupByLetter = useSettingsStore((s) => s.groupByLetter);
+  const toggleGroupByLetter = useSettingsStore((s) => s.toggleGroupByLetter);
 
     return(
     <div className="flex flex-col gap-(--space-8)">
@@ -246,7 +248,7 @@ export function AppearanceView() {
           </h2>
         </div>
 
-        <div className="rounded-(--radius-md) bg-(--color-surface) border border-(--color-border-subtle)">
+        <div className="divide-y divide-(--color-border-subtle) rounded-(--radius-md) bg-(--color-surface) border border-(--color-border-subtle)">
           <div className="flex items-center justify-between gap-(--space-4) p-(--space-4)">
             <div>
               <div className="text-(length:--text-base) font-medium text-(--color-text-primary)">
@@ -270,6 +272,34 @@ export function AppearanceView() {
               <span
                 className={`block w-4 h-4 rounded-full bg-(--color-text-primary) transition-transform ${
                   playerBarBlur ? "translate-x-5" : "translate-x-0.5"
+                }`}
+              />
+            </button>
+          </div>
+
+          <div className="flex items-center justify-between gap-(--space-4) p-(--space-4)">
+            <div>
+              <div className="text-(length:--text-base) font-medium text-(--color-text-primary)">
+                Group library by letter (A–Z)
+              </div>
+              <div className="text-(length:--text-xs) text-(--color-text-muted)">
+                Organize tracks, albums, and artists into alphabetical letter sections.
+              </div>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={groupByLetter}
+              onClick={toggleGroupByLetter}
+              className={`relative w-10 h-5.5 rounded-full transition-colors cursor-pointer ${
+                groupByLetter
+                  ? "bg-(--color-accent)"
+                  : "bg-(--color-surface-elevated) border border-(--color-border)"
+              }`}
+            >
+              <span
+                className={`block w-4 h-4 rounded-full bg-(--color-text-primary) transition-transform ${
+                  groupByLetter ? "translate-x-5" : "translate-x-0.5"
                 }`}
               />
             </button>

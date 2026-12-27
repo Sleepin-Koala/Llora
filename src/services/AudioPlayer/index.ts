@@ -1,11 +1,11 @@
 import { ChangeEvent } from "react";
-import { invoke } from "@tauri-apps/api/core";
 import { VOLUME_KEY } from "../../stores/const";
 import { usePlayerStore } from "../../stores/playerStore";
 import { useSettingsStore } from "../../stores/settingsStore";
 import { TrackItem } from "../../types/Track";
 import { ajustSound } from "../../utils/ajustSound";
 import { audioPlayerBackend } from "./AudioPlayer";
+import { DatabaseService } from "../database";
 
 let lastPositionTickMs: number | null = null;
 
@@ -161,7 +161,7 @@ const audio =  {
       updated.listened_secs >= current_track.duration_secs * threshold
     ) {
       updated.set_has_counted_play(true);
-      invoke("increment_play_count", { trackId: current_track.id }).catch(console.error);
+      DatabaseService.incrementPlayCount(current_track.id).catch(console.error);
     }
   } else {
     lastPositionTickMs = null;
