@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300">
+  <rect width="640" height="300" fill="#ffffff"/>
+  <rect x="60" y="48" width="160" height="184" rx="4" fill="#f1f5f9"/>
+  <rect x="76" y="72" width="128" height="34" rx="4" fill="#2563eb"/>
+  <text x="94" y="94" font-family="sans-serif" font-size="13" font-weight="700" fill="#ffffff">Library</text>
+  <rect x="76" y="116" width="128" height="30" rx="4" fill="#e2e8f0"/>
+  <text x="94" y="136" font-family="sans-serif" font-size="12" fill="#334155">Albums</text>
+  <rect x="76" y="154" width="128" height="30" rx="4" fill="#e2e8f0"/>
+  <text x="94" y="174" font-family="sans-serif" font-size="12" fill="#334155">Artists</text>
+  <rect x="242" y="48" width="338" height="86" rx="4" fill="#0f172a"/>
+  <text x="264" y="88" font-family="sans-serif" font-size="22" font-weight="700" fill="#ffffff">FLAT DESIGN</text>
+  <text x="264" y="112" font-family="sans-serif" font-size="12" fill="#94a3b8">Pure 2D geometry, solid fills, zero shadows</text>
+  <rect x="242" y="148" width="162" height="84" rx="4" fill="#16a34a"/>
+  <text x="264" y="196" font-family="sans-serif" font-size="15" font-weight="700" fill="#ffffff">PLAY</text>
+  <rect x="418" y="148" width="162" height="84" rx="4" fill="#dbeafe"/>
+  <text x="440" y="196" font-family="sans-serif" font-size="15" font-weight="700" fill="#1e40af">QUEUE</text>
+  <text x="320" y="278" text-anchor="middle" font-family="monospace" font-size="12" fill="#64748b">box-shadow: none | solid colors | strong typography hierarchy</text>
+</svg>

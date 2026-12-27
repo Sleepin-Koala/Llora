@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300">
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#00f0ff" stroke-opacity="0.16" stroke-width="1"/>
+    </pattern>
+    <filter id="neonCyan" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#00f0ff" flood-opacity="0.7"/>
+    </filter>
+    <filter id="neonPink" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#ff007f" flood-opacity="0.75"/>
+    </filter>
+  </defs>
+  <rect width="640" height="300" fill="#070712"/>
+  <rect width="640" height="300" fill="url(#grid)"/>
+  <polygon points="95,52 525,52 545,72 545,236 115,236 95,216" fill="#0d1024" stroke="#00f0ff" stroke-width="2" filter="url(#neonCyan)"/>
+  <text x="125" y="92" font-family="monospace" font-size="11" fill="#00f0ff" letter-spacing="2">SYS://AUDIO_HUD_09</text>
+  <text x="125" y="132" font-family="monospace" font-size="24" font-weight="700" fill="#e8fbff" filter="url(#neonCyan)">CYBERPUNK UI</text>
+  <rect x="125" y="152" width="380" height="6" fill="#141938"/>
+  <rect x="125" y="152" width="245" height="6" fill="#ff007f" filter="url(#neonPink)"/>
+  <rect x="125" y="180" width="136" height="34" fill="#ff007f" fill-opacity="0.2" stroke="#ff007f" stroke-width="1.5" filter="url(#neonPink)"/>
+  <text x="193" y="202" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#ff007f">EXECUTE</text>
+  <text x="320" y="278" text-anchor="middle" font-family="monospace" font-size="12" fill="#6c89a6">Dark void + neon cyan/magenta glow + grid + chamfered corners</text>
+</svg>

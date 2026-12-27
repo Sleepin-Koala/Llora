@@ -53,7 +53,7 @@ function SongSection({matchingSongs , current_song_id} : {matchingSongs : TrackI
                     <li key={track.id}>
                       <button
                         type="button"
-                        onClick={() => HandlePlay(track)}
+                        onClick={() => AudioPlayer.HandlePlay(track)}
                         className={`w-full flex items-center gap-(--space-3) p-(--space-2) rounded-(--radius-sm) text-left transition-colors cursor-pointer ${
                           isActive
                             ? "bg-(--color-accent-soft)"

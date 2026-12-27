@@ -12,10 +12,27 @@ export enum NavigationPath {
   settings = "/settings",
 }
 
-// Add new theme IDs to this union as you create them (e.g. "midnight" | "brutalist" | "retro")
-export type ThemeId = "midnight" | "brutalist" | "retro";
+// Add new theme IDs to this union as you create them
+export type ThemeId =
+  | "midnight"
+  | "brutalist"
+  | "retro"
+  | "glassmorphism"
+  | "neumorphism"
+  | "flat"
+  | "cyberpunk"
+  | "liquid-glass";
 
-const VALID_THEMES: ThemeId[] = ["midnight", "brutalist", "retro"];
+const VALID_THEMES: ThemeId[] = [
+  "midnight",
+  "brutalist",
+  "retro",
+  "glassmorphism",
+  "neumorphism",
+  "flat",
+  "cyberpunk",
+  "liquid-glass",
+];
 const rawSavedTheme = localStorage.getItem(THEME_KEY) as ThemeId | null;
 const savedTheme: ThemeId =
   rawSavedTheme && VALID_THEMES.includes(rawSavedTheme) ? rawSavedTheme : "midnight";

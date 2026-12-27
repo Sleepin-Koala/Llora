@@ -1,0 +1,52 @@
+/* Neumorphism (Soft UI): unified surface hue + opposing light/dark double box-shadows */
+[data-theme="neumorphism"] {
+    color-scheme: light;
+
+    --color-bg: #e0e5ec;
+    --color-surface: #e0e5ec;
+    --color-surface-elevated: #e0e5ec;
+    --color-surface-hover: #d8dee8;
+    --color-border: rgba(163, 177, 198, 0.45);
+    --color-border-subtle: rgba(163, 177, 198, 0.28);
+
+    --color-primary: #2d3748;
+    --color-secondary: #4a5568;
+    --color-muted: #718096;
+    --color-text-primary: #2d3748;
+    --color-text-secondary: #4a5568;
+    --color-text-muted: #718096;
+
+    --color-accent: #5a67d8;
+    --color-accent-soft: rgba(90, 103, 216, 0.14);
+    --color-accent-contrast: #ffffff;
+
+    --color-danger: #e53e3e;
+    --color-success: #38a169;
+
+    --shadow-popover: 8px 8px 16px #b8c2d1, -8px -8px 16px #ffffff;
+    --shadow-player: -4px -4px 12px #ffffff;
+
+    --radius-sm: 12px;
+    --radius-md: 18px;
+    --radius-lg: 24px;
+    --radius-artwork: 12px;
+}
+
+/* Raised extruded cards & controls */
+[data-theme="neumorphism"] main section > div.border,
+[data-theme="neumorphism"] main button[class*="bg-(--color-surface)"] {
+    border-color: transparent;
+    box-shadow: 6px 6px 12px #b8c2d1, -6px -6px 12px #ffffff;
+}
+
+/* Carved inset active state (nav tab, pressed button, toggle track) */
+[data-theme="neumorphism"] aside nav a[aria-current="page"],
+[data-theme="neumorphism"] main button[class*="bg-(--color-surface)"]:active {
+    background-color: #e0e5ec;
+    box-shadow: inset 4px 4px 8px #b8c2d1, inset -4px -4px 8px #ffffff;
+}
+
+[data-theme="neumorphism"] footer[aria-label="Player"] {
+    border-top: none;
+    box-shadow: 0 -6px 14px rgba(184, 194, 209, 0.55), inset 0 2px 4px #ffffff;
+}

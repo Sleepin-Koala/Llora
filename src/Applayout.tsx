@@ -5,10 +5,16 @@ import { PlayerBar } from "./components/Playerbar";
 import { usePlayerStore } from "./stores/playerStore";
 import { useEffect } from "react";
 import AudioPlayer from "./services/AudioPlayer";
+import {
+  listenToMprisActions,
+  updateMprisMetadata,
+  updateMprisStatus,
+} from "./services/mpris";
 
 
 export function AppLayout() {
   const theme = getCoreStore(p => p.theme);
+  const current_track = usePlayerStore(p => p.current_track);
   const music_playing = usePlayerStore(p=>p.is_playing)
   const music_finished = usePlayerStore(p=>p.is_finished)
   const music_current_index = usePlayerStore(p=>p.current_index)
@@ -39,6 +45,28 @@ export function AppLayout() {
   useEffect(()=>{
     AudioPlayer.changeVolumeTo(usePlayerStore.getState().volume)
   } , [])
+
+  useEffect(() => {
+    let unlisten: (() => void) | undefined;
+    listenToMprisActions().then((fn) => {
+      unlisten = fn;
+    });
+    return () => {
+      unlisten?.();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (current_track) {
+      updateMprisMetadata(current_track);
+    }
+  }, [current_track]);
+
+  useEffect(() => {
+    if (current_track) {
+      updateMprisStatus(music_playing, usePlayerStore.getState().current_time);
+    }
+  }, [music_playing, current_track]);
 
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {

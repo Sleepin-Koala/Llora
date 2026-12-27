@@ -1,0 +1,70 @@
+/* Cyberpunk HUD: dark void, cyan/magenta neon glow, grid lines, clipped edges */
+[data-theme="cyberpunk"] {
+    color-scheme: dark;
+
+    --color-bg: #070712;
+    --color-surface: #0d1024;
+    --color-surface-elevated: #141938;
+    --color-surface-hover: #1a2148;
+    --color-border: #00f0ff;
+    --color-border-subtle: rgba(0, 240, 255, 0.28);
+
+    --color-primary: #e8fbff;
+    --color-secondary: #9be7f5;
+    --color-muted: #6c89a6;
+    --color-text-primary: #e8fbff;
+    --color-text-secondary: #9be7f5;
+    --color-text-muted: #6c89a6;
+
+    --color-accent: #ff007f;
+    --color-accent-soft: rgba(255, 0, 127, 0.22);
+    --color-accent-contrast: #ffffff;
+
+    --color-danger: #ff3864;
+    --color-success: #00ff9c;
+
+    --font-sans: "IBM Plex Mono", "Manrope", monospace;
+
+    --shadow-popover: 0 0 20px rgba(0, 240, 255, 0.3);
+    --shadow-player: 0 -2px 18px rgba(255, 0, 127, 0.22);
+
+    --radius-sm: 2px;
+    --radius-md: 2px;
+    --radius-lg: 4px;
+    --radius-artwork: 2px;
+}
+
+/* Subtle tactical cyber grid backdrop */
+[data-theme="cyberpunk"] main {
+    background-image:
+        linear-gradient(rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
+    background-size: 32px 32px;
+}
+
+[data-theme="cyberpunk"] aside {
+    border-right: 1px solid rgba(0, 240, 255, 0.35);
+}
+
+[data-theme="cyberpunk"] aside nav a[aria-current="page"] {
+    background: linear-gradient(90deg, rgba(255, 0, 127, 0.24), rgba(0, 240, 255, 0.08));
+    color: #00f0ff;
+    border: 1px solid rgba(0, 240, 255, 0.45);
+    box-shadow: 0 0 12px rgba(0, 240, 255, 0.2);
+}
+
+[data-theme="cyberpunk"] main h1,
+[data-theme="cyberpunk"] main h2 {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.45);
+}
+
+[data-theme="cyberpunk"] main section > div.border {
+    box-shadow: 0 0 14px rgba(0, 240, 255, 0.14), inset 0 0 18px rgba(0, 240, 255, 0.05);
+}
+
+[data-theme="cyberpunk"] footer[aria-label="Player"] {
+    border-top: 1px solid rgba(255, 0, 127, 0.55);
+    box-shadow: 0 -4px 20px rgba(255, 0, 127, 0.18);
+}
