@@ -90,10 +90,140 @@
     color-scheme: dark;
 }
 
-/* Add future themes below, e.g.:
-[data-theme="paper"] {
+/* Neo-Brutalist theme: raw paper, heavy ink borders, acid yellow & safety orange */
+[data-theme="brutalist"] {
     color-scheme: light;
-    --color-bg: #f3efe6;
-    ...
+
+    --color-bg: #f6f4ec;
+    --color-surface: #ffffff;
+    --color-surface-elevated: #ffe600;
+    --color-surface-hover: #fff3a1;
+    --color-border: #111111;
+    --color-border-subtle: #111111;
+
+    --color-primary: #111111;
+    --color-secondary: #2b2b2b;
+    --color-muted: #555555;
+    --color-text-primary: #111111;
+    --color-text-secondary: #2b2b2b;
+    --color-text-muted: #555555;
+
+    --color-accent: #ff4800;
+    --color-accent-soft: #ffe600;
+    --color-accent-contrast: #ffffff;
+
+    --color-danger: #d90429;
+    --color-success: #008f5a;
+
+    --shadow-popover: 4px 4px 0 #111111;
+    --shadow-player: 0 -2px 0 #111111;
+
+    --radius-sm: 0px;
+    --radius-md: 0px;
+    --radius-lg: 0px;
+    --radius-artwork: 0px;
 }
-*/
+
+[data-theme="brutalist"] aside {
+    border-right: 2px solid #111111;
+}
+
+[data-theme="brutalist"] footer[aria-label="Player"] {
+    border-top: 2px solid #111111;
+}
+
+[data-theme="brutalist"] main h1,
+[data-theme="brutalist"] main h2,
+[data-theme="brutalist"] main h3 {
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+}
+
+[data-theme="brutalist"] aside nav a[aria-current="page"] {
+    background-color: #ffe600;
+    border: 2px solid #111111;
+    box-shadow: 3px 3px 0 #111111;
+    font-weight: 700;
+}
+
+[data-theme="brutalist"] main .border {
+    border-width: 2px;
+    border-color: #111111;
+}
+
+[data-theme="brutalist"] main section > div.border,
+[data-theme="brutalist"] main button.border {
+    box-shadow: 3px 3px 0 #111111;
+}
+
+[data-theme="brutalist"] main button.border:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 #111111;
+}
+
+/* Retro XP theme: Luna beige & periwinkle panes, cobalt accents, 3D bevels */
+[data-theme="retro"] {
+    color-scheme: light;
+
+    --color-bg: #ece9d8;
+    --color-surface: #ffffff;
+    --color-surface-elevated: #f5f3ea;
+    --color-surface-hover: #dde7f9;
+    --color-border: #7f9db9;
+    --color-border-subtle: #aca899;
+
+    --color-primary: #000000;
+    --color-secondary: #222222;
+    --color-muted: #5a594e;
+    --color-text-primary: #000000;
+    --color-text-secondary: #222222;
+    --color-text-muted: #5a594e;
+
+    --color-accent: #245edb;
+    --color-accent-soft: #cfe0ff;
+    --color-accent-contrast: #ffffff;
+
+    --color-danger: #c62828;
+    --color-success: #3c9b38;
+
+    --font-sans: "Tahoma", "Verdana", "Manrope", sans-serif;
+    --font-mono: "IBM Plex Mono", "Lucida Console", monospace;
+
+    --shadow-popover: 2px 3px 8px rgba(0, 30, 80, 0.25);
+    --shadow-player: inset 0 1px 0 #ffffff;
+
+    --radius-sm: 3px;
+    --radius-md: 4px;
+    --radius-lg: 6px;
+    --radius-artwork: 2px;
+}
+
+[data-theme="retro"] aside {
+    background: linear-gradient(180deg, #eef2fb 0%, #d6dff7 100%);
+    border-right: 1px solid #8a9dc7;
+}
+
+[data-theme="retro"] aside nav a[aria-current="page"] {
+    background: linear-gradient(180deg, #3c81f3 0%, #245edb 100%);
+    color: #ffffff;
+    border: 1px solid #003c74;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+[data-theme="retro"] footer[aria-label="Player"] {
+    background: linear-gradient(180deg, #f5f4eb 0%, #dcd8c6 100%);
+    border-top: 2px solid #245edb;
+    box-shadow: inset 0 1px 0 #ffffff;
+}
+
+[data-theme="retro"] main button[class*="bg-(--color-surface-elevated)"],
+[data-theme="retro"] main button[class*="bg-(--color-surface)"] {
+    box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #aca899;
+}
+
+[data-theme="retro"] main button[class*="bg-(--color-accent)"] {
+    background: linear-gradient(180deg, #4b8ff7 0%, #245edb 100%);
+    border: 1px solid #003c74;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
