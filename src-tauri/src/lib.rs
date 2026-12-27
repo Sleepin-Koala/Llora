@@ -17,6 +17,7 @@ pub mod utils;
 pub fn run() {
     let sink: MixerDeviceSink =
         rodio::DeviceSinkBuilder::open_default_sink().expect("no audio sink declared");
+        
     let player: Player = Player::connect_new(&sink.mixer());
     let engine: AudioState = AudioState { sink, player };
 
@@ -33,6 +34,7 @@ pub fn run() {
             audio::commands::resume_music,
             audio::commands::toggle_playback,
             audio::commands::stop_music,
+            audio::commands::seek_position,
             audio::commands::set_volume,
             audio::commands::set_speed,
             audio::commands::skip_current,

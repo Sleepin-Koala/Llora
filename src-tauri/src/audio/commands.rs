@@ -2,6 +2,7 @@ use tauri::State;
 use std::sync::Mutex;
 use std::fs::File;
 use std::io::BufReader;
+use std::time::Duration;
 use crate::r#type::AudioState;
 
 #[tauri::command]
@@ -11,8 +12,16 @@ pub fn play_music(state: State<'_, Mutex<AudioState>>, path: String) -> Result<(
     audio.player.stop(); 
 
     let file = File::open(&path).map_err(|e| format!("Erreur fichier : {}", e))?;
-    let source = rodio::Decoder::new(BufReader::new(file))
-        .map_err(|e: rodio::decoder::DecoderError| format!("Erreur décodeur : {}", e))?;
+    let len = file.metadata().map_err(|e| format!("Erreur métadonnées : {}", e))?.len();
+    
+
+
+    let source = rodio::Decoder::builder()
+        .with_data(BufReader::new(file))
+        .with_byte_len(len)
+        .with_seekable(true)
+        .build()
+        .map_err(|e| format!("Erreur décodeur : {}", e))?;
 
     audio.player.append(source);
     audio.player.play();
@@ -76,6 +85,18 @@ pub fn skip_current(state: State<'_, Mutex<AudioState>>) {
     // Passe immédiatement au morceau suivant dans la file (si append() a été appelé plusieurs fois)
     audio.player.skip_one();
 }
+
+#[tauri::command]
+pub fn seek_position(position: f64 , state: State<'_, Mutex<AudioState>>) -> Result<() , String>{
+    let audio = state.lock().unwrap();
+    println!("{position}");
+    let done = audio.player.try_seek(Duration::from_secs_f64(position))
+    .map_err(|op| op.to_string())?;
+
+    return  Ok(done)
+}
+
+
 
 #[tauri::command]
 pub fn get_player_status(state: State<'_, Mutex<AudioState>>) -> serde_json::Value {

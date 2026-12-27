@@ -12,10 +12,13 @@ export enum NavigationPath {
   settings = "/settings",
 }
 
-// Add new theme IDs to this union as you create them (e.g. "midnight" | "paper" | "terminal")
-export type ThemeId = "midnight";
+// Add new theme IDs to this union as you create them (e.g. "midnight" | "brutalist" | "retro")
+export type ThemeId = "midnight" | "brutalist" | "retro";
 
-const savedTheme = (localStorage.getItem(THEME_KEY) as ThemeId | null) ?? "midnight";
+const VALID_THEMES: ThemeId[] = ["midnight", "brutalist", "retro"];
+const rawSavedTheme = localStorage.getItem(THEME_KEY) as ThemeId | null;
+const savedTheme: ThemeId =
+  rawSavedTheme && VALID_THEMES.includes(rawSavedTheme) ? rawSavedTheme : "midnight";
 
 interface CoreStoreProps {
   first_launch: boolean;

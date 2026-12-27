@@ -5,6 +5,7 @@ import { VOLUME_KEY } from "./const";
 interface PlayerStoreProps {
   current_track: TrackItem | null;
   is_playing: boolean;
+  is_finished: boolean;
   current_time: number;
   duration: number;
   volume: number;
@@ -13,23 +14,32 @@ interface PlayerStoreProps {
 
   set_current_track: (track: TrackItem) => void;
   toggle_is_playing: () => void;
+  set_is_finished: (value : boolean) => void;
+  toggle_is_finished: () => void;
   set_current_time: (value: number) => void;
   set_duration: (value: number) => void;
   set_volume: (value: number) => void;
 
   //queue
-  set_queue: (musics : TrackItem[]) => void
+  set_queue: (musics : TrackItem[], startIndex?: number) => void
 
   add_index: () =>void
   back_index: () =>void
 }
 
+const savedVolume = localStorage.getItem(VOLUME_KEY);
+const initialVolume =
+  savedVolume !== null && savedVolume !== "" && !Number.isNaN(Number(savedVolume))
+    ? Number(savedVolume)
+    : 0.7;
+
 export const usePlayerStore = create<PlayerStoreProps>((set) => ({
   current_track: null,
   is_playing: false,
   current_time: 0,
+  is_finished : false,
   duration: 0,
-  volume: Number(localStorage.getItem(VOLUME_KEY) ?? 0.7),
+  volume: initialVolume,
   queue : [],
   current_index : 0,
 
@@ -39,11 +49,19 @@ export const usePlayerStore = create<PlayerStoreProps>((set) => ({
       current_track: track,
       current_time: 0,
       duration : track.duration_secs,
-      is_playing: true
+      is_playing: true,
+      is_finished : false
     }),
 
   toggle_is_playing: () =>
     set((state) => ({ is_playing: !state.is_playing })),
+
+  toggle_is_finished: () =>
+    set((state) => ({ is_finished: !state.is_finished })),
+
+  set_is_finished: (value) =>
+    set({ is_finished: value }),
+
 
   set_current_time: (value) =>
     set({ current_time: value }),
@@ -55,7 +73,7 @@ export const usePlayerStore = create<PlayerStoreProps>((set) => ({
     set({ volume: value }),
 
 
-  set_queue: (musics : TrackItem[]) => set({queue : musics , current_index : 0}),
+  set_queue: (musics : TrackItem[], startIndex = 0) => set({queue : musics , current_index : startIndex}),
 
 
   add_index: () => set((v)=>({current_index : v.current_index+1})),

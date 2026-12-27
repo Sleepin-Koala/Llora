@@ -1,4 +1,5 @@
 import { usePlayerStore } from "../../stores/playerStore";
+import { useSettingsStore } from "../../stores/settingsStore";
 import LeftControls from "./components/leftControls";
 import { Controls } from "./components/mainControls";
 import { ProgressBar } from "./components/progressBar";
@@ -20,11 +21,14 @@ export function PlayerBar({
   duration,
 }: PlayerBarProps) {
   const currentTrack = usePlayerStore((s) => s.current_track);
-  const current_time = usePlayerStore(s => s.current_time)
+  const current_time = usePlayerStore(s => s.current_time);
+  const playerBarBlur = useSettingsStore((s) => s.playerBarBlur);
 
   return (
     <footer
-      className="col-span-2 grid grid-cols-[minmax(180px,1fr)_minmax(0,520px)_minmax(180px,1fr)] items-center gap-(--space-4) h-(--layout-player-height) w-full px-(--space-6) bg-(--color-surface)/90 backdrop-blur-md border-t border-(--color-border-subtle)"
+      className={`col-span-2 grid grid-cols-[minmax(180px,1fr)_minmax(0,520px)_minmax(180px,1fr)] items-center gap-(--space-4) h-(--layout-player-height) w-full px-(--space-6) border-t border-(--color-border-subtle) ${
+        playerBarBlur ? "bg-transparent" : "bg-(--color-surface)"
+      }`}
       aria-label="Player"
     >
       <TrackInfo currentTrack={currentTrack} />

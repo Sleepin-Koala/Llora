@@ -1,7 +1,6 @@
 import { Outlet } from "react-router";
 import { getCoreStore } from "./stores/core";
 import { Sidebar } from "./components/Sidebar";
-import { TopBar } from "./components/Topbar";
 import { PlayerBar } from "./components/Playerbar";
 import { usePlayerStore } from "./stores/playerStore";
 import { useEffect } from "react";
@@ -11,16 +10,18 @@ import AudioPlayer from "./services/AudioPlayer";
 export function AppLayout() {
   const theme = getCoreStore(p => p.theme);
   const music_playing = usePlayerStore(p=>p.is_playing)
+  const music_finished = usePlayerStore(p=>p.is_finished)
   const music_current_index = usePlayerStore(p=>p.current_index)
   const music_queue = usePlayerStore(p=>p.queue)
   const music_duration = usePlayerStore(p=>p.duration)
+  const music_position = usePlayerStore(p=>p.current_time)
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
 
   function handlePlaying(){
-      if (!music_playing && music_current_index + 1 < music_queue.length) {
+      if (music_finished && music_current_index + 1 < music_queue.length) {
         AudioPlayer.HandleNext()
       }
   }
@@ -31,7 +32,9 @@ export function AppLayout() {
     handlePlaying();
     let id = setInterval(AudioPlayer.handlePostion, 500);
     return ()=>clearInterval(id)
-  } , [music_playing])
+  } , [music_finished ,music_position ])
+
+
 
   useEffect(()=>{
     AudioPlayer.changeVolumeTo(usePlayerStore.getState().volume)
@@ -75,12 +78,11 @@ export function AppLayout() {
     grid-rows-[minmax(0,1fr)_var(--layout-player-height)] 
     h-screen bg-bg">
 
-      <div className="col-start-1 row-start-1">
+      <div className="col-start-1 row-start-1 border-r-2 border-accent">
         <Sidebar />
       </div>
 
       <div className="col-start-2 row-start-1 flex flex-col min-h-0 min-w-0">
-        <TopBar />
         <main className="flex-1 min-h-0 overflow-y-auto px-(--layout-gutter) scrollbar-gutter-stable">
           <Outlet />
         </main>

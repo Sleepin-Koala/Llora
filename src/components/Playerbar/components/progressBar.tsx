@@ -1,6 +1,8 @@
-import { type CSSProperties } from "react";
+import { ChangeEvent, InputEventHandler, useState, type CSSProperties } from "react";
 import { TrackItem } from "../../../types/Track";
 import { formatDuration } from "../../../utils/format";
+import { audioPlayerBackend } from "../../../services/AudioPlayer/AudioPlayer";
+import AudioPlayer from "../../../services/AudioPlayer";
 
 export interface ProgressBarProps {
   currentTrack: TrackItem | null;
@@ -17,12 +19,21 @@ export function ProgressBar({
   const clampedTime = safeDuration > 0 ? Math.min(currentTime, safeDuration) : 0;
   const progressPercent = safeDuration > 0 ? (clampedTime / safeDuration) * 100 : 0;
 
+
   const progressStyle = {
     "--range-progress": `${progressPercent}%`,
   } as CSSProperties;
 
   const timeLabelClass =
     "w-9 font-(family-name:--font-mono) text-(length:--text-2xs) tabular-nums text-(--color-text-muted) select-none";
+
+  const [plainDuration , setPlainDuration] = useState<number>(clampedTime)
+
+
+  async function handleChange(e : ChangeEvent<HTMLInputElement>){
+    setPlainDuration(Number(e.target.value))
+    await AudioPlayer.handleSeekPostion(e)
+  }
 
   return (
     <div className="group/progress flex items-center gap-(--space-2) w-full">
@@ -48,7 +59,7 @@ export function ProgressBar({
         style={progressStyle}
         aria-label="Seek"
         disabled={!currentTrack || safeDuration === 0}
-        readOnly
+        onChange={handleChange}
       />
 
       <span className={`${timeLabelClass} text-left`}>

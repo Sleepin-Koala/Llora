@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FolderOpen, RefreshCw } from "lucide-react";
+import { FolderOpen, ListMusic, RefreshCw } from "lucide-react";
 import { open } from "@tauri-apps/plugin-dialog";
 import { invoke } from "@tauri-apps/api/core";
 import { TracksStore } from "../../../stores/music";
@@ -11,6 +11,8 @@ export function GeneralView() {
   const trackCount = TracksStore((s) => s.musics.length);
   const folderPath = useSettingsStore((s) => s.musicFolder);
   const setFolderPath = useSettingsStore((s) => s.setMusicFolder);
+  const queueListOnClick = useSettingsStore((s) => s.queueListOnClick);
+  const toggleQueueListOnClick = useSettingsStore((s) => s.toggleQueueListOnClick);
   const [isScanning, setIsScanning] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -35,7 +37,8 @@ export function GeneralView() {
   }
 
   return (
-    <section aria-labelledby="library-folder-title" className="flex flex-col gap-(--space-4)">
+    <div className="flex flex-col gap-(--space-8)">
+      <section aria-labelledby="library-folder-title" className="flex flex-col gap-(--space-4)">
       <div className="flex items-center gap-(--space-2)">
         <FolderOpen size={16} strokeWidth={1.6} className="text-(--color-accent)" aria-hidden="true" />
         <h2
@@ -86,5 +89,50 @@ export function GeneralView() {
         </div>
       </div>
     </section>
+
+      <section aria-labelledby="playback-behavior-title" className="flex flex-col gap-(--space-4)">
+        <div className="flex items-center gap-(--space-2)">
+          <ListMusic size={16} strokeWidth={1.6} className="text-(--color-accent)" aria-hidden="true" />
+          <h2
+            id="playback-behavior-title"
+            className="text-(length:--text-md) font-medium text-(--color-text-primary)"
+          >
+            Playback
+          </h2>
+        </div>
+
+        <div className="rounded-(--radius-md) bg-(--color-surface) border border-(--color-border-subtle)">
+          <div className="flex items-center justify-between gap-(--space-4) p-(--space-4)">
+            <div>
+              <div className="text-(length:--text-base) font-medium text-(--color-text-primary)">
+                Queue full list on track click
+              </div>
+              <div className="text-(length:--text-xs) text-(--color-text-muted)">
+                {queueListOnClick
+                  ? "Clicking a track in your library or playlist queues the whole list starting from that track."
+                  : "Clicking a track plays only that single track."}
+              </div>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={queueListOnClick}
+              onClick={toggleQueueListOnClick}
+              className={`relative w-10 h-5.5 rounded-full transition-colors cursor-pointer ${
+                queueListOnClick
+                  ? "bg-(--color-accent)"
+                  : "bg-(--color-surface-elevated) border border-(--color-border)"
+              }`}
+            >
+              <span
+                className={`block w-4 h-4 rounded-full bg-(--color-text-primary) transition-transform ${
+                  queueListOnClick ? "translate-x-5" : "translate-x-0.5"
+                }`}
+              />
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }

@@ -23,8 +23,6 @@ const SORTABLE_COLUMNS: { key: SortKey; label: string; className?: string; align
 function TrackTable({
   tracks,
   onOpenOptions = () => { },
-  onPlay
-
 }: TrackTableProps) {
 
   const currentTrack = usePlayerStore((p) => p.current_track);
@@ -107,7 +105,7 @@ function TrackTable({
               key={track.id}
               track={track}
               isActive={currentTrack?.id === track.id}
-              onPlay={onPlay}
+              onPlay={(clicked) => AudioPlayer.handleTrackClick(clicked, sortedTracks)}
               onOpenOptions={onOpenOptions}
             />
           ))}

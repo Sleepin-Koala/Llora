@@ -1,0 +1,142 @@
+import { ChangeEvent } from "react";
+import { VOLUME_KEY } from "../../stores/const";
+import { usePlayerStore } from "../../stores/playerStore";
+import { useSettingsStore } from "../../stores/settingsStore";
+import { TrackItem } from "../../types/Track";
+import { ajustSound } from "../../utils/ajustSound";
+import { audioPlayerBackend } from "./AudioPlayer";
+const audio =  {
+
+  async HandlePlay(track: TrackItem) {
+  try {
+    const playerStore = usePlayerStore.getState()
+    playerStore.set_current_track(track)
+    await audioPlayerBackend.play(track.file_path);
+  }
+  catch {
+    console.log("erreur")
+  }
+},
+
+
+ async HandleTogglePlay() {
+  try {
+    const playerStore = usePlayerStore.getState()
+    playerStore.is_playing ? await audioPlayerBackend.pause() : await audioPlayerBackend.resume()
+    playerStore.toggle_is_playing()
+    
+  }
+  catch {
+    console.log("erreur")
+  }
+},
+
+
+ async handleVolumeChange(e: ChangeEvent<HTMLInputElement>): Promise<void> {
+  const nextVolume = Number(e.target.value);
+  localStorage.setItem(VOLUME_KEY , String(nextVolume));
+  try {
+    const playerStore = usePlayerStore.getState()
+    await audioPlayerBackend.setVolume(ajustSound(nextVolume, "squared"));
+    playerStore.set_volume(nextVolume)
+  } catch (err) {
+    console.error("Failed to set volume:", err);
+  }
+},
+
+ async  changeVolumeTo(volume : number){
+  try {
+     await audioPlayerBackend.setVolume(ajustSound(volume, "squared"));
+  } catch (err){
+    console.error("Somehting get wrong")
+  }
+},
+
+
+ async  HandleNext() {
+  try {
+    const playerStore = usePlayerStore.getState()
+    if (playerStore.queue.length == 0) return;
+    const taille = playerStore.queue.length
+
+    if (playerStore.current_index + 1 >= taille) return
+    playerStore.add_index()
+    await audio.HandlePlay(playerStore.queue[usePlayerStore.getState().current_index])
+
+
+  }
+  catch (e) {
+    console.error(e)
+  }
+},
+
+ async  HandlePrevious() {
+  try {
+    const playerStore = usePlayerStore.getState()
+    if (playerStore.queue.length == 0) return;
+    if (playerStore.current_index - 1 < 0) return
+    playerStore.back_index()
+    await audio.HandlePlay(playerStore.queue[usePlayerStore.getState().current_index])
+
+
+  }
+  catch {
+    console.log("erreur")
+  }
+},
+
+
+  handleGroupTrack(tracks : TrackItem[]){
+    const updateQueue = usePlayerStore.getState().set_queue;
+    updateQueue(tracks)
+    audio.HandlePlay(tracks[0])
+},
+
+  async handleTrackClick(track: TrackItem, list?: TrackItem[]) {
+    const queueList = useSettingsStore.getState().queueListOnClick;
+    const setQueue = usePlayerStore.getState().set_queue;
+
+    if (queueList && list && list.length > 0) {
+      const idx = list.findIndex((t) => t.id === track.id);
+      setQueue(list, idx >= 0 ? idx : 0);
+    } else {
+      setQueue([track], 0);
+    }
+
+    await audio.HandlePlay(track);
+  },
+
+
+ async  handlePostion(){
+  const  p = await audioPlayerBackend.getPosition()
+  usePlayerStore.getState().set_current_time(p);
+
+  const current_track = usePlayerStore.getState().current_track;
+
+  if (!current_track) return;
+  if (p >= current_track.duration_secs) usePlayerStore.getState().toggle_is_finished();
+
+},
+
+
+ async  handleSeekPostion(e : ChangeEvent<HTMLInputElement>){ 
+  try {
+    const position = Number(e.target.value)
+      await audioPlayerBackend.seekPosition(position)
+      usePlayerStore.getState().set_current_time(position);
+
+  }
+  catch (e) {
+    console.error(e)
+  }
+
+
+
+}
+
+  
+
+
+}
+
+export default audio;

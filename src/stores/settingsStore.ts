@@ -29,6 +29,10 @@ interface SettingsState {
   lyricsColors: LyricsColors;
   setLyricsColor: (role: keyof LyricsColors, color: string) => void;
   resetLyricsColors: () => void;
+  playerBarBlur: boolean;
+  togglePlayerBarBlur: () => void;
+  queueListOnClick: boolean;
+  toggleQueueListOnClick: () => void;
 }
 
 export const useSettingsStore = create<SettingsState>()(
@@ -55,6 +59,12 @@ export const useSettingsStore = create<SettingsState>()(
           lyricsColors: { ...state.lyricsColors, [role]: color },
         })),
       resetLyricsColors: () => set({ lyricsColors: DEFAULT_LYRICS_COLORS }),
+      playerBarBlur: true,
+      togglePlayerBarBlur: () =>
+        set((state) => ({ playerBarBlur: !state.playerBarBlur })),
+      queueListOnClick: true,
+      toggleQueueListOnClick: () =>
+        set((state) => ({ queueListOnClick: !state.queueListOnClick })),
     }),
     {
       name: "llora-settings",
