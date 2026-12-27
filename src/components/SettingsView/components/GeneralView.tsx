@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { FolderOpen, ListMusic, RefreshCw } from "lucide-react";
 import { open } from "@tauri-apps/plugin-dialog";
-import { invoke } from "@tauri-apps/api/core";
 import { TracksStore } from "../../../stores/music";
 import { useSettingsStore } from "../../../stores/settingsStore";
-import { TrackItem } from "../../../types/Track";
+import { DatabaseService } from "../../../services/database";
 
 export function GeneralView() {
   const updateMusics = TracksStore((s) => s.updateMusics);
@@ -28,7 +27,7 @@ export function GeneralView() {
     setError(null);
     setIsScanning(true);
     try {
-      const tracks = await invoke<TrackItem[]>("scan_folder", { path: targetPath });
+      const tracks = await DatabaseService.scanFolder(targetPath);
       updateMusics(tracks);
     } catch (e) {
       setError(String(e));
