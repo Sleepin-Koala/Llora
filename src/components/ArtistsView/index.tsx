@@ -3,7 +3,7 @@ import { Mic2 } from "lucide-react";
 import { convertFileSrc } from "@tauri-apps/api/core";
 import { TracksStore } from "../../stores/music";
 import { TrackItem } from "../../types/Track";
-import { handleGroupTrack } from "../../services/handlers";
+import AudioPlayer from "../../services/AudioPlayer";
 
 interface ArtistSummary {
   name: string;
@@ -73,7 +73,7 @@ export default function ArtistsView() {
           <button
             key={artist.name}
             type="button"
-            onClick={() => handleGroupTrack(artist.tracks)}
+            onClick={() => AudioPlayer.handleGroupTrack(artist.tracks)}
             className="group flex flex-col items-center text-center p-(--space-3) rounded-(--radius-md) bg-(--color-surface) border border-(--color-border-subtle) transition-colors duration-200 hover:bg-(--color-surface-hover) hover:border-(--color-border)"
           >
             <div className="w-28 h-28 rounded-full overflow-hidden bg-(--color-surface-elevated) mb-(--space-3) flex items-center justify-center">
@@ -81,6 +81,8 @@ export default function ArtistsView() {
                 <img
                   src={convertFileSrc(artist.artwork_path)}
                   alt={artist.name}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
               ) : (

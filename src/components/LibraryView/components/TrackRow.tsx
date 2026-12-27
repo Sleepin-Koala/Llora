@@ -28,6 +28,8 @@ export const TrackRow: React.FC<TrackRowProps> = ({
             <img
               src={convertFileSrc(track.artwork_path)}
               alt={track.title}
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover"
             />
           ) : (

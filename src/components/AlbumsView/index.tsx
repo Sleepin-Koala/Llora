@@ -3,10 +3,10 @@ import { Disc3 } from "lucide-react";
 import { convertFileSrc } from "@tauri-apps/api/core";
 import { TracksStore } from "../../stores/music";
 import { TrackItem } from "../../types/Track";
-import { HandlePlay } from "../../services/handlers";
 import {  loadAlbums } from "../../utils/loadAlbum";
 import { AlbumSummary } from "../LibraryView/types/album";
 import { usePlayerStore } from "../../stores/playerStore";
+import AudioPlayer from "../../services/AudioPlayer";
 
 
 export default function AlbumsView() {
@@ -34,7 +34,7 @@ export default function AlbumsView() {
 
   function onAlbumClick(tracks : TrackItem[]){
     updateQueue(tracks)
-    HandlePlay(tracks[0])
+    AudioPlayer.HandlePlay(tracks[0])
   }
 
   return (
@@ -52,6 +52,8 @@ export default function AlbumsView() {
                 <img
                   src={convertFileSrc(album.artwork_path)}
                   alt={album.title}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
               ) : (

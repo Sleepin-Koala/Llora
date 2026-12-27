@@ -2,12 +2,12 @@ import { TracksStore } from '../../stores/music';
 import { usePlayerStore } from '../../stores/playerStore';
 import { TrackRow } from './components/TrackRow';
 import { TrackTableProps } from './types/types';
-import { HandlePlay } from '../../services/handlers';
 import { invoke } from '@tauri-apps/api/core';
 import { Loader2, FolderOpen } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { TrackItem } from '../../types/Track';
 import { open } from "@tauri-apps/plugin-dialog";
+import AudioPlayer from '../../services/AudioPlayer/';
 
 function TrackTable({
   tracks,
@@ -66,6 +66,8 @@ export default function LibraryView() {
 
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+
   const scanPath = async (folderPath: string) => {
     setError(null);
     setIsLoading(true);
@@ -78,6 +80,8 @@ export default function LibraryView() {
       setIsLoading(false);
     }
   };
+
+
   useEffect(() => {
     const savedPath = localStorage.getItem('path');
     if (savedPath && tracks.length === 0) {
@@ -98,6 +102,9 @@ export default function LibraryView() {
       setError(String(e));
     }
   };
+
+
+
   if (isLoading) {
     return (
       <div className="flex h-full flex-col items-center justify-center gap-(--space-4)">
@@ -138,5 +145,5 @@ export default function LibraryView() {
       </div>
     );
   }
-  return <TrackTable tracks={tracks} onPlay={HandlePlay} />;
+  return <TrackTable tracks={tracks} onPlay={AudioPlayer.HandlePlay} />;
 }

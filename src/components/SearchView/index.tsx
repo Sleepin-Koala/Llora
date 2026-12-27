@@ -3,12 +3,12 @@ import { Disc3, Mic2, Music, Search, X } from "lucide-react";
 import { convertFileSrc } from "@tauri-apps/api/core";
 import { TracksStore } from "../../stores/music";
 import { usePlayerStore } from "../../stores/playerStore";
-import { HandlePlay, handleGroupTrack } from "../../services/handlers";
 import { TrackItem } from "../../types/Track";
 import { formatDuration } from "../../utils/format";
 import { loadAlbums } from "../../utils/loadAlbum";
 import { AlbumSummary } from "../LibraryView/types/album";
 import { ArtistMatch, loadArtist } from "../../utils/loadArtist";
+import AudioPlayer from "../../services/AudioPlayer";
 
 
 
@@ -65,6 +65,8 @@ function SongSection({matchingSongs , current_song_id} : {matchingSongs : TrackI
                             <img
                               src={convertFileSrc(track.artwork_path)}
                               alt={track.title}
+                              loading="lazy"
+                              decoding="async"
                               className="w-full h-full object-cover"
                             />
                           ) : (
@@ -118,7 +120,7 @@ function AlbumsSection({matchingAlbums} : {matchingAlbums : AlbumSummary[]}){
                   <li key={album.key}>
                     <button
                       type="button"
-                      onClick={() => handleGroupTrack(album.tracks)}
+                      onClick={() => AudioPlayer.handleGroupTrack(album.tracks)}
                       className="w-full flex items-center gap-(--space-3) p-(--space-2) rounded-(--radius-sm) text-left hover:bg-(--color-surface-hover) transition-colors cursor-pointer"
                     >
                       <div className="w-10 h-10 rounded-(--radius-artwork) overflow-hidden bg-(--color-surface-elevated) flex items-center justify-center flex-none">
@@ -126,6 +128,8 @@ function AlbumsSection({matchingAlbums} : {matchingAlbums : AlbumSummary[]}){
                           <img
                             src={convertFileSrc(album.artwork_path)}
                             alt={album.title}
+                            loading="lazy"
+                            decoding="async"
                             className="w-full h-full object-cover"
                           />
                         ) : (
@@ -174,7 +178,7 @@ function ArtistSection({matchingArtists} : {matchingArtists : ArtistMatch[]}){
                   <li key={artist.name}>
                     <button
                       type="button"
-                      onClick={() => handleGroupTrack(artist.tracks)}
+                      onClick={() => AudioPlayer.handleGroupTrack(artist.tracks)}
                       className="w-full flex items-center gap-(--space-3) p-(--space-2) rounded-(--radius-sm) text-left hover:bg-(--color-surface-hover) transition-colors cursor-pointer"
                     >
                       <div className="w-10 h-10 rounded-full overflow-hidden bg-(--color-surface-elevated) flex items-center justify-center flex-none">
@@ -182,6 +186,8 @@ function ArtistSection({matchingArtists} : {matchingArtists : ArtistMatch[]}){
                           <img
                             src={convertFileSrc(artist.artwork_path)}
                             alt={artist.name}
+                            loading="lazy"
+                            decoding="async"
                             className="w-full h-full object-cover"
                           />
                         ) : (
