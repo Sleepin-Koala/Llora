@@ -1,6 +1,6 @@
 import { ChangeEvent } from "react";
 import { invoke } from "@tauri-apps/api/core";
-import { THRESHOLD_FOR_ONE_ADDED_SONG, VOLUME_KEY } from "../../stores/const";
+import { VOLUME_KEY } from "../../stores/const";
 import { usePlayerStore } from "../../stores/playerStore";
 import { useSettingsStore } from "../../stores/settingsStore";
 import { TrackItem } from "../../types/Track";
@@ -26,11 +26,20 @@ const audio =  {
 
  async HandleTogglePlay() {
   try {
-    const playerStore = usePlayerStore.getState()
-    playerStore.is_playing ? await audioPlayerBackend.pause() : await audioPlayerBackend.resume()
-    playerStore.toggle_is_playing()
+    const playerStore = usePlayerStore.getState();
+    if (playerStore.is_playing) {
+      await audioPlayerBackend.pause();
+      playerStore.toggle_is_playing();
+    } else if (playerStore.current_track) {
+      const status = await audioPlayerBackend.getStatus();
+      if (status.is_empty) {
+        await audio.HandlePlay(playerStore.current_track);
+      } else {
+        await audioPlayerBackend.resume();
+        playerStore.toggle_is_playing();
+      }
+    }
     lastPositionTickMs = usePlayerStore.getState().is_playing ? Date.now() : null;
-    
   }
   catch {
     console.log("erreur")
@@ -42,8 +51,9 @@ const audio =  {
   const nextVolume = Number(e.target.value);
   localStorage.setItem(VOLUME_KEY , String(nextVolume));
   try {
-    const playerStore = usePlayerStore.getState()
-    await audioPlayerBackend.setVolume(ajustSound(nextVolume, "squared"));
+    const playerStore = usePlayerStore.getState();
+    const curve = useSettingsStore.getState().volumeCurve;
+    await audioPlayerBackend.setVolume(ajustSound(nextVolume, curve));
     playerStore.set_volume(nextVolume)
   } catch (err) {
     console.error("Failed to set volume:", err);
@@ -52,9 +62,18 @@ const audio =  {
 
  async  changeVolumeTo(volume : number){
   try {
-     await audioPlayerBackend.setVolume(ajustSound(volume, "squared"));
+     const curve = useSettingsStore.getState().volumeCurve;
+     await audioPlayerBackend.setVolume(ajustSound(volume, curve));
   } catch (err){
     console.error("Somehting get wrong")
+  }
+},
+
+ async changeSpeed(speed: number) {
+  try {
+    await audioPlayerBackend.setSpeed(speed);
+  } catch (err) {
+    console.error("Failed to set speed:", err);
   }
 },
 
@@ -135,10 +154,11 @@ const audio =  {
 
     // check whether the time recorded is above the limit for one added song 
     const updated = usePlayerStore.getState();//getState again , because it is not the at the same state , state is critical here
+    const threshold = useSettingsStore.getState().playCountThreshold / 100;
     if (
       !updated.has_counted_play &&
       current_track.duration_secs > 0 &&
-      updated.listened_secs >= current_track.duration_secs * THRESHOLD_FOR_ONE_ADDED_SONG
+      updated.listened_secs >= current_track.duration_secs * threshold
     ) {
       updated.set_has_counted_play(true);
       invoke("increment_play_count", { trackId: current_track.id }).catch(console.error);

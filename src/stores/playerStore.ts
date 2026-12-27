@@ -19,6 +19,7 @@ interface PlayerStoreProps {
 
 
   set_current_track: (track: TrackItem) => void;
+  restore_last_track: (track: TrackItem) => void;
   toggle_is_playing: () => void;
   set_is_finished: (value : boolean) => void;
   toggle_is_finished: () => void;
@@ -77,6 +78,17 @@ export const usePlayerStore = create<PlayerStoreProps>((set) => ({
       duration : track.duration_secs,
       is_playing: true,
       is_finished : false
+    }),
+
+  restore_last_track: (track) =>
+    set({
+      current_track: track,
+      current_time: 0,
+      listened_secs: 0,
+      has_counted_play: false,
+      duration: track.duration_secs,
+      is_playing: false,
+      is_finished: false,
     }),
 
   toggle_is_playing: () =>

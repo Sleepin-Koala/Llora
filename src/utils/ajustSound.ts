@@ -1,11 +1,10 @@
+export type AjustingType = "linear" | "squared";
 
-
-type ajustingType = "squared"
-
-export function ajustSound(pseudoVolume : number, ajustType : ajustingType) {
-    switch(ajustType) {
-        case "squared": return Math.pow(pseudoVolume,2);
-        // TODO: implements direct decibel driven reduction
-    }
-
+export function ajustSound(pseudoVolume: number, ajustType: AjustingType): number {
+  switch (ajustType) {
+    case "linear":
+      return pseudoVolume;
+    case "squared":
+      return Math.pow(pseudoVolume, 2);
+  }
 }

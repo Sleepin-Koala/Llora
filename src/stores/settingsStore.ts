@@ -1,5 +1,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { TrackItem } from "../types/Track";
+import { AjustingType } from "../utils/ajustSound";
 
 export type LyricsSize = "compact" | "normal" | "large";
 
@@ -35,6 +37,18 @@ interface SettingsState {
   toggleQueueListOnClick: () => void;
   allowProgressSeek: boolean;
   toggleAllowProgressSeek: () => void;
+  rememberLastTrack: boolean;
+  toggleRememberLastTrack: () => void;
+  lastTrack: TrackItem | null;
+  setLastTrack: (track: TrackItem | null) => void;
+  volumeCurve: AjustingType;
+  setVolumeCurve: (curve: AjustingType) => void;
+  playbackSpeed: number;
+  setPlaybackSpeed: (speed: number) => void;
+  playCountThreshold: number;
+  setPlayCountThreshold: (percent: number) => void;
+  playCountThresholdCustom: boolean;
+  setPlayCountThresholdCustom: (custom: boolean) => void;
 }
 
 export const useSettingsStore = create<SettingsState>()(
@@ -70,6 +84,21 @@ export const useSettingsStore = create<SettingsState>()(
       allowProgressSeek: true,
       toggleAllowProgressSeek: () =>
         set((state) => ({ allowProgressSeek: !state.allowProgressSeek })),
+      rememberLastTrack: true,
+      toggleRememberLastTrack: () =>
+        set((state) => ({ rememberLastTrack: !state.rememberLastTrack })),
+      lastTrack: null,
+      setLastTrack: (lastTrack) => set({ lastTrack }),
+      volumeCurve: "squared",
+      setVolumeCurve: (volumeCurve) => set({ volumeCurve }),
+      playbackSpeed: 1,
+      setPlaybackSpeed: (playbackSpeed) => set({ playbackSpeed }),
+      playCountThreshold: 70,
+      setPlayCountThreshold: (playCountThreshold) =>
+        set({ playCountThreshold: Math.min(100, Math.max(10, playCountThreshold)) }),
+      playCountThresholdCustom: false,
+      setPlayCountThresholdCustom: (playCountThresholdCustom) =>
+        set({ playCountThresholdCustom }),
     }),
     {
       name: "llora-settings",

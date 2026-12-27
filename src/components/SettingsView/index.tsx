@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { AppearanceView } from "./components/appearanceView";
+import { AudioSettingsView } from "./components/AudioSettingsView";
 import { GeneralView } from "./components/GeneralView";
 import { LyricsSettingsView } from "./components/LyricsSettingsView";
 
-type SettingCategoryType = "general" | "appearance" | "lyrics";
+type SettingCategoryType = "general" | "audio" | "appearance" | "lyrics";
 
 interface SettingCategory {
   id: SettingCategoryType;
@@ -15,7 +16,12 @@ const SETTINGS_CATEGORIES: SettingCategory[] = [
   {
     id: "general",
     name: "General",
-    desc: "Manage your local music folder and library indexing.",
+    desc: "Manage your local music folder, playback rules, and library indexing.",
+  },
+  {
+    id: "audio",
+    name: "Audio",
+    desc: "Tune volume response curves and playback speed.",
   },
   {
     id: "appearance",
@@ -63,6 +69,7 @@ export default function SettingsView() {
       </header>
 
       {category === "general" && <GeneralView />}
+      {category === "audio" && <AudioSettingsView />}
       {category === "appearance" && <AppearanceView />}
       {category === "lyrics" && <LyricsSettingsView />}
     </div>
