@@ -12,12 +12,17 @@ interface PlayerStoreProps {
   duration: number;
   volume: number;
   queue : TrackItem[];
+  original_queue : TrackItem[];
   current_index : number;
+  is_looped : boolean;
+  is_shuffled : boolean;
+
 
   set_current_track: (track: TrackItem) => void;
   toggle_is_playing: () => void;
   set_is_finished: (value : boolean) => void;
   toggle_is_finished: () => void;
+  toggle_loop: () => void;
   set_current_time: (value: number) => void;
   add_listened_secs: (delta: number) => void;
   set_has_counted_play: (value: boolean) => void;
@@ -26,9 +31,19 @@ interface PlayerStoreProps {
 
   //queue
   set_queue: (musics : TrackItem[], startIndex?: number) => void
+  toggle_shuffle: () => void
 
   add_index: () =>void
   back_index: () =>void
+}
+
+function shuffleArray<T>(items: T[]): T[] {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
 }
 
 const savedVolume = localStorage.getItem(VOLUME_KEY);
@@ -46,8 +61,11 @@ export const usePlayerStore = create<PlayerStoreProps>((set) => ({
   is_finished : false,
   duration: 0,
   volume: initialVolume,
-  queue : [], 
+  queue : [],
+  original_queue : [],
   current_index : 0,
+  is_looped : false,
+  is_shuffled : false,
 
   
   set_current_track: (track) =>
@@ -66,6 +84,9 @@ export const usePlayerStore = create<PlayerStoreProps>((set) => ({
 
   toggle_is_finished: () =>
     set((state) => ({ is_finished: !state.is_finished })),
+
+  toggle_loop: () =>
+    set((state) => ({ is_looped: !state.is_looped })),
 
   set_is_finished: (value) =>
     set({ is_finished: value }),
@@ -87,7 +108,45 @@ export const usePlayerStore = create<PlayerStoreProps>((set) => ({
     set({ volume: value }),
 
 
-  set_queue: (musics : TrackItem[], startIndex = 0) => set({queue : musics , current_index : startIndex}),
+  set_queue: (musics : TrackItem[], startIndex = 0) =>
+    set({
+      queue : musics,
+      original_queue : [],
+      current_index : startIndex,
+      is_shuffled : false,
+    }),
+
+  toggle_shuffle: () =>
+    set((state) => {
+      if (state.queue.length <= 1) return state;
+
+      if (state.is_shuffled) {
+        const restored = state.original_queue.length > 0 ? state.original_queue : state.queue;
+        const activeId = state.current_track?.id;
+        const restoredIdx = activeId ? restored.findIndex((t) => t.id === activeId) : 0;
+        return {
+          queue: restored,
+          original_queue: [],
+          current_index: restoredIdx >= 0 ? restoredIdx : 0,
+          is_shuffled: false,
+        };
+      }
+
+      const activeTrack = state.current_track ?? state.queue[state.current_index];
+      const others = activeTrack
+        ? state.queue.filter((t) => t.id !== activeTrack.id)
+        : state.queue;
+      const shuffled = activeTrack
+        ? [activeTrack, ...shuffleArray(others)]
+        : shuffleArray(others);
+
+      return {
+        original_queue: state.queue,
+        queue: shuffled,
+        current_index: 0,
+        is_shuffled: true,
+      };
+    }),
 
 
   add_index: () => set((v)=>({current_index : v.current_index+1})),

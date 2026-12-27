@@ -17,7 +17,7 @@ interface ControlButtonItem {
   onClick: () => void;
   isPrimary?: boolean;
   isActive?: boolean;
-  disabled: boolean;
+  disabled?: boolean;
 }
 
 export function Controls({
@@ -29,6 +29,10 @@ export function Controls({
 }: ControlsProps) {
 
   const queue = usePlayerStore((p)=>p.queue)
+  const looped = usePlayerStore((p)=>p.is_looped)
+  const toogle_looped = usePlayerStore((p)=>p.toggle_loop)
+  const isShuffled = usePlayerStore((p)=>p.is_shuffled)
+  const toggleShuffle = usePlayerStore((p)=>p.toggle_shuffle)
 
   const iconButtonClass =
     "inline-flex items-center justify-center w-8 h-8 rounded-full text-(--color-text-secondary) transition-all duration-150 ease-out hover:not-disabled:text-(--color-text-primary) hover:not-disabled:bg-(--color-surface-elevated) hover:not-disabled:scale-105 active:not-disabled:scale-90 disabled:opacity-35 disabled:pointer-events-none cursor-pointer";
@@ -40,8 +44,8 @@ export function Controls({
       id: "shuffle",
       label: "Toggle shuffle",
       icon: <Shuffle size={16} strokeWidth={1.75} aria-hidden="true" />,
-      onClick: () => {},
-      isActive: false,
+      onClick: toggleShuffle,
+      isActive: isShuffled,
       disabled: queue.length <= 1
     },
     {
@@ -77,8 +81,8 @@ export function Controls({
       id: "repeat",
       label: "Toggle repeat",
       icon: <Repeat size={16} strokeWidth={1.75} aria-hidden="true" />,
-      onClick: () => {},
-      isActive: false,
+      onClick: toogle_looped,
+      isActive: looped,
       disabled: false
 
     },
@@ -93,10 +97,11 @@ export function Controls({
           onClick={btn.onClick}
           disabled={btn.disabled}
           aria-label={btn.label}
+          aria-pressed={!btn.isPrimary ? btn.isActive : undefined}
           className={
             btn.isPrimary
               ? primaryButtonClass
-              : `${iconButtonClass} ${btn.isActive ? "text-(--color-accent)" : ""}`
+              : `${iconButtonClass} ${btn.isActive ? "text-(--color-accent) bg-(--color-accent-soft)" : ""}`
           }
         >
           {btn.icon}

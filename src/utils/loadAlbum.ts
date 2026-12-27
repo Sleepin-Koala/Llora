@@ -1,4 +1,4 @@
-import { AlbumSummary } from "../components/LibraryView/types/album";
+import { AlbumSummary } from "../components/Library/LibraryView/types/album";
 import { TrackItem } from "../types/Track";
 
 

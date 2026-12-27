@@ -134,7 +134,7 @@ const audio =  {
 
 
     // check whether the time recorded is above the limit for one added song 
-    const updated = usePlayerStore.getState();
+    const updated = usePlayerStore.getState();//getState again , because it is not the at the same state , state is critical here
     if (
       !updated.has_counted_play &&
       current_track.duration_secs > 0 &&
@@ -147,7 +147,10 @@ const audio =  {
     lastPositionTickMs = null;
   }
 
-  if (p >= current_track.duration_secs) store.toggle_is_finished();
+  if (p >= current_track.duration_secs) {    
+    store.toggle_is_finished();
+    if (store.is_looped) audio.HandlePlay(current_track)
+    }
 
 },
 
@@ -166,6 +169,8 @@ const audio =  {
   }
 
   
+
+
 
 
 }
