@@ -1,4 +1,4 @@
-import { Volume2 } from "lucide-react";
+import { Volume2, VolumeOff } from "lucide-react";
 import { ChangeEvent, CSSProperties, useState } from "react";
 import { usePlayerStore } from "../../../stores/playerStore";
 import AudioPlayer from "../../../services/AudioPlayer";
@@ -20,12 +20,21 @@ export function VolumeExtra() {
 
     return (
       <div className="flex items-center  justify-center gap-2">
+
+        {ramVolume != 0 ? 
         <Volume2
           className="text-[var(--color-text-muted)]"
           size={18}
           strokeWidth={1.6}
           aria-hidden="true"
+        /> : <VolumeOff
+          className="text-[var(--color-text-muted)]"
+          size={18}
+          strokeWidth={1.6}
+          aria-hidden="true"
         />
+
+        }
         <input
           className="appearance-none h-4 bg-transparent cursor-pointer disabled:cursor-default disabled:opacity-55 focus-visible:outline-offset-6 w-21 flex-none
                      [&::-webkit-slider-runnable-track]:h-0.5 [&::-webkit-slider-runnable-track]:rounded-full [&::-webkit-slider-runnable-track]:bg-[linear-gradient(to_right,var(--color-accent)_var(--range-progress,0%),var(--color-border)_var(--range-progress,0%))]
