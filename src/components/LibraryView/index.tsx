@@ -1,13 +1,24 @@
 import { TracksStore } from '../../stores/music';
 import { usePlayerStore } from '../../stores/playerStore';
+import { useSettingsStore } from '../../stores/settingsStore';
 import { TrackRow } from './components/TrackRow';
 import { TrackTableProps } from './types/types';
 import { invoke } from '@tauri-apps/api/core';
-import { Loader2, FolderOpen } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import { Loader2, FolderOpen, ArrowUp, ArrowDown, ArrowUpDown } from 'lucide-react';
+import { useState, useEffect, useMemo } from 'react';
 import { TrackItem } from '../../types/Track';
 import { open } from "@tauri-apps/plugin-dialog";
 import AudioPlayer from '../../services/AudioPlayer/';
+
+type SortKey = "title" | "artist" | "album" | "duration_secs";
+type SortDirection = "asc" | "desc";
+
+const SORTABLE_COLUMNS: { key: SortKey; label: string; className?: string; alignRight?: boolean }[] = [
+  { key: "title", label: "Title", className: "pl-2" },
+  { key: "artist", label: "Artist" },
+  { key: "album", label: "Album", className: "hidden md:table-cell" },
+  { key: "duration_secs", label: "Duration", className: "text-right pr-4", alignRight: true },
+];
 
 function TrackTable({
   tracks,
@@ -17,6 +28,31 @@ function TrackTable({
 }: TrackTableProps) {
 
   const currentTrack = usePlayerStore((p) => p.current_track);
+  const [sortKey, setSortKey] = useState<SortKey | null>(null);
+  const [sortDir, setSortDir] = useState<SortDirection>("asc");
+
+  function handleSort(key: SortKey) {
+    if (sortKey === key) {
+      setSortDir((prev) => (prev === "asc" ? "desc" : "asc"));
+    } else {
+      setSortKey(key);
+      setSortDir("asc");
+    }
+  }
+
+  const sortedTracks = useMemo(() => {
+    if (!sortKey) return tracks;
+
+    const factor = sortDir === "asc" ? 1 : -1;
+    return [...tracks].sort((a, b) => {
+      if (sortKey === "duration_secs") {
+        return (a.duration_secs - b.duration_secs) * factor;
+      }
+      const valA = (a[sortKey] ?? "").toString();
+      const valB = (b[sortKey] ?? "").toString();
+      return valA.localeCompare(valB, undefined, { sensitivity: "base" }) * factor;
+    });
+  }, [tracks, sortKey, sortDir]);
 
   return (
     <div className="flex-1 overflow-y-auto mt-(--space-2) pr-1 scroll-smooth select-none relative z-10">
@@ -24,26 +60,51 @@ function TrackTable({
         <thead className="sticky top-0 z-20 bg-(--color-bg)/95 backdrop-blur-sm font-(family-name:--font-mono) text-(length:--text-2xs) text-(--color-text-muted) uppercase tracking-(--tracking-wider)">
           <tr className="h-9 border-b border-(--color-border-subtle)">
             <th className="w-12 font-normal" scope="col"></th>
-            <th className="pl-2 font-normal" scope="col">
-              Title
-            </th>
-            <th className="font-normal" scope="col">
-              Artist
-            </th>
-            <th className="font-normal hidden md:table-cell" scope="col">
-              Album
-            </th>
-
-            <th className="text-right pr-4 font-normal" scope="col">
-              Duration
-            </th>
+            {SORTABLE_COLUMNS.map(({ key, label, className = "", alignRight }) => {
+              const isActive = sortKey === key;
+              return (
+                <th
+                  key={key}
+                  className={`font-normal ${className}`}
+                  scope="col"
+                  aria-sort={isActive ? (sortDir === "asc" ? "ascending" : "descending") : "none"}
+                >
+                  <button
+                    type="button"
+                    onClick={() => handleSort(key)}
+                    className={`group inline-flex items-center gap-1.5 py-1 transition-colors cursor-pointer ${
+                      alignRight ? "flex-row-reverse ml-auto" : ""
+                    } ${
+                      isActive
+                        ? "text-(--color-accent)"
+                        : "hover:text-(--color-text-primary)"
+                    }`}
+                  >
+                    <span>{label}</span>
+                    {isActive ? (
+                      sortDir === "asc" ? (
+                        <ArrowUp size={12} aria-hidden="true" />
+                      ) : (
+                        <ArrowDown size={12} aria-hidden="true" />
+                      )
+                    ) : (
+                      <ArrowUpDown
+                        size={12}
+                        className="opacity-0 group-hover:opacity-60 transition-opacity"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </button>
+                </th>
+              );
+            })}
             <th className="w-20 font-normal" scope="col"></th>
           </tr>
         </thead>
         <tbody className="divide-y divide-(--color-border-subtle) text-(length:--text-base)">
-          {tracks.map((track) => (
+          {sortedTracks.map((track) => (
             <TrackRow
-              key={track.title}
+              key={track.id}
               track={track}
               isActive={currentTrack?.id === track.id}
               onPlay={onPlay}
@@ -82,8 +143,10 @@ export default function LibraryView() {
   };
 
 
+  const savedPath = useSettingsStore((s) => s.musicFolder);
+  const setMusicFolder = useSettingsStore((s) => s.setMusicFolder);
+
   useEffect(() => {
-    const savedPath = localStorage.getItem('path');
     if (savedPath && tracks.length === 0) {
       scanPath(savedPath);
     }
@@ -95,7 +158,7 @@ export default function LibraryView() {
     try {
       const path = await open({ directory: true, multiple: false });
       if (path) {
-        localStorage.setItem('path', path);
+        setMusicFolder(path);
         await scanPath(path);
       }
     } catch (e) {
