@@ -1,7 +1,13 @@
-use rusqlite::Connection;
-use crate::r#type::TrackItem;
+
+use rusqlite::{Connection};
+use crate::{database::select::get_musics_path::get_musics_path, r#type::TrackItem};
 
 pub fn get_all_tracks(conn: &Connection) -> Result<Vec<TrackItem>, String> {
+
+    let v = get_musics_path(&conn);
+
+
+
     let mut stmt = conn
         .prepare(
             "SELECT 
@@ -38,7 +44,11 @@ pub fn get_all_tracks(conn: &Connection) -> Result<Vec<TrackItem>, String> {
 
     let mut tracks = Vec::new();
     for track in rows {
+        
         tracks.push(track.map_err(|e| e.to_string())?);
     }
     Ok(tracks)
 }
+
+
+

@@ -1,8 +1,8 @@
+use lofty::picture::Picture;
 use rodio::MixerDeviceSink;
-use serde::Serialize;
 use rodio::Player;
 
-#[derive(Debug, Serialize)]
+#[derive(Debug)]
 pub struct TrackMetadata {
     pub title: String,
     pub artist: String,
@@ -11,7 +11,7 @@ pub struct TrackMetadata {
 
     pub duration_secs: u64,
     pub file_path: String,
-    pub artwork_path : Option<String>
+    pub artwork : Option<Picture>
 }
 
 #[derive(serde::Serialize)]

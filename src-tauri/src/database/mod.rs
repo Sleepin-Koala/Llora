@@ -1,7 +1,13 @@
-mod create_database;
-mod get_all_tracks;
-mod insert_album;
+mod create;
+mod insert;
+mod select;
+mod delete;
+mod update;
 
-pub use create_database::create_database;
-pub use get_all_tracks::get_all_tracks;
-pub use insert_album::insert_album;
+pub use create::create_database::create_database;
+pub use insert::insert_album::insert_album;
+pub use insert::insert_track::insert_track;
+pub use select::get_all_tracks::get_all_tracks;
+pub use select::get_musics_path::get_musics_path;
+pub use delete::delete_music::delete_music;
+pub use update::update_album::update_album;

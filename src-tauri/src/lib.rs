@@ -3,9 +3,11 @@ use std::sync::Mutex;
 
 mod r#type;
 use crate::r#type::AudioState;
+
 pub mod database;
 pub mod cache;
-pub mod engine;
+pub mod audio;
+pub mod files;
 pub mod utils;
 
 
@@ -24,18 +26,18 @@ pub fn run() {
         .plugin(tauri_plugin_fs::init())
         .plugin(tauri_plugin_dialog::init())
         .invoke_handler(tauri::generate_handler![
-            utils::scan_folder,
-            utils::get_lyrics,
-            engine::play_music,
-            engine::pause_music,
-            engine::resume_music,
-            engine::toggle_playback,
-            engine::stop_music,
-            engine::set_volume,
-            engine::set_speed,
-            engine::skip_current,
-            engine::get_position,
-            engine::get_player_status
+            files::scan_folder::scan_folder,
+            audio::get_lyrics::get_lyrics,
+            audio::commands::play_music,
+            audio::commands::pause_music,
+            audio::commands::resume_music,
+            audio::commands::toggle_playback,
+            audio::commands::stop_music,
+            audio::commands::set_volume,
+            audio::commands::set_speed,
+            audio::commands::skip_current,
+            audio::commands::get_position,
+            audio::commands::get_player_status
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
