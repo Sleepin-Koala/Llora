@@ -1,7 +1,7 @@
 import { FileUp, Pencil } from "lucide-react";
 import { open } from "@tauri-apps/plugin-dialog";
-import { DatabaseService, LyricsEditorMode } from "../../../../services/database";
-import { SegmentedControl } from "../../../widgets/SegmentedControl";
+import { DatabaseService, LyricsEditorMode } from "../../../services/database";
+import { SegmentedControl } from "../../widgets/SegmentedControl";
 
 const LYRICS_MODES: {
   id: LyricsEditorMode;

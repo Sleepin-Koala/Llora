@@ -1,19 +1,16 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { Check, Music, Save, Tag } from "lucide-react";
 import { useNavigate, useParams } from "react-router";
-import { TracksStore } from "../../../stores/music";
-import { DatabaseService, LyricsEditorMode } from "../../../services/database";
-import { Artwork } from "../../widgets/Artwork";
-import { BackButton } from "../../widgets/BackButton";
-import { EmptyState } from "../../widgets/EmptyState";
+import { TracksStore } from "../../stores/music";
+import { DatabaseService, LyricsEditorMode } from "../../services/database";
+import { Artwork } from "../widgets/Artwork";
+import { BackButton } from "../widgets/BackButton";
+import { EmptyState } from "../widgets/EmptyState";
 import { LyricsEditorSection } from "./components/LyricsEditorSection";
 import { TagFields } from "./components/TagFields";
+import { detectLyricsMode } from "../../utils/detectLyricsMode";
 
-function detectLyricsMode(raw: string): LyricsEditorMode {
-  if (raw.includes("<tt") && raw.includes("<p")) return "ttml";
-  if (/^\[\d{1,2}:\d{2}/m.test(raw)) return "synced";
-  return "unsynced";
-}
+
 
 export default function EditTagView() {
   const { id } = useParams();
@@ -41,6 +38,8 @@ export default function EditTagView() {
   useEffect(() => {
     let cancelled = false;
     if (!track) return;
+
+
     DatabaseService.getRawLyrics(track.file_path)
       .then((raw) => {
         if (cancelled || !raw) return;
@@ -48,7 +47,11 @@ export default function EditTagView() {
         setLyricsMode(detectLyricsMode(raw));
       })
       .catch(() => {});
+
+
     return () => { cancelled = true; };
+
+
   }, [track]);
 
   if (!track) return <EmptyState icon={Music} title="Track not found" action={<BackButton label="Go back" />} />;
@@ -62,6 +65,7 @@ export default function EditTagView() {
     try {
       const parsedTrack = trackNumber.trim() ? Number(trackNumber.trim()) : undefined;
       const parsedYear = releaseYear.trim() ? Number(releaseYear.trim()) : undefined;
+
       updateMusics(await DatabaseService.setTags({
         file_path: track.file_path,
         title: title.trim() || undefined,
@@ -74,6 +78,8 @@ export default function EditTagView() {
         lyrics: lyricsDirty ? lyricsText : undefined,
         lyrics_mode: lyricsDirty ? lyricsMode : undefined,
       }));
+
+      // to resume , whereever i put the text or load a file , he will put that into uslt , and then put into syly if there is 
       setSaved(true);
       setLyricsDirty(false);
       setIsEditingLyrics(false);
