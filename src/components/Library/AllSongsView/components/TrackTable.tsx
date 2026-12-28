@@ -15,8 +15,7 @@ const SORTABLE_COLUMNS: { key: SortKey; label: string; className?: string; align
   { key: "duration_secs", label: "Duration", className: "text-right pr-4", alignRight: true },
 ];
 
-export function TrackTable({ tracks, onOpenOptions = () => {} }: TrackTableProps) {
-  const currentTrack = usePlayerStore((p) => p.current_track);
+export function TrackTable({ tracks, currentTrack, onOpenOptions = () => {} }: TrackTableProps) {
   const [sortKey, setSortKey] = useState<SortKey | null>(null);
   const [sortDir, setSortDir] = useState<SortDirection>("asc");
 

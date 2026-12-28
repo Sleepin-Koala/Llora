@@ -54,9 +54,6 @@ export default function OneArtistView() {
     })
    } , [])
 
-   console.log(separator)
-  
-
 
   if (artistTracks.length === 0) {
     return <EmptyState icon={Mic2} title="Artist not found" action={<BackButton label="Go back" />} />;
@@ -94,6 +91,8 @@ export default function OneArtistView() {
       <BackButton />
       <header className="flex flex-col sm:flex-row items-start sm:items-end gap-(--space-6) p-(--space-6) rounded-(--radius-md) bg-(--color-surface) border border-(--color-border-subtle)">
         <Artwork path={artwork} alt={artistName} kind="artist" sizeClass="w-36 h-36" iconSize={44} roundedClass="rounded-full" lazy={false} className="border border-(--color-border-subtle)" />
+        
+        
         <div className="flex-1 min-w-0 flex flex-col gap-(--space-2)">
           <span className="font-(family-name:--font-mono) text-(length:--text-2xs) uppercase tracking-(--tracking-wider) text-(--color-accent)">Artist</span>
           <h1 className="text-(length:--text-2xl) font-semibold text-(--color-text-primary) truncate">{artistName}</h1>
@@ -111,6 +110,9 @@ export default function OneArtistView() {
             </button>
           </div>
         </div>
+
+
+        
       </header>
 
     {CanBeSlipped && 

@@ -33,6 +33,8 @@ export function AppLayout() {
       }
   }
 
+  console.log(current_track)
+
 
 
   useEffect(()=> {

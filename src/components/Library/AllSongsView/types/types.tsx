@@ -10,6 +10,7 @@ export interface TrackRowProps {
 
 export interface TrackTableProps {
   tracks: TrackItem[];
+  currentTrack: TrackItem | null;
   onPlay?: (track: TrackItem) => void;
   onOpenOptions?: (track: TrackItem) => void;
 }

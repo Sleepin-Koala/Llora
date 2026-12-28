@@ -8,6 +8,7 @@ export interface TrackInfoProps {
 }
 
 export function TrackInfo({ currentTrack }: TrackInfoProps) {
+  const artists = currentTrack ? currentTrack.artists ? currentTrack.artists : [currentTrack.artist] : []
   return (
     <div className="flex items-center gap-(--space-3) min-w-0">
       <Artwork
@@ -33,12 +34,19 @@ export function TrackInfo({ currentTrack }: TrackInfoProps) {
           </div>
         )}
         {currentTrack ? (
-          <Link
-            to={getArtistRoute(currentTrack.artist)}
-            className="truncate text-(length:--text-xs) text-(--color-text-muted) hover:text-(--color-accent) hover:underline transition-colors"
-          >
-            {currentTrack.artist}
-          </Link>
+          <div className="flex gap-1">
+            {artists.map((artist, index) => {
+              const comma = index != artists.length - 1;
+              return (
+                <Link
+                  to={getArtistRoute(artist)}
+                  onClick={(e) => e.stopPropagation()}
+                  className="block truncate text-(length:--text-xs) text-(--color-text-secondary) hover:text-(--color-accent) hover:underline"
+                >
+                  {artist}{comma ? "," : ""}
+                </Link>)
+            })}
+          </div>
         ) : (
           <div className="truncate text-(length:--text-xs) text-(--color-text-muted)">
             Choose a track to begin listening

@@ -5,7 +5,9 @@ import { usePlayerStore } from "../../stores/playerStore";
 import { loadAlbums } from "../../utils/loadAlbum";
 import { ArtistMatch, loadArtist } from "../../utils/loadArtist";
 import { EmptyState } from "../widgets/EmptyState";
-import { AlbumsSection, ArtistSection, SongSection } from "./components/SearchResults";
+import { AlbumsSection } from "./components/AlbumSection";
+import { ArtistSection } from "./components/ArtistSection";
+import { SongSection } from "./components/SongSection";
 
 export default function SearchView() {
   const tracks = TracksStore((p) => p.musics);

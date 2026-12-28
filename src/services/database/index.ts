@@ -25,8 +25,8 @@ export const DatabaseService = {
     await invoke<void>("increment_play_count", { trackId });
   },
 
-  async splitArtist(artistName: string): Promise<TrackItem[]> {
-    return await invoke<TrackItem[]>("split_artist", { artistName });
+  async splitArtist(artistName: string , separator: string): Promise<TrackItem[]> {
+    return await invoke<TrackItem[]>("split_artist", { artistName , separator});
   },
 
   async setTags(payload: SetTagsPayload): Promise<TrackItem[]> {

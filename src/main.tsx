@@ -3,7 +3,7 @@ import "./styles/global.css";
 import { createBrowserRouter, Navigate, RouterProvider } from "react-router";
 import { AppLayout } from "./Applayout";
 import { NavigationPath } from "./stores/core";
-import LibraryView from "./components/Library/LibraryView";
+import LibraryView from "./components/Library/AllSongsView";
 import AlbumsView from "./components/Library/AlbumsView";
 import ArtistsView from "./components/Library/ArtistsView";
 import OneSongView from "./components/Library/OneSongView";

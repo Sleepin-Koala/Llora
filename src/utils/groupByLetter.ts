@@ -32,7 +32,7 @@ export function groupByLetter<T>(
   return Array.from(map.entries())
     .sort(([a], [b]) => {
       if (a === "#") return 1;
-      if (b === "#") return -1;
+      if (b === "#") return 1;
       return a.localeCompare(b);
     })
     .map(([letter, groupItems]) => ({ letter, items: groupItems }));

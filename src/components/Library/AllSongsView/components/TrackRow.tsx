@@ -13,6 +13,7 @@ export const TrackRow: React.FC<TrackRowProps> = ({
   onOpenOptions,
 }) => {
   const [menuPos, setMenuPos] = useState<{ x: number; y: number } | null>(null);
+  const artists = track.artists ? track.artists : [track.artist];
 
   return (
     <>
@@ -41,11 +42,22 @@ export const TrackRow: React.FC<TrackRowProps> = ({
             {track.title}
           </Link>
         </td>
+
         <td className="text-(--color-text-secondary) truncate max-w-0 pr-2">
-          <Link to={getArtistRoute(track.artist)} onClick={(e) => e.stopPropagation()} className="hover:text-(--color-accent) hover:underline">
-            {track.artist}
-          </Link>
+         <div className="flex gap-1">
+                      {artists.map((artist, index)=> {
+                        const comma = index!= artists.length-1 ;
+                      return (
+                        <Link
+                      to={getArtistRoute(artist)}
+                      onClick={(e) => e.stopPropagation()}
+                      className="block truncate text-(length:--text-xs) text-(--color-text-secondary) hover:text-(--color-accent) hover:underline"
+                    >
+                      {artist}{comma ? "," : ""}
+                    </Link>)})}
+                      </div>
         </td>
+
         <td className="text-(--color-text-muted) truncate max-w-0 pr-2 hidden md:table-cell">
           <Link to={getAlbumRoute(getAlbumKey(track))} onClick={(e) => e.stopPropagation()} className="hover:text-(--color-accent) hover:underline">
             {track.album}

@@ -23,11 +23,15 @@ export function TrackLetterGrid({ groups, currentTrackId }: TrackLetterGridProps
 
   return (
     <div className="flex-1 overflow-y-auto flex flex-col gap-(--space-6) pr-1">
+      
       {groups.map((group) => (
         <LetterSection key={group.letter} letter={group.letter} count={group.items.length}>
+
           <div className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-(--space-3)">
             {group.items.map((track) => {
               const active = currentTrackId === track.id;
+              const artists = track.artists ? track.artists : [track.artist]
+
               return (
                 <div
                   key={track.id}
@@ -41,6 +45,7 @@ export function TrackLetterGrid({ groups, currentTrackId }: TrackLetterGridProps
                       list: group.items,
                     });
                   }}
+
                   className={`group flex items-center gap-(--space-3) p-(--space-2) rounded-(--radius-md) border transition-colors cursor-pointer ${
                     active
                       ? "bg-(--color-accent-soft) border-(--color-accent)"
@@ -58,13 +63,21 @@ export function TrackLetterGrid({ groups, currentTrackId }: TrackLetterGridProps
                     >
                       {track.title}
                     </Link>
-                    <Link
-                      to={getArtistRoute(track.artist)}
+
+                      <div className="flex gap-1">
+                      {artists.map((artist, index)=> {
+                        const comma = index!= artists.length-1 ;
+                      return (
+                        <Link
+                      to={getArtistRoute(artist)}
                       onClick={(e) => e.stopPropagation()}
                       className="block truncate text-(length:--text-xs) text-(--color-text-secondary) hover:text-(--color-accent) hover:underline"
                     >
-                      {track.artist}
-                    </Link>
+                      {artist}{comma ? "," : ""}
+                    </Link>)})}
+                      </div>
+
+                    
                   </div>
                   <span className="font-(family-name:--font-mono) text-(length:--text-2xs) text-(--color-text-muted) flex-none">
                     {formatDuration(track.duration_secs)}

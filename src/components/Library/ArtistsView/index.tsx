@@ -17,6 +17,10 @@ export default function ArtistsView() {
   const tracks = TracksStore((p) => p.musics);
   const groupLetters = useSettingsStore((s) => s.groupByLetter);
   const toggleGroupByLetter = useSettingsStore((s) => s.toggleGroupByLetter);
+  
+
+
+  // a simplifier - TODO : make it easy to read 
   const artists = useMemo<ArtistSummary[]>(() => {
     const map = new Map<string, { name: string; artwork_path: string | null; albums: Set<string>; tracks: TrackItem[] }>();
     for (const track of tracks) {

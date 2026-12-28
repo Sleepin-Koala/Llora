@@ -109,7 +109,7 @@ export default function LibraryView() {
       {groupLetters ? (
         <TrackLetterGrid groups={letterGroups} currentTrackId={currentTrack?.id} />
       ) : (
-        <TrackTable tracks={tracks} onPlay={AudioPlayer.HandlePlay} />
+        <TrackTable tracks={tracks} onPlay={AudioPlayer.HandlePlay} currentTrack={currentTrack} />
       )}
     </div>
   );
