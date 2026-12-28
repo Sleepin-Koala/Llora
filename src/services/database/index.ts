@@ -1,6 +1,8 @@
 import { invoke } from "@tauri-apps/api/core";
 import { TrackItem } from "../../types/Track";
 
+export type LyricsEditorMode = "unsynced" | "synced" | "ttml";
+
 export interface SetTagsPayload {
   file_path: string;
   title?: string;
@@ -10,6 +12,8 @@ export interface SetTagsPayload {
   year?: number;
   genre?: string;
   track?: number;
+  lyrics?: string;
+  lyrics_mode?: LyricsEditorMode;
 }
 
 export const DatabaseService = {
@@ -27,5 +31,13 @@ export const DatabaseService = {
 
   async setTags(payload: SetTagsPayload): Promise<TrackItem[]> {
     return await invoke<TrackItem[]>("set_tags", { payload });
+  },
+
+  async getRawLyrics(musicPath: string): Promise<string | null> {
+    return await invoke<string | null>("get_raw_lyrics", { musicPath });
+  },
+
+  async readLyricsFile(path: string): Promise<string> {
+    return await invoke<string>("read_lyrics_file", { path });
   },
 };

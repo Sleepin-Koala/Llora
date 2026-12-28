@@ -1,232 +1,11 @@
 import { FormEvent, useMemo, useState } from "react";
-import { Disc3, Mic2, Music, Search, X } from "lucide-react";
-import { Link } from "react-router";
-import { convertFileSrc } from "@tauri-apps/api/core";
+import { Search, X } from "lucide-react";
 import { TracksStore } from "../../stores/music";
 import { usePlayerStore } from "../../stores/playerStore";
-import { TrackItem } from "../../types/Track";
-import { formatDuration } from "../../utils/format";
 import { loadAlbums } from "../../utils/loadAlbum";
-import { AlbumSummary } from "../Library/LibraryView/types/album";
 import { ArtistMatch, loadArtist } from "../../utils/loadArtist";
-import AudioPlayer from "../../services/AudioPlayer";
-import { getAlbumRoute, getArtistRoute, getSongRoute } from "../../utils/routes";
-
-
-
-
-function EmptyQueryView({length } : {length : number}){
-    return(
-        <div className="flex flex-col items-center justify-center py-(--space-12) gap-(--space-2) text-center">
-          <Search size={32} strokeWidth={1.4} className="text-(--color-text-muted)" aria-hidden="true" />
-          <p className="text-(length:--text-md) font-medium text-(--color-text-primary)">
-            Search your library
-          </p>
-          <p className="text-(length:--text-sm) text-(--color-text-muted)">
-            Find songs, albums, and artists across {length} tracks.
-          </p>
-        </div>
-    )
-}
-
-
-function SongSection({matchingSongs , current_song_id} : {matchingSongs : TrackItem[] , current_song_id : string | undefined}){
-
-    return (
-        <section className="flex flex-col gap-(--space-3) p-(--space-4) rounded-(--radius-md) bg-(--color-surface) border border-(--color-border-subtle)">
-            <div className="flex items-center justify-between">
-              <h2 className="font-(family-name:--font-mono) text-(length:--text-2xs) uppercase tracking-(--tracking-wider) text-(--color-text-muted)">
-                Songs
-              </h2>
-              <span className="font-(family-name:--font-mono) text-(length:--text-2xs) text-(--color-text-muted)">
-                {matchingSongs.length}
-              </span>
-            </div>
-
-            {matchingSongs.length === 0 ? (
-              <p className="py-(--space-4) text-(length:--text-sm) text-(--color-text-muted)">
-                No matching songs
-              </p>
-            ) : (
-              <ul className="flex flex-col gap-1">
-                {matchingSongs.slice(0, 12).map((track) => {
-                  const isActive = track.id === current_song_id;
-                  return (
-                    <li key={track.id}>
-                      <div
-                        onClick={() => AudioPlayer.handleTrackClick(track, matchingSongs)}
-                        className={`w-full flex items-center gap-(--space-3) p-(--space-2) rounded-(--radius-sm) text-left transition-colors cursor-pointer ${
-                          isActive
-                            ? "bg-(--color-accent-soft)"
-                            : "hover:bg-(--color-surface-hover)"
-                        }`}
-                      >
-                        <div className="w-9 h-9 rounded-(--radius-artwork) overflow-hidden bg-(--color-surface-elevated) flex items-center justify-center flex-none">
-                          {track.artwork_path ? (
-                            <img
-                              src={convertFileSrc(track.artwork_path)}
-                              alt={track.title}
-                              loading="lazy"
-                              decoding="async"
-                              className="w-full h-full object-cover"
-                            />
-                          ) : (
-                            <Music size={15} strokeWidth={1.6} className="text-(--color-text-muted)" aria-hidden="true" />
-                          )}
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <Link
-                            to={getSongRoute(track.id)}
-                            onClick={(e) => e.stopPropagation()}
-                            className={`block truncate text-(length:--text-base) font-medium hover:underline ${
-                              isActive ? "text-(--color-accent)" : "text-(--color-text-primary)"
-                            }`}
-                          >
-                            {track.title}
-                          </Link>
-                          <Link
-                            to={getArtistRoute(track.artist)}
-                            onClick={(e) => e.stopPropagation()}
-                            className="block truncate text-(length:--text-xs) text-(--color-text-secondary) hover:text-(--color-accent) hover:underline"
-                          >
-                            {track.artist}
-                          </Link>
-                        </div>
-                        <span className="font-(family-name:--font-mono) text-(length:--text-2xs) tabular-nums text-(--color-text-muted) flex-none">
-                          {formatDuration(track.duration_secs)}
-                        </span>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          </section>
-    )
-}
-
-function AlbumsSection({matchingAlbums} : {matchingAlbums : AlbumSummary[]}){
-    return(
-        <section className="flex flex-col gap-(--space-3) p-(--space-4) rounded-(--radius-md) bg-(--color-surface) border border-(--color-border-subtle)">
-            <div className="flex items-center justify-between">
-              <h2 className="font-(family-name:--font-mono) text-(length:--text-2xs) uppercase tracking-(--tracking-wider) text-(--color-text-muted)">
-                Albums
-              </h2>
-              <span className="font-(family-name:--font-mono) text-(length:--text-2xs) text-(--color-text-muted)">
-                {matchingAlbums.length}
-              </span>
-            </div>
-
-            {matchingAlbums.length === 0 ? (
-              <p className="py-(--space-4) text-(length:--text-sm) text-(--color-text-muted)">
-                No matching albums
-              </p>
-            ) : (
-              <ul className="flex flex-col gap-1">
-                {matchingAlbums.slice(0, 12).map((album) => (
-                  <li key={album.key}>
-                    <div
-                      onClick={() => AudioPlayer.handleGroupTrack(album.tracks)}
-                      className="w-full flex items-center gap-(--space-3) p-(--space-2) rounded-(--radius-sm) text-left hover:bg-(--color-surface-hover) transition-colors cursor-pointer"
-                    >
-                      <div className="w-10 h-10 rounded-(--radius-artwork) overflow-hidden bg-(--color-surface-elevated) flex items-center justify-center flex-none">
-                        {album.artwork_path ? (
-                          <img
-                            src={convertFileSrc(album.artwork_path)}
-                            alt={album.title}
-                            loading="lazy"
-                            decoding="async"
-                            className="w-full h-full object-cover"
-                          />
-                        ) : (
-                          <Disc3 size={16} strokeWidth={1.6} className="text-(--color-text-muted)" aria-hidden="true" />
-                        )}
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <Link
-                          to={getAlbumRoute(album.key)}
-                          onClick={(e) => e.stopPropagation()}
-                          className="block truncate text-(length:--text-base) font-medium text-(--color-text-primary) hover:text-(--color-accent) hover:underline"
-                        >
-                          {album.title}
-                        </Link>
-                        <Link
-                          to={getArtistRoute(album.artist)}
-                          onClick={(e) => e.stopPropagation()}
-                          className="block truncate text-(length:--text-xs) text-(--color-text-secondary) hover:text-(--color-accent) hover:underline"
-                        >
-                          {album.artist}
-                        </Link>
-                      </div>
-                      <span className="font-(family-name:--font-mono) text-(length:--text-2xs) text-(--color-text-muted) flex-none">
-                        {album.tracks.length}
-                      </span>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
-    )
-}
-
-function ArtistSection({matchingArtists} : {matchingArtists : ArtistMatch[]}){
-    return(
-                  <section className="flex flex-col gap-(--space-3) p-(--space-4) rounded-(--radius-md) bg-(--color-surface) border border-(--color-border-subtle)">
-            <div className="flex items-center justify-between">
-              <h2 className="font-(family-name:--font-mono) text-(length:--text-2xs) uppercase tracking-(--tracking-wider) text-(--color-text-muted)">
-                Artists
-              </h2>
-              <span className="font-(family-name:--font-mono) text-(length:--text-2xs) text-(--color-text-muted)">
-                {matchingArtists.length}
-              </span>
-            </div>
-
-            {matchingArtists.length === 0 ? (
-              <p className="py-(--space-4) text-(length:--text-sm) text-(--color-text-muted)">
-                No matching artists
-              </p>
-            ) : (
-              <ul className="flex flex-col gap-1">
-                {matchingArtists.slice(0, 12).map((artist) => (
-                  <li key={artist.name}>
-                    <div
-                      onClick={() => AudioPlayer.handleGroupTrack(artist.tracks)}
-                      className="w-full flex items-center gap-(--space-3) p-(--space-2) rounded-(--radius-sm) text-left hover:bg-(--color-surface-hover) transition-colors cursor-pointer"
-                    >
-                      <div className="w-10 h-10 rounded-full overflow-hidden bg-(--color-surface-elevated) flex items-center justify-center flex-none">
-                        {artist.artwork_path ? (
-                          <img
-                            src={convertFileSrc(artist.artwork_path)}
-                            alt={artist.name}
-                            loading="lazy"
-                            decoding="async"
-                            className="w-full h-full object-cover"
-                          />
-                        ) : (
-                          <Mic2 size={16} strokeWidth={1.6} className="text-(--color-text-muted)" aria-hidden="true" />
-                        )}
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <Link
-                          to={getArtistRoute(artist.name)}
-                          onClick={(e) => e.stopPropagation()}
-                          className="block truncate text-(length:--text-base) font-medium text-(--color-text-primary) hover:text-(--color-accent) hover:underline"
-                        >
-                          {artist.name}
-                        </Link>
-                        <div className="font-(family-name:--font-mono) text-(length:--text-2xs) text-(--color-text-muted)">
-                          {artist.tracks.length} {artist.tracks.length === 1 ? "track" : "tracks"}
-                        </div>
-                      </div>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
-    )
-}
+import { EmptyState } from "../widgets/EmptyState";
+import { AlbumsSection, ArtistSection, SongSection } from "./components/SearchResults";
 
 export default function SearchView() {
   const tracks = TracksStore((p) => p.musics);
@@ -256,11 +35,9 @@ export default function SearchView() {
 
   const matchingArtists = useMemo<ArtistMatch[]>(() => {
     if (!query) return [];
-    return loadArtist(tracks).filter(
-      (a) =>
-        a.name.toLowerCase().includes(query) ||
-        a.name.toLowerCase().includes(query)
-    );;
+    return loadArtist(tracks).filter((a) =>
+      a.name.toLowerCase().includes(query)
+    );
   }, [tracks, query]);
 
   function onFormSubmit(e: FormEvent<HTMLFormElement>) {
@@ -268,7 +45,7 @@ export default function SearchView() {
   }
 
   return (
-    <div className="py-(--space-6) flex flex-col gap-(--space-6) w-full ">
+    <div className="py-(--space-6) flex flex-col gap-(--space-6) w-full">
       <form
         onSubmit={onFormSubmit}
         className="flex items-center gap-(--space-2) w-full max-w-lg h-10 px-(--space-3) border border-solid border-(--color-border-subtle) rounded-(--radius-md) bg-(--color-surface) transition-colors duration-200 focus-within:border-(--color-accent)"
@@ -301,13 +78,17 @@ export default function SearchView() {
       </form>
 
       {!query ? (
-        <EmptyQueryView length={tracks.length}/>
+        <EmptyState
+          icon={Search}
+          title="Search your library"
+          description={`Find songs, albums, and artists across ${tracks.length} tracks.`}
+          className="py-(--space-12)"
+        />
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-(--space-6) items-start w-full">
-          <SongSection matchingSongs={matchingSongs} current_song_id={currentTrackId}/>
-          <AlbumsSection matchingAlbums={matchingAlbums}/>
-          <ArtistSection matchingArtists={matchingArtists}/>
-
+          <SongSection matchingSongs={matchingSongs} currentSongId={currentTrackId} />
+          <AlbumsSection matchingAlbums={matchingAlbums} />
+          <ArtistSection matchingArtists={matchingArtists} />
         </div>
       )}
     </div>

@@ -9,7 +9,7 @@ import ArtistsView from "./components/Library/ArtistsView";
 import OneSongView from "./components/Library/OneSongView";
 import OneAlbumView from "./components/Library/OneAlbumView";
 import OneArtistView from "./components/Library/OneArtistView";
-import EditTagView from "./components/EditTagView";
+import EditTagView from "./components/Library/EditTagView";
 import SettingsView from "./components/SettingsView";
 import SearchView from "./components/SearchView";
 import LyricsView from "./components/LyricsView";
