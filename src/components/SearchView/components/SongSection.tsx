@@ -1,10 +1,8 @@
 import { Link } from "react-router";
 import { TrackItem } from "../../../types/Track";
 import { formatDuration } from "../../../utils/format";
-import { AlbumSummary } from "../../Library/AllSongsView/types/album";
-import { ArtistMatch } from "../../../utils/loadArtist";
 import AudioPlayer from "../../../services/AudioPlayer";
-import { getAlbumRoute, getArtistRoute, getSongRoute } from "../../../utils/routes";
+import {  getArtistRoute, getSongRoute } from "../../../utils/routes";
 import { Artwork } from "../../widgets/Artwork";
 import { SearchSectionCard } from "./SearchSectionCard";
 

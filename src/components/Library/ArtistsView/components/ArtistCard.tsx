@@ -1,4 +1,3 @@
-import { Split } from "lucide-react";
 import { Link } from "react-router";
 import { TrackItem } from "../../../../types/Track";
 import { getArtistRoute } from "../../../../utils/routes";

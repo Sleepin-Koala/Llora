@@ -53,7 +53,21 @@ jobs:
         with:
           tagName: v__VERSION__
           releaseName: 'Llora v__VERSION__'
-          releaseBody: "First version , hope you enjoy , open issues if there are ones (i don't how it works but i promise i will found a way)"
+          releaseBody: |
+            Since the v0.2.0 release, I have added:
+            - **Tag & Lyrics Editor** — edit audio tags directly in the app (dedicated ID3v2 handling for MP3, `lofty` for other formats) plus embedded unsynced, LRC synced, and TTML lyrics (upload from file or edit inline).
+            - **Improved Lyrics Viewer & Priority** — parses TTML, SYLT, LRC, and plain unsynced lyrics cleanly with a configurable source priority (default `TTML > SYLT > USLT`), text scale, and custom active/nearby/distant colors.
+            - **Right-Click Context Menu** — quick actions on tracks in Library (including letter grid view) to jump straight to tag editing.
+            - **Detail Views & Linked Navigation** — dedicated Song, Album, and Artist pages linked from track, album, and artist names across the app.
+            - **Artist Table & Split-Artist Tool** — normalized artist & `track_artists` database schema, plus a dialog to split artist names separated by `,` or `;` while preserving play counts.
+            - **Sortable Library & A–Z Letter Grid** — click column headers to sort, view library/album/artist counts and total duration, and toggle letter-grouped grid view.
+            - **Audio & Playback Controls** — seekable progress bar (with a toggle to lock seeking), queue shuffle, playback speed, volume curves, muted icon at 0%, and remember last track on launch.
+            - **Play Count Tracking** — automatic play counter triggered at a configurable listen threshold (with custom slider), ignoring direct seeks past the threshold.
+            - **Linux MPRIS Integration** — control Llora with `playerctl` and desktop media widgets on Linux.
+            - **New Themes & Appearance Settings** — added Neo-Brutalist, Retro XP, Glassmorphism, Neumorphism, Flat Design, Cyberpunk HUD, and Liquid Glass themes, plus a player bar blur toggle.
+            - **Performance & Refactoring** — faster folder scanning, resized cached covers, lazy-loaded images, persisted Zustand settings, and reusable UI widgets.
+            - **Bug Fixes** — fixed artist links after splitting names and renamed the default app name to Llora.
+            Hope you enjoy! Open issues if you find any (I don't know how it works yet, but I promise I will find a way).
           releaseDraft: true
           prerelease: false
           args: ${{ matrix.args }}

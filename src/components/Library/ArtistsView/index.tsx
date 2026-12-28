@@ -1,15 +1,13 @@
-import { useMemo, useState } from "react";
-import { Mic2, Split } from "lucide-react";
+import { useMemo } from "react";
+import { Mic2 } from "lucide-react";
 import { useNavigate } from "react-router";
 import { TracksStore } from "../../../stores/music";
 import { useSettingsStore } from "../../../stores/settingsStore";
 import { TrackItem } from "../../../types/Track";
-import { DatabaseService } from "../../../services/database";
 import { getArtistRoute } from "../../../utils/routes";
 import { groupByLetter } from "../../../utils/groupByLetter";
 import { EmptyState } from "../../widgets/EmptyState";
 import { LetterSection, LetterToggleButton } from "../../widgets/LetterSection";
-import { ModalDialog } from "../../widgets/ModalDialog";
 import { ArtistCard, ArtistSummary } from "./components/ArtistCard";
 
 export default function ArtistsView() {

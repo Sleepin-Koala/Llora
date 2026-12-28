@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
 import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
-import { usePlayerStore } from "../../../../stores/playerStore";
 import AudioPlayer from "../../../../services/AudioPlayer";
 import { TrackTableProps } from "../types/types";
 import { TrackRow } from "./TrackRow";
