@@ -43,6 +43,8 @@ pub fn run() {
             files::scan_folder::scan_folder,
             files::tagger::set_tags::set_tags,
             files::tagger::get_lyrics::get_lyrics,
+            files::tagger::get_lyrics::get_raw_lyrics,
+            files::tagger::get_lyrics::read_lyrics_file,
             audio::commands::play_music,
             audio::commands::pause_music,
             audio::commands::resume_music,
