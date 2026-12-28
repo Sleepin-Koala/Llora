@@ -12,6 +12,8 @@ pub fn get_all_tracks(conn: &Connection) -> Result<Vec<TrackItem>, String> {
                 COALESCE(a.title, 'Album inconnu') AS album,
                 COALESCE(a_ar.name, '') AS album_artist,
                 a.artist_id AS album_artist_id,
+                t.track_number,
+                a.release_year,
                 t.duration_secs,
                 t.file_path,
                 a.artwork_path
@@ -21,7 +23,7 @@ pub fn get_all_tracks(conn: &Connection) -> Result<Vec<TrackItem>, String> {
              LEFT JOIN artists ar ON ta.artist_id = ar.id
              LEFT JOIN artists a_ar ON a.artist_id = a_ar.id
              GROUP BY t.id
-             ORDER BY a.title, t.title",
+             ORDER BY a.title, COALESCE(t.track_number, 9999), t.title",
         )
         .map_err(|e| e.to_string())?;
 
@@ -50,9 +52,11 @@ pub fn get_all_tracks(conn: &Connection) -> Result<Vec<TrackItem>, String> {
                 album: row.get(4)?,
                 album_artist,
                 album_artist_id: row.get(6)?,
-                duration_secs: row.get(7)?,
-                file_path: row.get(8)?,
-                artwork_path: row.get(9)?,
+                track_number: row.get(7)?,
+                release_year: row.get(8)?,
+                duration_secs: row.get(9)?,
+                file_path: row.get(10)?,
+                artwork_path: row.get(11)?,
             })
         })
         .map_err(|e| e.to_string())?;

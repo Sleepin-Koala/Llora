@@ -15,3 +15,7 @@ export function getAlbumRoute(albumKey: string): string {
 export function getArtistRoute(artistName: string): string {
   return `/artist/${encodeURIComponent(artistName)}`;
 }
+
+export function getEditTagRoute(trackId: string): string {
+  return `/edit-tag/${encodeURIComponent(trackId)}`;
+}

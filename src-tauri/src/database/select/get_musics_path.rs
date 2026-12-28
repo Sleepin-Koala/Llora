@@ -4,7 +4,7 @@ use std::collections::HashSet;
 
 pub fn get_musics_path(conn : &Connection) -> Result<HashSet<String> , String>{
     let query ="SELECT file_path FROM tracks";
-    let mut stmt = conn.prepare(query).map_err(|op| "bad sql query or database".to_string())?;
+    let mut stmt = conn.prepare(query).map_err(|op| format!("bad sql query or database : {} " , op.to_string()))?;
 
     let rows = stmt
     .query_map([], |row| {

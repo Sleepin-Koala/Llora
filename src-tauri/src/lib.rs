@@ -41,7 +41,8 @@ pub fn run() {
     builder
         .invoke_handler(tauri::generate_handler![
             files::scan_folder::scan_folder,
-            audio::get_lyrics::get_lyrics,
+            files::tagger::set_tags::set_tags,
+            files::tagger::get_lyrics::get_lyrics,
             audio::commands::play_music,
             audio::commands::pause_music,
             audio::commands::resume_music,

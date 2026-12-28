@@ -10,6 +10,7 @@ export enum NavigationPath {
   Song = "/song/:id",
   Album = "/album/:key",
   Artist = "/artist/:name",
+  EditTag = "/edit-tag/:id",
   playsists = "/playlists",
   Lyrics = "/lyrics",
   settings = "/settings",

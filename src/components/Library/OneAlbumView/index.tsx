@@ -46,6 +46,7 @@ export default function OneAlbumView() {
   }
 
   const totalDuration = album.tracks.reduce((sum, t) => sum + t.duration_secs, 0);
+  const releaseYear = album.tracks.find((t) => t.release_year)?.release_year ?? null;
 
   function handlePlayAlbum() {
     if (!album || album.tracks.length === 0) return;
@@ -106,6 +107,7 @@ export default function OneAlbumView() {
               {album.artist}
             </Link>
             <span className="font-(family-name:--font-mono) text-(length:--text-xs) text-(--color-text-muted)">
+              {releaseYear ? `${releaseYear} · ` : ""}
               {album.tracks.length} {album.tracks.length === 1 ? "track" : "tracks"} ·{" "}
               {formatDuration(totalDuration)}
             </span>
@@ -146,7 +148,7 @@ export default function OneAlbumView() {
               }`}
             >
               <span className="w-6 font-(family-name:--font-mono) text-(length:--text-xs) text-(--color-text-muted)">
-                {idx + 1}
+                {track.track_number ?? idx + 1}
               </span>
               <div className="flex-1 min-w-0">
                 <Link

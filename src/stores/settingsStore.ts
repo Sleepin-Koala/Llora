@@ -49,6 +49,8 @@ interface SettingsState {
   setPlayCountThreshold: (percent: number) => void;
   playCountThresholdCustom: boolean;
   setPlayCountThresholdCustom: (custom: boolean) => void;
+  groupByLetter: boolean;
+  toggleGroupByLetter: () => void;
 }
 
 export const useSettingsStore = create<SettingsState>()(
@@ -99,6 +101,9 @@ export const useSettingsStore = create<SettingsState>()(
       playCountThresholdCustom: false,
       setPlayCountThresholdCustom: (playCountThresholdCustom) =>
         set({ playCountThresholdCustom }),
+      groupByLetter: false,
+      toggleGroupByLetter: () =>
+        set((state) => ({ groupByLetter: !state.groupByLetter })),
     }),
     {
       name: "llora-settings",

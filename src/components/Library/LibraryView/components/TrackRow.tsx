@@ -1,10 +1,11 @@
-import React from 'react';
-import { Music } from 'lucide-react';
-import { Link } from 'react-router';
+import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { Disc3, Mic2, Music, Play, Tag } from 'lucide-react';
+import { Link, useNavigate } from 'react-router';
 import { TrackRowProps } from '../types/types';
 import { convertFileSrc } from '@tauri-apps/api/core';
 import { formatDuration } from '../../../../utils/format';
-import { getAlbumKey, getAlbumRoute, getArtistRoute, getSongRoute } from '../../../../utils/routes';
+import { getAlbumKey, getAlbumRoute, getArtistRoute, getEditTagRoute, getSongRoute } from '../../../../utils/routes';
 
 export const TrackRow: React.FC<TrackRowProps> = ({
   track,
@@ -12,14 +13,43 @@ export const TrackRow: React.FC<TrackRowProps> = ({
   onPlay,
   onOpenOptions,
 }) => {
+  const navigate = useNavigate();
+  const [menuPos, setMenuPos] = useState<{ x: number; y: number } | null>(null);
+
+  useEffect(() => {
+    if (!menuPos) return;
+    const close = () => setMenuPos(null);
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') close();
+    };
+    window.addEventListener('click', close);
+    window.addEventListener('contextmenu', close);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('click', close);
+      window.removeEventListener('contextmenu', close);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [menuPos]);
+
   const handleOptionsClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
     onOpenOptions?.(track);
   };
 
+  const handleContextMenu = (e: React.MouseEvent<HTMLTableRowElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const x = Math.min(e.clientX, window.innerWidth - 200);
+    const y = Math.min(e.clientY, window.innerHeight - 210);
+    setMenuPos({ x, y });
+  };
+
   return (
+    <>
     <tr
       onClick={() => onPlay?.(track)}
+      onContextMenu={handleContextMenu}
       className={`group h-12 hover:bg-(--color-surface-hover) text-(--color-text-primary) transition-colors cursor-pointer ${
         isActive ? 'bg-(--color-accent-soft) text-(--color-accent)' : ''
       }`}
@@ -101,5 +131,78 @@ export const TrackRow: React.FC<TrackRowProps> = ({
         </div>
       </td>
     </tr>
+
+    {menuPos &&
+      createPortal(
+        <div
+          role="menu"
+          style={{ left: menuPos.x, top: menuPos.y }}
+          onClick={(e) => e.stopPropagation()}
+          className="fixed z-50 w-48 py-1 rounded-(--radius-md) bg-(--color-surface-elevated) border border-(--color-border) shadow-(--shadow-popover) text-(length:--text-xs) text-(--color-text-primary)"
+        >
+          <button
+            type="button"
+            role="menuitem"
+            onClick={() => {
+              setMenuPos(null);
+              onPlay?.(track);
+            }}
+            className="w-full flex items-center gap-2.5 px-(--space-3) py-(--space-2) hover:bg-(--color-surface-hover) text-left cursor-pointer"
+          >
+            <Play size={13} aria-hidden="true" />
+            Play track
+          </button>
+          <button
+            type="button"
+            role="menuitem"
+            onClick={() => {
+              setMenuPos(null);
+              navigate(getEditTagRoute(track.id));
+            }}
+            className="w-full flex items-center gap-2.5 px-(--space-3) py-(--space-2) hover:bg-(--color-surface-hover) text-left text-(--color-accent) cursor-pointer"
+          >
+            <Tag size={13} aria-hidden="true" />
+            Edit tags
+          </button>
+          <button
+            type="button"
+            role="menuitem"
+            onClick={() => {
+              setMenuPos(null);
+              navigate(getSongRoute(track.id));
+            }}
+            className="w-full flex items-center gap-2.5 px-(--space-3) py-(--space-2) hover:bg-(--color-surface-hover) text-left cursor-pointer"
+          >
+            <Music size={13} aria-hidden="true" />
+            Song details
+          </button>
+          <button
+            type="button"
+            role="menuitem"
+            onClick={() => {
+              setMenuPos(null);
+              navigate(getArtistRoute(track.artist));
+            }}
+            className="w-full flex items-center gap-2.5 px-(--space-3) py-(--space-2) hover:bg-(--color-surface-hover) text-left cursor-pointer"
+          >
+            <Mic2 size={13} aria-hidden="true" />
+            Go to artist
+          </button>
+          <button
+            type="button"
+            role="menuitem"
+            onClick={() => {
+              setMenuPos(null);
+              navigate(getAlbumRoute(getAlbumKey(track)));
+            }}
+            className="w-full flex items-center gap-2.5 px-(--space-3) py-(--space-2) hover:bg-(--color-surface-hover) text-left cursor-pointer"
+          >
+            <Disc3 size={13} aria-hidden="true" />
+            Go to album
+          </button>
+        </div>,
+        document.body
+      )}
+    </>
   );
 };

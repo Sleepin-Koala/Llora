@@ -27,5 +27,13 @@ export function loadAlbums(tracks : TrackItem[]){
     }
 
 
+    for (const album of map.values()) {
+      album.tracks.sort(
+        (a, b) =>
+          (a.track_number ?? 9999) - (b.track_number ?? 9999) ||
+          a.title.localeCompare(b.title, undefined, { sensitivity: "base" })
+      );
+    }
+
     return Array.from(map.values());
 }

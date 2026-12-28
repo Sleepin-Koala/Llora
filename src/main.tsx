@@ -9,6 +9,7 @@ import ArtistsView from "./components/Library/ArtistsView";
 import OneSongView from "./components/Library/OneSongView";
 import OneAlbumView from "./components/Library/OneAlbumView";
 import OneArtistView from "./components/Library/OneArtistView";
+import EditTagView from "./components/EditTagView";
 import SettingsView from "./components/SettingsView";
 import SearchView from "./components/SearchView";
 import LyricsView from "./components/LyricsView";
@@ -48,6 +49,10 @@ const router = createBrowserRouter([
       {
         path: NavigationPath.Artist,
         Component: OneArtistView
+      },
+      {
+        path: NavigationPath.EditTag,
+        Component: EditTagView
       },
       {
         path: NavigationPath.settings,

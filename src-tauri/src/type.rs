@@ -8,6 +8,8 @@ pub struct TrackMetadata {
     pub artist: String,
     pub album: String,
     pub album_artist : String,
+    pub track_number: Option<i64>,
+    pub release_year: Option<i64>,
 
     pub duration_secs: u64,
     pub file_path: String,
@@ -25,6 +27,8 @@ pub struct TrackItem {
     pub album: String,
     pub album_artist: String,
     pub album_artist_id: Option<String>,
+    pub track_number: Option<i64>,
+    pub release_year: Option<i64>,
 
     pub duration_secs: i64,
     pub file_path: String,

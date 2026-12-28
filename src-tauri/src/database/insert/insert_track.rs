@@ -11,12 +11,13 @@ pub fn insert_track(
     let id = Uuid::new_v4().to_string();
 
     conn.execute(
-        "INSERT OR IGNORE INTO tracks (id, title, album_id, duration_secs, file_path)
-         VALUES (?1, ?2, ?3, ?4, ?5)",
+        "INSERT OR IGNORE INTO tracks (id, title, album_id, track_number, duration_secs, file_path)
+         VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
         params![
             id,
             track.title,
             album_id,
+            track.track_number,
             track.duration_secs as i64,
             track.file_path
         ],

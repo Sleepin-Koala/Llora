@@ -7,6 +7,7 @@ use lofty::id3::v2::{Frame , SynchronizedTextFrame};
 use serde::{Serialize,Deserialize};
 
 
+
 #[derive(PartialEq , Serialize, Deserialize)]
 pub enum  LyricsType {
     SYNCED,
@@ -48,11 +49,11 @@ pub fn get_sylt(music_path : &String) -> Option<LyricsData>{
 #[tauri::command]
 pub async fn get_lyrics(music_path: String , lyrics_type: LyricsType) -> Result<Option<LyricsData>, String> {
 
+
     let tagged_file: Probe<std::io::BufReader<std::fs::File>> =
         Probe::open(&music_path).map_err(|op| op.to_string())?;
 
-    if let Some(prop) = tagged_file.read().ok() {
-        let pro = prop.tags();
+    if let Some(_prop) = tagged_file.read().ok() {
         if  lyrics_type == LyricsType::SYNCED {
             return  Ok(get_sylt(&music_path));
         }

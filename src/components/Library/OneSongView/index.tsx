@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { ArrowLeft, Disc3, Mic2, MicVocal, Music, Play } from "lucide-react";
+import { ArrowLeft, Disc3, Mic2, MicVocal, Music, Play, Tag } from "lucide-react";
 import { Link, useNavigate, useParams } from "react-router";
 import { convertFileSrc } from "@tauri-apps/api/core";
 import { TracksStore } from "../../../stores/music";
@@ -7,7 +7,7 @@ import { usePlayerStore } from "../../../stores/playerStore";
 import { NavigationPath } from "../../../stores/core";
 import AudioPlayer from "../../../services/AudioPlayer";
 import { formatDuration } from "../../../utils/format";
-import { getAlbumKey, getAlbumRoute, getArtistRoute, getSongRoute } from "../../../utils/routes";
+import { getAlbumKey, getAlbumRoute, getArtistRoute, getEditTagRoute, getSongRoute } from "../../../utils/routes";
 
 export default function OneSongView() {
   const { id } = useParams();
@@ -97,6 +97,7 @@ export default function OneSongView() {
               {track.album}
             </Link>
             <span className="font-(family-name:--font-mono) text-(length:--text-xs) text-(--color-text-muted)">
+              {track.release_year ? `${track.release_year} · ` : ""}
               {formatDuration(track.duration_secs)}
             </span>
           </div>
@@ -124,6 +125,14 @@ export default function OneSongView() {
               <MicVocal size={14} aria-hidden="true" />
               View lyrics
             </button>
+
+            <Link
+              to={getEditTagRoute(track.id)}
+              className="inline-flex items-center gap-2 px-(--space-3) py-(--space-2) rounded-(--radius-sm) bg-(--color-surface-elevated) border border-(--color-border) text-(length:--text-xs) text-(--color-text-primary) hover:border-(--color-accent) transition-colors"
+            >
+              <Tag size={14} aria-hidden="true" />
+              Edit tags
+            </Link>
           </div>
         </div>
       </header>

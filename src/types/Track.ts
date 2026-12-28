@@ -8,6 +8,8 @@ export interface TrackItem {
   album_artist : string;
   album_artist_id : string;
   album_id: string | null;
+  track_number?: number | null;
+  release_year?: number | null;
   duration_secs: number;
   file_path: string;
   artwork_path: string | null; 
