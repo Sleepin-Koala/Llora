@@ -13,6 +13,8 @@ import { DatabaseService } from '../../../services/database';
 import { formatDuration, formatTotalDuration } from '../../../utils/format';
 import { groupByLetter } from '../../../utils/groupByLetter';
 import { getArtistRoute, getSongRoute } from '../../../utils/routes';
+import { TrackItem } from '../../../types/Track';
+import { getContextMenuCoords, TrackContextMenu } from '../../TrackContextMenu';
 
 type SortKey = "title" | "artist" | "album" | "duration_secs";
 type SortDirection = "asc" | "desc";
@@ -128,6 +130,11 @@ export default function LibraryView() {
   const currentTrack = usePlayerStore((p) => p.current_track);
   const groupLetters = useSettingsStore((s) => s.groupByLetter);
   const toggleGroupByLetter = useSettingsStore((s) => s.toggleGroupByLetter);
+  const [gridMenu, setGridMenu] = useState<{
+    track: TrackItem;
+    position: { x: number; y: number };
+    list: TrackItem[];
+  } | null>(null);
 
   const stats = useMemo(() => {
     let totalDuration = 0;
@@ -284,6 +291,15 @@ export default function LibraryView() {
                     <div
                       key={track.id}
                       onClick={() => AudioPlayer.handleTrackClick(track, group.items)}
+                      onContextMenu={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        setGridMenu({
+                          track,
+                          position: getContextMenuCoords(e.clientX, e.clientY),
+                          list: group.items,
+                        });
+                      }}
                       className={`group flex items-center gap-(--space-3) p-(--space-2) rounded-(--radius-md) border transition-colors cursor-pointer ${
                         active
                           ? "bg-(--color-accent-soft) border-(--color-accent)"
@@ -333,6 +349,15 @@ export default function LibraryView() {
         </div>
       ) : (
         <TrackTable tracks={tracks} onPlay={AudioPlayer.HandlePlay} />
+      )}
+
+      {gridMenu && (
+        <TrackContextMenu
+          track={gridMenu.track}
+          position={gridMenu.position}
+          onClose={() => setGridMenu(null)}
+          onPlay={(t) => AudioPlayer.handleTrackClick(t, gridMenu.list)}
+        />
       )}
     </div>
   );
