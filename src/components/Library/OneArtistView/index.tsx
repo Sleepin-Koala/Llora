@@ -1,6 +1,6 @@
-import { useMemo } from "react";
-import { Mic2, Play, Shuffle } from "lucide-react";
-import { Link, useParams } from "react-router";
+import { useEffect, useMemo, useState } from "react";
+import { Mic2, Play, Shuffle, Split } from "lucide-react";
+import { Link, useNavigate, useParams } from "react-router";
 import { TracksStore } from "../../../stores/music";
 import { usePlayerStore } from "../../../stores/playerStore";
 import AudioPlayer from "../../../services/AudioPlayer";
@@ -10,21 +10,53 @@ import { Artwork } from "../../widgets/Artwork";
 import { BackButton } from "../../widgets/BackButton";
 import { EmptyState } from "../../widgets/EmptyState";
 import { TrackListRow } from "../../widgets/TrackListRow";
+import { ModalDialog } from "../../widgets/ModalDialog";
+import { DatabaseService } from "../../../services/database";
+
+const SEP = ["," , ";"]
 
 export default function OneArtistView() {
+
   const { name } = useParams();
+  const navigate = useNavigate()
   const tracks = TracksStore((s) => s.musics);
   const currentTrack = usePlayerStore((s) => s.current_track);
   const setQueue = usePlayerStore((s) => s.set_queue);
   const toggleShuffle = usePlayerStore((s) => s.toggle_shuffle);
-
   const artistName = name ? decodeURIComponent(name) : "";
+  const updateMusics = TracksStore((p) => p.updateMusics);
+  
+
+  const [separator , setSeparator] = useState<string | null>(null);
+  const [pendingSplitArtist, setPendingSplitArtist] = useState<string | null>(null);
+  const [isSplitting, setIsSplitting] = useState(false);
+  
+
+
+
   const artistTracks = useMemo(
     () => tracks.filter((t) => (t.artists?.length ? t.artists : [t.artist]).includes(artistName) || t.album_artist === artistName),
     [tracks, artistName]
   );
+
   const artistAlbums = useMemo(() => loadAlbums(artistTracks), [artistTracks]);
   const artwork = artistTracks.find((t) => t.artwork_path)?.artwork_path ?? null;
+  const CanBeSlipped = !!separator ;
+
+  const splitParts = pendingSplitArtist && separator ? pendingSplitArtist.split(separator).map((s) => s.trim()).filter(Boolean) : [];
+  
+
+
+  useEffect(()=>{ 
+    SEP.forEach((v)=> {
+      artistName.includes(v) ? setSeparator(v) : null
+      return
+    })
+   } , [])
+
+   console.log(separator)
+  
+
 
   if (artistTracks.length === 0) {
     return <EmptyState icon={Mic2} title="Artist not found" action={<BackButton label="Go back" />} />;
@@ -41,6 +73,20 @@ export default function OneArtistView() {
     AudioPlayer.HandlePlay(artistTracks[firstIdx]).then(() => {
       if (!usePlayerStore.getState().is_shuffled) toggleShuffle();
     });
+  }
+
+  async function handleConfirmSplit() {
+    if (!pendingSplitArtist || !separator) return;
+    setIsSplitting(true);
+    try {
+      updateMusics(await DatabaseService.splitArtist(pendingSplitArtist , separator));
+      setPendingSplitArtist(null);
+      navigate(-1)
+    } catch (e) {
+      console.error("Failed to split artist:", e);
+    } finally {
+      setIsSplitting(false);
+    }
   }
 
   return (
@@ -66,6 +112,22 @@ export default function OneArtistView() {
           </div>
         </div>
       </header>
+
+    {CanBeSlipped && 
+      <section className="flex items-center gap-(--space-6) p-(--space-3) rounded-(--radius-md) bg-(--color-surface) border border-(--color-border-subtle)">
+        <div>This artist is maybe many person , do you want to split it </div>
+        <div className="flex items-center gap-(--space-3)">
+            <button type="button" onClick={()=>setPendingSplitArtist(artistName)} className="inline-flex items-center gap-2 px-(--space-4) py-(--space-2) rounded-(--radius-sm) bg-(--color-accent) text-(--color-accent-contrast) text-(length:--text-xs) font-semibold hover:opacity-90 cursor-pointer">
+              <Split size={12} fill="currentColor" aria-hidden="true" />
+              Split
+            </button>
+            <button type="button" onClick={()=>setSeparator(null)}  className="inline-flex items-center gap-2 px-(--space-3) py-(--space-2) rounded-(--radius-sm) bg-(--color-surface-elevated) border border-(--color-border) text-(length:--text-xs) text-(--color-text-primary) hover:border-(--color-accent) disabled:opacity-45 cursor-pointer">
+              Never show this dialog here.
+            </button>
+          </div>
+      </section>
+    }
+
 
       <section className="flex flex-col gap-(--space-3)">
         <h2 className="font-(family-name:--font-mono) text-(length:--text-2xs) uppercase tracking-(--tracking-wider) text-(--color-text-muted)">Albums</h2>
@@ -96,6 +158,30 @@ export default function OneArtistView() {
           ))}
         </div>
       </section>
+
+      {pendingSplitArtist && (
+        <ModalDialog
+          id="split-artist-title"
+          title="Split combined artist?"
+          icon={Split}
+          onClose={() => !isSplitting && setPendingSplitArtist(null)}
+          footer={
+            <>
+              <button type="button" disabled={isSplitting} onClick={() => setPendingSplitArtist(null)} className="px-(--space-3) py-(--space-2) rounded-(--radius-sm) bg-(--color-surface-elevated) border border-(--color-border) text-(length:--text-xs) text-(--color-text-primary) hover:border-(--color-accent) cursor-pointer">
+                Cancel
+              </button>
+              <button type="button" disabled={isSplitting} onClick={handleConfirmSplit} className="px-(--space-4) py-(--space-2) rounded-(--radius-sm) bg-(--color-accent) text-(--color-accent-contrast) text-(length:--text-xs) font-semibold hover:opacity-90 disabled:opacity-50 cursor-pointer">
+                {isSplitting ? "Splitting..." : "Yes, split"}
+              </button>
+            </>
+          }
+        >
+          <p className="text-(length:--text-sm) text-(--color-text-secondary)">
+            Separate <strong className="text-(--color-text-primary)">{pendingSplitArtist}</strong> into <strong className="text-(--color-accent)">{splitParts.join(" & ")}</strong>? All tracks and play counts will be preserved and linked to each artist.
+          </p>
+        </ModalDialog>
+      )}
+
     </div>
   );
 }

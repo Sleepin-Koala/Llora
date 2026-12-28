@@ -124,12 +124,13 @@ pub fn increment_play_count(app: tauri::AppHandle, track_id: String) -> Result<(
 pub fn split_artist(
     app: tauri::AppHandle,
     artist_name: String,
+    separator : String
 ) -> Result<Vec<crate::r#type::TrackItem>, String> {
     let app_data_path = crate::cache::get_app_data_path(&app)?;
     let path_str = app_data_path
         .to_str()
         .ok_or_else(|| "Invalid app data path".to_string())?;
     let mut conn = crate::database::create_database(path_str)?;
-    crate::database::split_artist_in_db(&mut conn, &artist_name)?;
+    crate::database::split_artist_in_db(&mut conn, &artist_name, &separator.trim())?;
     crate::database::get_all_tracks(&conn)
 }

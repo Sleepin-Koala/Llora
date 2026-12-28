@@ -2,10 +2,10 @@ use std::collections::HashSet;
 use rusqlite::{params, Connection};
 use uuid::Uuid;
 
-pub fn split_artist_in_db(conn: &mut Connection, artist_name: &str) -> Result<(), String> {
+pub fn split_artist_in_db(conn: &mut Connection, artist_name: &str, separator : &str) -> Result<(), String> {
     let mut seen = HashSet::new();
     let parts: Vec<String> = artist_name
-        .split(',')
+        .split(separator)
         .map(|s| s.trim().to_string())
         .filter(|s| !s.is_empty() && seen.insert(s.clone()))
         .collect();

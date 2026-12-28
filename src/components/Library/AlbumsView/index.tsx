@@ -4,7 +4,7 @@ import { useNavigate } from "react-router";
 import { TracksStore } from "../../../stores/music";
 import { TrackItem } from "../../../types/Track";
 import { loadAlbums } from "../../../utils/loadAlbum";
-import { AlbumSummary } from "../LibraryView/types/album";
+import { AlbumSummary } from "../AllSongsView/types/album";
 import { usePlayerStore } from "../../../stores/playerStore";
 import { useSettingsStore } from "../../../stores/settingsStore";
 import AudioPlayer from "../../../services/AudioPlayer";

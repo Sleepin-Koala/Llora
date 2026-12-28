@@ -15,12 +15,8 @@ import { ArtistCard, ArtistSummary } from "./components/ArtistCard";
 export default function ArtistsView() {
   const navigate = useNavigate();
   const tracks = TracksStore((p) => p.musics);
-  const updateMusics = TracksStore((p) => p.updateMusics);
   const groupLetters = useSettingsStore((s) => s.groupByLetter);
   const toggleGroupByLetter = useSettingsStore((s) => s.toggleGroupByLetter);
-  const [pendingSplitArtist, setPendingSplitArtist] = useState<string | null>(null);
-  const [isSplitting, setIsSplitting] = useState(false);
-
   const artists = useMemo<ArtistSummary[]>(() => {
     const map = new Map<string, { name: string; artwork_path: string | null; albums: Set<string>; tracks: TrackItem[] }>();
     for (const track of tracks) {
@@ -42,28 +38,16 @@ export default function ArtistsView() {
 
   const letterGroups = useMemo(() => (groupLetters ? groupByLetter(artists, (a) => a.name) : []), [artists, groupLetters]);
 
-  async function handleConfirmSplit() {
-    if (!pendingSplitArtist) return;
-    setIsSplitting(true);
-    try {
-      updateMusics(await DatabaseService.splitArtist(pendingSplitArtist));
-      setPendingSplitArtist(null);
-    } catch (e) {
-      console.error("Failed to split artist:", e);
-    } finally {
-      setIsSplitting(false);
-    }
-  }
+
 
   if (artists.length === 0) {
     return <EmptyState icon={Mic2} title="No artists yet" description="Load a music folder in Library to see your artists here." />;
   }
 
-  const splitParts = pendingSplitArtist ? pendingSplitArtist.split(",").map((s) => s.trim()).filter(Boolean) : [];
   const renderGrid = (items: ArtistSummary[]) => (
     <div className="grid grid-cols-[repeat(auto-fill,minmax(160px,1fr))] gap-(--space-4)">
       {items.map((artist) => (
-        <ArtistCard key={artist.name} artist={artist} onOpenArtist={(name) => navigate(getArtistRoute(name))} onRequestSplit={setPendingSplitArtist} />
+        <ArtistCard key={artist.name} artist={artist} onOpenArtist={(name) => navigate(getArtistRoute(name))}/>
       ))}
     </div>
   );
@@ -92,28 +76,7 @@ export default function ArtistsView() {
         renderGrid(artists)
       )}
 
-      {pendingSplitArtist && (
-        <ModalDialog
-          id="split-artist-title"
-          title="Split combined artist?"
-          icon={Split}
-          onClose={() => !isSplitting && setPendingSplitArtist(null)}
-          footer={
-            <>
-              <button type="button" disabled={isSplitting} onClick={() => setPendingSplitArtist(null)} className="px-(--space-3) py-(--space-2) rounded-(--radius-sm) bg-(--color-surface-elevated) border border-(--color-border) text-(length:--text-xs) text-(--color-text-primary) hover:border-(--color-accent) cursor-pointer">
-                Cancel
-              </button>
-              <button type="button" disabled={isSplitting} onClick={handleConfirmSplit} className="px-(--space-4) py-(--space-2) rounded-(--radius-sm) bg-(--color-accent) text-(--color-accent-contrast) text-(length:--text-xs) font-semibold hover:opacity-90 disabled:opacity-50 cursor-pointer">
-                {isSplitting ? "Splitting..." : "Yes, split"}
-              </button>
-            </>
-          }
-        >
-          <p className="text-(length:--text-sm) text-(--color-text-secondary)">
-            Separate <strong className="text-(--color-text-primary)">{pendingSplitArtist}</strong> into <strong className="text-(--color-accent)">{splitParts.join(" & ")}</strong>? All tracks and play counts will be preserved and linked to each artist.
-          </p>
-        </ModalDialog>
-      )}
+      
     </div>
   );
 }

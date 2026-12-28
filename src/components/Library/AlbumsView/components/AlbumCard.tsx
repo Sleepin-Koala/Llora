@@ -1,7 +1,7 @@
 import { Play } from "lucide-react";
 import { Link } from "react-router";
 import { TrackItem } from "../../../../types/Track";
-import { AlbumSummary } from "../../LibraryView/types/album";
+import { AlbumSummary } from "../../AllSongsView/types/album";
 import { getAlbumRoute, getArtistRoute } from "../../../../utils/routes";
 import { Artwork } from "../../../widgets/Artwork";
 
