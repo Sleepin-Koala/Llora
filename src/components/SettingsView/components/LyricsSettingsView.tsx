@@ -1,6 +1,7 @@
 import { MicVocal, RotateCcw } from "lucide-react";
 import { LyricsSize, useSettingsStore } from "../../../stores/settingsStore";
 import { ColorPicker } from "./ColorPicker";
+import { LyricsPriorityRow } from "./LyricsPriorityRow";
 import { SettingSection } from "../../widgets/SettingSection";
 import { ToggleRow, ToggleSwitch } from "../../widgets/ToggleSwitch";
 import { SegmentedControl } from "../../widgets/SegmentedControl";
@@ -36,6 +37,8 @@ export function LyricsSettingsView() {
         </div>
         <SegmentedControl options={SIZE_OPTIONS} value={s.lyricsSize} onChange={s.setLyricsSize} />
       </div>
+
+      <LyricsPriorityRow />
 
       <div className="flex items-center justify-between gap-(--space-4) p-(--space-4)">
         <div>

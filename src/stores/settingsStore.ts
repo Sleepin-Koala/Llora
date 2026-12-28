@@ -4,6 +4,9 @@ import { TrackItem } from "../types/Track";
 import { AjustingType } from "../utils/ajustSound";
 
 export type LyricsSize = "compact" | "normal" | "large";
+export type LyricsSource = "ttml" | "sylt" | "uslt";
+
+export const DEFAULT_LYRICS_PRIORITY: LyricsSource[] = ["ttml", "sylt", "uslt"];
 
 export interface LyricsColors {
   active: string;
@@ -26,6 +29,8 @@ interface SettingsState {
   toggleLyricsFocusBlur: () => void;
   lyricsSize: LyricsSize;
   setLyricsSize: (size: LyricsSize) => void;
+  lyricsPriority: LyricsSource[];
+  setLyricsPriority: (order: LyricsSource[]) => void;
   lyricsCustomColorsEnabled: boolean;
   toggleLyricsCustomColors: () => void;
   lyricsColors: LyricsColors;
@@ -66,6 +71,8 @@ export const useSettingsStore = create<SettingsState>()(
         set((state) => ({ lyricsFocusBlur: !state.lyricsFocusBlur })),
       lyricsSize: "normal",
       setLyricsSize: (lyricsSize) => set({ lyricsSize }),
+      lyricsPriority: DEFAULT_LYRICS_PRIORITY,
+      setLyricsPriority: (lyricsPriority) => set({ lyricsPriority }),
       lyricsCustomColorsEnabled: false,
       toggleLyricsCustomColors: () =>
         set((state) => ({

@@ -140,9 +140,6 @@ fn find_next_p_tag(cursor: &str) -> Option<(usize, &'static str, &'static str)> 
 fn first_span_begin(inner: &str) -> Option<u32> {
     let mut cursor = inner;
     while let Some(pos) = cursor.find("span") {
-        if pos > 0 && cursor.as_bytes()[pos - 1] == b'<' || cursor[..pos].ends_with(":span") {
-            // Check only opening tags handled below
-        }
         let after = &cursor[pos + 4..];
         let is_open = (pos > 0 && (cursor.as_bytes()[pos - 1] == b'<' || cursor.as_bytes()[pos - 1] == b':'))
             && after.chars().next().is_some_and(|c| c.is_whitespace());

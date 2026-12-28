@@ -3,6 +3,8 @@ import { LucideSidebarClose, Share2 } from "lucide-react";
 import { MouseEvent, useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { usePlayerStore } from "../../stores/playerStore";
+import { DEFAULT_LYRICS_PRIORITY, useSettingsStore } from "../../stores/settingsStore";
+import { PlainLyrics } from "./components/PlainLyrics";
 import { SyncedLyrics } from "./components/SyncedLyrics";
 import { ShareLyricsWiew } from "./components/miniView/ShareLyricsView";
 import { LyricsData, LyricsFrameProps, LyricsMode, LyricsSelectionData } from "./types";
@@ -10,6 +12,7 @@ import { LyricsData, LyricsFrameProps, LyricsMode, LyricsSelectionData } from ".
 export default function LyricsView() {
   const navigate = useNavigate();
   const current_track = usePlayerStore((p) => p.current_track);
+  const lyricsPriority = useSettingsStore((s) => s.lyricsPriority ?? DEFAULT_LYRICS_PRIORITY);
   const [lyrics, setLyrics] = useState<LyricsData | null>(null);
   const [currentLyricsMode, setCurrentLyricsMode] = useState<LyricsMode>("karaoke");
   const [lyricsSelectionMenu, setLyricsSelectionMenu] = useState<LyricsSelectionData | null>(null);
@@ -24,6 +27,7 @@ export default function LyricsView() {
       const data: LyricsData | null = await invoke("get_lyrics", {
         musicPath: current_track.file_path,
         lyricsType: "SYNCED",
+        priority: lyricsPriority,
       });
       if (!cancelled) {
         setLyrics(data);
@@ -34,7 +38,7 @@ export default function LyricsView() {
     return () => {
       cancelled = true;
     };
-  }, [current_track]);
+  }, [current_track, lyricsPriority]);
 
   function handleLyricsSelect(e: MouseEvent<HTMLDivElement>) {
     const text = window.getSelection()?.toString().trim() ?? "";
@@ -106,9 +110,5 @@ function LyricsFrame({ lyricsData }: LyricsFrameProps) {
   if (lyricsData.kind === "Synced") {
     return <SyncedLyrics data={lyricsData.data} />;
   }
-  return (
-    <div className="w-full h-full overflow-y-auto px-(--space-6) py-(--space-8) text-center whitespace-pre-line text-(length:--text-lg) text-(--color-text-primary)">
-      {lyricsData.data}
-    </div>
-  );
+  return <PlainLyrics text={lyricsData.data} />;
 }

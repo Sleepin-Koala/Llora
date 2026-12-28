@@ -24,6 +24,10 @@ export interface SyncedLyricsProps {
   data: SyncedLine[];
 }
 
+export interface PlainLyricsProps {
+  text: string;
+}
+
 export interface LyricsFrameProps {
   lyricsData: LyricsData | null;
 }
