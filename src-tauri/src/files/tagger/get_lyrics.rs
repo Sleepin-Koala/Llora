@@ -4,7 +4,10 @@ use lofty::file::{AudioFile, TaggedFileExt};
 use lofty::mpeg::MpegFile;
 use lofty::probe::Probe;
 use lofty::id3::v2::{Frame , SynchronizedTextFrame};
+use lofty::tag;
 use serde::{Serialize,Deserialize};
+
+use crate::files::tagger::get_id2v3_tags::get_id2v3_tags;
 
 
 
@@ -31,7 +34,7 @@ pub fn get_sylt(music_path : &String) -> Option<LyricsData>{
 
                     if let Frame::Binary(bin_frame) = frame && frame.id_str() == "SYLT" {
 
-                        if let Ok(sylt) = SynchronizedTextFrame::parse(&bin_frame.data[..] , frame.flags()) {
+                        if let Ok(sylt) = SynchronizedTextFrame::parse(&bin_frame.data[..] ,lofty::config::ParsingMode::BestAttempt, frame.flags()) {
 
                             return Some(LyricsData::Synced(sylt.content));
                         }
@@ -50,6 +53,17 @@ pub fn get_sylt(music_path : &String) -> Option<LyricsData>{
 pub async fn get_lyrics(music_path: String , lyrics_type: LyricsType) -> Result<Option<LyricsData>, String> {
 
 
+    let tt = get_id2v3_tags("/home/sr/Music/redrum.mp3".to_string())?;
+
+    if let Some(tag) = tt {
+        if let Some(time) = tag.track_number {
+            println!("{time}");
+        }   
+            println!("nope");
+
+    }
+
+
     let tagged_file: Probe<std::io::BufReader<std::fs::File>> =
         Probe::open(&music_path).map_err(|op| op.to_string())?;
 
@@ -57,6 +71,7 @@ pub async fn get_lyrics(music_path: String , lyrics_type: LyricsType) -> Result<
         if  lyrics_type == LyricsType::SYNCED {
             return  Ok(get_sylt(&music_path));
         }
+
     }
     Ok(None)
 

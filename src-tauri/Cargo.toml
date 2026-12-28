@@ -25,7 +25,7 @@ serde_json = "1"
 tauri-plugin-dialog = "2.8.4"
 walkdir = "2.5.0"
 rusqlite = { version = "0.42.0", features = ["bundled"] }
-lofty = "0.25.5"
+lofty = "0.26"
 uuid = {version = "1.29.3",features = ["v4"] }
 rodio = "0.23.0"
 image = "0.25.10"
