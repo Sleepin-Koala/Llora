@@ -6,7 +6,8 @@ import { usePlayerStore } from "../../../stores/playerStore";
 import { NavigationPath } from "../../../stores/core";
 import AudioPlayer from "../../../services/AudioPlayer";
 import { formatDuration } from "../../../utils/format";
-import { getAlbumKey, getAlbumRoute, getArtistRoute, getEditTagRoute } from "../../../utils/routes";
+import { getAlbumKey, getAlbumRoute, getEditTagRoute } from "../../../utils/routes";
+import { ArtistLinks } from "../../widgets/ArtistLinks";
 import { Artwork } from "../../widgets/Artwork";
 import { BackButton } from "../../widgets/BackButton";
 import { EmptyState } from "../../widgets/EmptyState";
@@ -27,11 +28,12 @@ export default function OneSongView() {
   }, [tracks, track]);
 
   if (!track) {
-    return <EmptyState icon={Music} title="Track not found" action={<BackButton label="Go back" />} />;
+    return <EmptyState icon={Music} title="Track not found" action={<BackButton label="Go back" fallbackTo={NavigationPath.Library} />} />;
   }
 
   const albumKey = getAlbumKey(track);
   const isPlayingThis = currentTrack?.id === track.id;
+  const trackArtists = track.artists?.length ? track.artists : [track.artist];
 
   return (
     <div className="py-(--space-6) max-w-(--layout-content-max-width) flex flex-col gap-(--space-6)">
@@ -42,10 +44,13 @@ export default function OneSongView() {
           <span className="font-(family-name:--font-mono) text-(length:--text-2xs) uppercase tracking-(--tracking-wider) text-(--color-accent)">Song</span>
           <h1 className="text-(length:--text-2xl) font-semibold text-(--color-text-primary) truncate">{track.title}</h1>
           <div className="flex flex-wrap items-center gap-x-(--space-4) gap-y-(--space-1) text-(length:--text-sm) text-(--color-text-secondary)">
-            <Link to={getArtistRoute(track.artist)} className="inline-flex items-center gap-1.5 hover:text-(--color-accent) hover:underline">
-              <Mic2 size={14} aria-hidden="true" />
-              {track.artist}
-            </Link>
+            <div className="inline-flex items-center gap-1.5 min-w-0">
+              <Mic2 size={14} aria-hidden="true" className="flex-none" />
+              <ArtistLinks
+                artists={trackArtists}
+                linkClassName="hover:text-(--color-accent) hover:underline"
+              />
+            </div>
             <Link to={getAlbumRoute(albumKey)} className="inline-flex items-center gap-1.5 hover:text-(--color-accent) hover:underline">
               <Disc3 size={14} aria-hidden="true" />
               {track.album}
@@ -91,8 +96,7 @@ export default function OneSongView() {
               track={item}
               indexLabel={item.track_number ?? idx + 1}
               isActive={currentTrack?.id === item.id}
-              subtitle={item.artist}
-              subtitleTo={getArtistRoute(item.artist)}
+              artists={item.artists?.length ? item.artists : [item.artist]}
               onPlay={() => AudioPlayer.handleTrackClick(item, albumTracks)}
             />
           ))}

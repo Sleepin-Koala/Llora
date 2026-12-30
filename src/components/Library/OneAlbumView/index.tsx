@@ -3,6 +3,7 @@ import { Disc3, Mic2, Play, Shuffle } from "lucide-react";
 import { Link, useParams } from "react-router";
 import { TracksStore } from "../../../stores/music";
 import { usePlayerStore } from "../../../stores/playerStore";
+import { NavigationPath } from "../../../stores/core";
 import AudioPlayer from "../../../services/AudioPlayer";
 import { loadAlbums } from "../../../utils/loadAlbum";
 import { formatDuration } from "../../../utils/format";
@@ -26,7 +27,7 @@ export default function OneAlbumView() {
   }, [tracks, decodedKey]);
 
   if (!album) {
-    return <EmptyState icon={Disc3} title="Album not found" action={<BackButton label="Go back" />} />;
+    return <EmptyState icon={Disc3} title="Album not found" action={<BackButton label="Go back" fallbackTo={NavigationPath.Albums} />} />;
   }
 
   const totalDuration = album.tracks.reduce((sum, t) => sum + t.duration_secs, 0);
@@ -85,8 +86,7 @@ export default function OneAlbumView() {
             track={track}
             indexLabel={track.track_number ?? idx + 1}
             isActive={currentTrack?.id === track.id}
-            subtitle={track.artist}
-            subtitleTo={getArtistRoute(track.artist)}
+            artists={track.artists?.length ? track.artists : [track.artist]}
             onPlay={() => AudioPlayer.handleTrackClick(track, album.tracks)}
           />
         ))}

@@ -2,13 +2,15 @@ import { Link } from "react-router";
 import { TrackItem } from "../../types/Track";
 import { formatDuration } from "../../utils/format";
 import { getSongRoute } from "../../utils/routes";
+import { ArtistLinks } from "./ArtistLinks";
 
 export interface TrackListRowProps {
   track: TrackItem;
   indexLabel: number;
   isActive: boolean;
-  subtitle: string;
-  subtitleTo: string;
+  subtitle?: string;
+  subtitleTo?: string;
+  artists?: string[];
   onPlay: () => void;
 }
 
@@ -18,6 +20,7 @@ export function TrackListRow({
   isActive,
   subtitle,
   subtitleTo,
+  artists,
   onPlay,
 }: TrackListRowProps) {
   return (
@@ -40,13 +43,20 @@ export function TrackListRow({
         >
           {track.title}
         </Link>
-        <Link
-          to={subtitleTo}
-          onClick={(e) => e.stopPropagation()}
-          className="truncate block text-(length:--text-xs) text-(--color-text-secondary) hover:text-(--color-accent) hover:underline"
-        >
-          {subtitle}
-        </Link>
+        {artists?.length ? (
+          <ArtistLinks artists={artists} />
+        ) : (
+          subtitle &&
+          subtitleTo && (
+            <Link
+              to={subtitleTo}
+              onClick={(e) => e.stopPropagation()}
+              className="truncate block text-(length:--text-xs) text-(--color-text-secondary) hover:text-(--color-accent) hover:underline"
+            >
+              {subtitle}
+            </Link>
+          )
+        )}
       </div>
       <span className="font-(family-name:--font-mono) text-(length:--text-xs) text-(--color-text-muted)">
         {formatDuration(track.duration_secs)}

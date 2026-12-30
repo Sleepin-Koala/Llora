@@ -2,6 +2,7 @@ import { FormEvent, useEffect, useMemo, useState } from "react";
 import { Check, Music, Save, Tag } from "lucide-react";
 import { useNavigate, useParams } from "react-router";
 import { TracksStore } from "../../stores/music";
+import { NavigationPath } from "../../stores/core";
 import { DatabaseService, LyricsEditorMode } from "../../services/database";
 import { Artwork } from "../widgets/Artwork";
 import { BackButton } from "../widgets/BackButton";
@@ -54,7 +55,7 @@ export default function EditTagView() {
 
   }, [track]);
 
-  if (!track) return <EmptyState icon={Music} title="Track not found" action={<BackButton label="Go back" />} />;
+  if (!track) return <EmptyState icon={Music} title="Track not found" action={<BackButton label="Go back" fallbackTo={NavigationPath.Library} />} />;
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();

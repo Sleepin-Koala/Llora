@@ -3,6 +3,7 @@ import { Mic2, Play, Shuffle, Split } from "lucide-react";
 import { Link, useNavigate, useParams } from "react-router";
 import { TracksStore } from "../../../stores/music";
 import { usePlayerStore } from "../../../stores/playerStore";
+import { NavigationPath } from "../../../stores/core";
 import AudioPlayer from "../../../services/AudioPlayer";
 import { loadAlbums } from "../../../utils/loadAlbum";
 import { getAlbumKey, getAlbumRoute } from "../../../utils/routes";
@@ -56,7 +57,7 @@ export default function OneArtistView() {
 
 
   if (artistTracks.length === 0) {
-    return <EmptyState icon={Mic2} title="Artist not found" action={<BackButton label="Go back" />} />;
+    return <EmptyState icon={Mic2} title="Artist not found" action={<BackButton label="Go back" fallbackTo={NavigationPath.Artists} />} />;
   }
 
   function handlePlayAll() {
@@ -78,7 +79,11 @@ export default function OneArtistView() {
     try {
       updateMusics(await DatabaseService.splitArtist(pendingSplitArtist , separator));
       setPendingSplitArtist(null);
-      navigate(-1)
+      if ((window.history.state?.idx ?? 0) > 0) {
+        navigate(-1);
+      } else {
+        navigate(NavigationPath.Artists, { replace: true });
+      }
     } catch (e) {
       console.error("Failed to split artist:", e);
     } finally {
