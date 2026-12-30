@@ -1,0 +1,129 @@
+/* Anti-Design: unapologetic clashing palettes, asymmetric borders, heavy hard offsets & bold editorial chaos */
+[data-theme="anti-design"] {
+    color-scheme: light;
+
+    --color-bg: #fff56d;
+    --color-surface: #ffffff;
+    --color-surface-elevated: #ff5fa2;
+    --color-surface-hover: #7cf7d4;
+    --color-border: #0e0e0e;
+    --color-border-subtle: #0e0e0e;
+
+    --color-primary: #0e0e0e;
+    --color-secondary: #1e1e1e;
+    --color-muted: #3a3a3a;
+    --color-text-primary: #0e0e0e;
+    --color-text-secondary: #1e1e1e;
+    --color-text-muted: #3a3a3a;
+
+    --color-accent: #1d35ff;
+    --color-accent-soft: #ff5fa2;
+    --color-accent-contrast: #fff56d;
+
+    --color-danger: #ff1e00;
+    --color-success: #00a859;
+
+    --shadow-popover: 8px 8px 0 #0e0e0e, 14px 14px 0 #ff5fa2;
+    --shadow-player: 0 -4px 0 #0e0e0e;
+
+    --radius-sm: 0px;
+    --radius-md: 0px;
+    --radius-lg: 0px;
+    --radius-artwork: 0px;
+}
+
+/* Loud halftone-dot yellow zine canvas */
+[data-theme="anti-design"] body,
+[data-theme="anti-design"] #root {
+    background-color: #fff56d;
+    background-image:
+        radial-gradient(#0e0e0e 1px, transparent 1.2px),
+        linear-gradient(125deg, #fff56d 0%, #ffef5c 60%, #a5ff90 100%);
+    background-size: 20px 20px, 100% 100%;
+}
+
+[data-theme="anti-design"] aside {
+    background-color: #ffffff;
+    border-right: 4px solid #0e0e0e;
+    box-shadow: 6px 0 0 #ff5fa2;
+}
+
+[data-theme="anti-design"] aside nav a[aria-current="page"] {
+    background-color: #1d35ff;
+    color: #fff56d;
+    border: 3px solid #0e0e0e;
+    box-shadow: 5px 5px 0 #ff5fa2;
+    font-weight: 800;
+    transform: rotate(-1.2deg);
+}
+
+[data-theme="anti-design"] main h1,
+[data-theme="anti-design"] main h2,
+[data-theme="anti-design"] main h3 {
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+}
+
+[data-theme="anti-design"] main h1 {
+    display: inline-block;
+    background-color: #ff5fa2;
+    color: #0e0e0e;
+    padding: 0 8px;
+    border: 3px solid #0e0e0e;
+    box-shadow: 5px 5px 0 #0e0e0e;
+    transform: rotate(-0.8deg);
+}
+
+/* Heavy double-offset poster blocks */
+[data-theme="anti-design"] main section > div.border,
+[data-theme="anti-design"] main header {
+    border: 3px solid #0e0e0e;
+    background-color: #ffffff;
+    box-shadow: 6px 6px 0 #0e0e0e, 10px 10px 0 #1d35ff;
+}
+
+[data-theme="anti-design"] main button[class*="bg-(--color-surface)"] {
+    border: 3px solid #0e0e0e;
+    background-color: #ffffff;
+    box-shadow: 4px 4px 0 #0e0e0e;
+    font-weight: 700;
+    transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+}
+
+[data-theme="anti-design"] main button[class*="bg-(--color-surface)"]:hover {
+    background-color: #7cf7d4;
+    transform: translate(-2px, -2px) rotate(-0.6deg);
+    box-shadow: 6px 6px 0 #0e0e0e;
+}
+
+[data-theme="anti-design"] main button[class*="bg-(--color-accent)"] {
+    border: 3px solid #0e0e0e;
+    background-color: #1d35ff;
+    color: #fff56d;
+    box-shadow: 5px 5px 0 #0e0e0e;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+[data-theme="anti-design"] main button[class*="bg-(--color-accent)"]:hover {
+    background-color: #ff5fa2;
+    color: #0e0e0e;
+}
+
+[data-theme="anti-design"] main button:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 #0e0e0e;
+}
+
+[data-theme="anti-design"] footer[aria-label="Player"] {
+    background-color: #ff5fa2;
+    border-top: 4px solid #0e0e0e;
+    box-shadow: 0 -4px 0 #1d35ff;
+}
+
+[data-theme="anti-design"] footer[aria-label="Player"] a,
+[data-theme="anti-design"] footer[aria-label="Player"] span {
+    color: #0e0e0e;
+    font-weight: 700;
+}

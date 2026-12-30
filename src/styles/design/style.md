@@ -10,10 +10,14 @@ Instead of only reading definitions, switch between these themes inside **Llora 
 | Design Style | Surface Feel | Shadows | Corners | Core CSS Trick | Biggest Trap |
 |---|---|---|---|---|---|
 | **Glassmorphism** | Frosted translucent panes | Soft ambient drop + bright thin rim | Soft (`10px–24px`) | `backdrop-filter: blur()` + `rgba()` | Plain solid background behind glass (blur becomes invisible) |
-| **Neumorphism** | Extruded soft molded plastic | **Dual** opposing dark + light shadows | Rounded (`12px–24px`) | Same bg hue + `+X +Y dark` & `-X -Y light` | Low contrast for text/buttons (accessibility risk) |
+| **Neumorphism (Wood)** | Sculpted carved oak/walnut grain | **Dual** opposing warm light + dark shadows | Rounded (`12px–24px`) | Same wood hue + grain gradients + `+X +Y dark` & `-X -Y light` | Low contrast for text/buttons (accessibility risk) |
 | **Flat Design** | Crisp 2D Swiss poster / digital tiles | **None** (`box-shadow: none`) | Geometric (`4px`) | Solid color blocks + bold type hierarchy | Loss of affordance (hard to tell what is clickable) |
 | **Cyberpunk HUD** | Glowing tactical sci-fi terminal | Neon colored bloom (`0 0 12px`) | Sharp / chamfered (`2px` / `clip-path`) | High-contrast neon on black + grid/monospace | Visual fatigue if every single element glows loudly |
 | **Liquid Glass** | Curved refractive optical droplets | Specular bright edge + gentle float | Pill / organic (`14px–28px`) | `blur()` + `saturate()` + bright `inset` top rim | Busy background text showing through hurts legibility |
+| **Y2K / Futurism** | Liquid chrome & glossy aqua gel | Glossy inner rim + soft blue glow | Pill (`14px–999px`) | Metallic gradients + iridescent radial glows | Over-glossing everything washes out hierarchy |
+| **Anti-Design** | Loud zine poster / intentional chaos | Heavy double-offset hard ink | Sharp (`0px`) + tilted angles | Clashing saturated blocks + `rotate()` + thick borders | Crossing from bold/expressive into unusable |
+| **Hand-Drawn / Sketch** | Dot-grid paper & ink notebook | Hard offset pencil drop | Organic wobbly elliptical radii | Asymmetric 8-value `border-radius` + dashed rules | Looking messy instead of charmingly crafted |
+| **Terminal CRT** | Phosphor green CLI monitor | Soft neon glow on active only | Strict square (`0px`) | All monospace + `::before` `> ` prompt + scanlines | Poor readability if green is too dim or saturated |
 
 ---
 
@@ -165,6 +169,91 @@ Introduced by **Apple across iOS 26 / macOS Tahoe**, **Liquid Glass** pushes bey
 ### Teacher's Rules & Pitfalls
 - **True refraction vs. CSS approximation**: Native iOS 26 renders real shader refraction (bending pixels around capsule edges) and reacts to gyroscope tilt. On the web/Tauri, combining **high `saturate()` + diagonal surface sheen + strong bright `inset` top highlight + soft drop shadow** gets remarkably close!
 - **Legibility check**: On light glass, keep text dark slate (`#0f172a`), never medium gray, so lyrics and track titles remain effortless to read.
+
+---
+
+## 6. Y2K / Futurism
+
+### What It Is & Where It Came From
+Born around **1997–2003** (early iMac G3, Windows Media Player skins, PlayStation 2, Sony Walkman chrome), **Y2K Futurism** celebrates optimistic turn-of-the-millennium hardware: liquid silver chrome, translucent candy/aqua gel buttons, iridescent sky blues, and pill shapes.
+
+### The 3 Ingredients (from our `y2k.css`)
+1. **Iridescent backdrop**: Layered soft radial glows (pink, cyan, lavender) over silver-blue.
+2. **Glossy gel pills**: `border-radius: 999px` with multi-stop vertical gradients + bright `inset 0 2px 3px rgba(255,255,255,0.75)` top sheen.
+3. **Brushed metallic panes**: Semi-translucent silver gradients with light-catching white borders.
+
+```css
+.y2k-pill {
+  background: linear-gradient(180deg, #74c0ff 0%, #1f74ff 52%, #0052d4 100%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(29, 111, 255, 0.4), inset 0 2px 3px rgba(255, 255, 255, 0.75);
+}
+```
+
+---
+
+## 7. Anti-Design
+
+### What It Is & Where It Came From
+**Anti-Design** deliberately breaks polite "clean UI" rules — inspired by punk zines, Swiss-radical posters, and early experimental web art. It uses **clashing colors, heavy black ink, tilted angles, and layered offset shadows** to create unforgettable visual energy while keeping navigation clear.
+
+### The 3 Ingredients (from our `anti-design.css`)
+1. **Fearless color tension**: Acid yellow (`#fff56d`), hot pink (`#ff5fa2`), electric cobalt (`#1d35ff`), and mint hover (`#7cf7d4`) anchored by raw black (`#0e0e0e`).
+2. **Double hard-offset shadows**: `box-shadow: 6px 6px 0 #0e0e0e, 10px 10px 0 #1d35ff` — zero blur, pure graphic punch.
+3. **Controlled tilt**: Tiny `transform: rotate(-1.2deg)` on active tabs and headings breaks the rigid grid without breaking usability.
+
+```css
+.anti-card {
+  border: 3px solid #0e0e0e;
+  background: #ffffff;
+  box-shadow: 6px 6px 0 #0e0e0e, 10px 10px 0 #1d35ff;
+}
+```
+
+---
+
+## 8. Hand-Drawn / Sketch
+
+### What It Is & Where It Came From
+Inspired by **dot-grid notebooks, Excalidraw, and indie zine doodles**, Sketch UI swaps sterile digital precision for warm human craft: cream paper, imperfect ink strokes, wavy underlines, and highlighter marker highlights.
+
+### The 3 Ingredients (from our `sketch.css`)
+1. **8-value asymmetric `border-radius`**: CSS lets you set horizontal / vertical radii separately (`255px 15px 225px 15px / 15px 225px 15px 255px`), making straight borders subtly wobble like a hand-drawn box!
+2. **Warm paper + dot grid**: `#faf6eb` background with faint `radial-gradient` dots (`22px` spacing).
+3. **Highlighter accent**: Pale yellow marker fill (`#fff0a6`) for active nav items and hover states.
+
+```css
+.sketch-box {
+  background: #fffdf7;
+  border: 2px solid #2c2a26;
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  box-shadow: 3px 4px 0 rgba(44, 42, 38, 0.85);
+}
+```
+
+---
+
+## 9. Terminal CRT
+
+### What It Is & Where It Came From
+Channeling **classic phosphor-green CRT monitors (VT100, Linux TTYs, early hacking tools)**, Terminal strips UI down to crisp monospace text, square boxes, scanlines, and command-prompt markers.
+
+### The 3 Ingredients (from our `terminal.css`)
+1. **Monospace everywhere**: Setting both `--font-sans` and `--font-mono` to `"IBM Plex Mono"` gives total vertical alignment.
+2. **Subtle scanlines**: A `repeating-linear-gradient` with 1px translucent green bands every 3px evokes glass CRT tubes without ruining contrast.
+3. **Prompt markers & inverted active rows**: `::before { content: "> "; }` on the active nav link with inverted green background / obsidian text.
+
+```css
+.terminal-active {
+  background-color: #39ff6a;
+  color: #050a06;
+  font-weight: 600;
+}
+.terminal-active::before {
+  content: "> ";
+}
+```
 
 ---
 

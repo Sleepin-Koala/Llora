@@ -1,0 +1,104 @@
+/* Terminal: CRT phosphor green-on-obsidian monospace shell with scanlines & sharp box lines */
+[data-theme="terminal"] {
+    color-scheme: dark;
+
+    --color-bg: #050a06;
+    --color-surface: #071008;
+    --color-surface-elevated: #0b180d;
+    --color-surface-hover: #0e2212;
+    --color-border: #1e6b2e;
+    --color-border-subtle: #133e1c;
+
+    --color-primary: #39ff6a;
+    --color-secondary: #28cc51;
+    --color-muted: #1b8c38;
+    --color-text-primary: #39ff6a;
+    --color-text-secondary: #28cc51;
+    --color-text-muted: #1f8f3d;
+
+    --color-accent: #39ff6a;
+    --color-accent-soft: rgba(57, 255, 106, 0.16);
+    --color-accent-contrast: #050a06;
+
+    --color-danger: #ff4f4f;
+    --color-success: #39ff6a;
+
+    --font-sans: "IBM Plex Mono", "SFMono-Regular", "Consolas", monospace;
+    --font-mono: "IBM Plex Mono", "SFMono-Regular", "Consolas", monospace;
+
+    --shadow-popover: 0 0 0 1px #39ff6a, 0 0 18px rgba(57, 255, 106, 0.2);
+    --shadow-player: 0 -1px 0 #1e6b2e;
+
+    --radius-sm: 0px;
+    --radius-md: 0px;
+    --radius-lg: 0px;
+    --radius-artwork: 0px;
+}
+
+/* Subtle CRT scanlines */
+[data-theme="terminal"] body,
+[data-theme="terminal"] #root {
+    background-color: #050a06;
+    background-image: repeating-linear-gradient(
+        180deg,
+        rgba(57, 255, 106, 0.03) 0px,
+        rgba(57, 255, 106, 0.03) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+}
+
+[data-theme="terminal"] aside {
+    background-color: #050a06;
+    border-right: 1px solid #1e6b2e;
+}
+
+[data-theme="terminal"] aside nav a[aria-current="page"] {
+    background-color: #39ff6a;
+    color: #050a06;
+    font-weight: 600;
+    box-shadow: 0 0 10px rgba(57, 255, 106, 0.35);
+}
+
+[data-theme="terminal"] aside nav a[aria-current="page"]::before {
+    content: "> ";
+}
+
+[data-theme="terminal"] main h1,
+[data-theme="terminal"] main h2 {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    text-shadow: 0 0 8px rgba(57, 255, 106, 0.45);
+}
+
+[data-theme="terminal"] main section > div.border,
+[data-theme="terminal"] main header,
+[data-theme="terminal"] main button[class*="bg-(--color-surface)"] {
+    border: 1px solid #1e6b2e;
+    background-color: #071008;
+    box-shadow: none;
+}
+
+[data-theme="terminal"] main button[class*="bg-(--color-surface)"]:hover {
+    border-color: #39ff6a;
+    background-color: rgba(57, 255, 106, 0.12);
+}
+
+[data-theme="terminal"] main button[class*="bg-(--color-accent)"] {
+    background-color: #39ff6a;
+    color: #050a06;
+    border: 1px solid #39ff6a;
+    font-weight: 600;
+}
+
+[data-theme="terminal"] main img,
+[data-theme="terminal"] footer img {
+    filter: saturate(0.25) contrast(1.15);
+    border: 1px solid #1e6b2e;
+}
+
+[data-theme="terminal"] footer[aria-label="Player"] {
+    background-color: #050a06;
+    border-top: 1px solid #1e6b2e;
+    box-shadow: 0 -1px 12px rgba(57, 255, 106, 0.12);
+}

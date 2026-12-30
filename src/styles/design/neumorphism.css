@@ -1,30 +1,45 @@
-/* Neumorphism (Soft UI): unified surface hue + opposing light/dark double box-shadows */
+/* Wood Neumorphism: warm sculpted oak/walnut grain + carved bevels & opposing shadows */
 [data-theme="neumorphism"] {
     color-scheme: light;
 
-    --color-bg: #e0e5ec;
-    --color-surface: #e0e5ec;
-    --color-surface-elevated: #e0e5ec;
-    --color-surface-hover: #d8dee8;
-    --color-border: rgba(163, 177, 198, 0.45);
-    --color-border-subtle: rgba(163, 177, 198, 0.28);
+    --wood-base: #c8a882;
+    --wood-light: #e7ccb0;
+    --wood-sheen: #dbbc97;
+    --wood-mid: #be9b72;
+    --wood-dark: #8c6b48;
+    --wood-deep: #6b4e31;
+    --wood-grain-a: rgba(94, 62, 34, 0.055);
+    --wood-grain-b: rgba(255, 236, 212, 0.06);
 
-    --color-primary: #2d3748;
-    --color-secondary: #4a5568;
-    --color-muted: #718096;
-    --color-text-primary: #2d3748;
-    --color-text-secondary: #4a5568;
-    --color-text-muted: #718096;
+    --color-bg: #c8a882;
+    --color-surface: #cca981;
+    --color-surface-elevated: #d3b38d;
+    --color-surface-hover: #c19f78;
+    --color-border: rgba(112, 78, 46, 0.42);
+    --color-border-subtle: rgba(112, 78, 46, 0.24);
 
-    --color-accent: #5a67d8;
-    --color-accent-soft: rgba(90, 103, 216, 0.14);
-    --color-accent-contrast: #ffffff;
+    --color-primary: #2d1e12;
+    --color-secondary: #4c3422;
+    --color-muted: #6b4d35;
+    --color-text-primary: #2d1e12;
+    --color-text-secondary: #4c3422;
+    --color-text-muted: #6b4d35;
 
-    --color-danger: #e53e3e;
-    --color-success: #38a169;
+    --color-accent: #9e471a;
+    --color-accent-soft: rgba(158, 71, 26, 0.16);
+    --color-accent-contrast: #fff6ec;
 
-    --shadow-popover: 8px 8px 16px #b8c2d1, -8px -8px 16px #ffffff;
-    --shadow-player: -4px -4px 12px #ffffff;
+    --color-danger: #9e2a22;
+    --color-success: #2f6b3d;
+
+    --shadow-popover:
+        10px 10px 20px rgba(96, 68, 40, 0.62),
+        -7px -7px 16px rgba(241, 217, 190, 0.72),
+        inset 1px 1px 1px rgba(255, 244, 228, 0.5);
+    --shadow-player:
+        0 -8px 18px rgba(92, 64, 36, 0.42),
+        inset 0 2px 3px rgba(255, 241, 222, 0.55),
+        inset 0 -2px 6px rgba(92, 64, 36, 0.28);
 
     --radius-sm: 12px;
     --radius-md: 18px;
@@ -32,21 +47,151 @@
     --radius-artwork: 12px;
 }
 
-/* Raised extruded cards & controls */
+/* Subtle procedural wood grain across the whole canvas */
+[data-theme="neumorphism"] body,
+[data-theme="neumorphism"] #root {
+    background-color: var(--wood-base);
+    background-image:
+        repeating-linear-gradient(
+            93deg,
+            transparent 0px,
+            transparent 18px,
+            var(--wood-grain-a) 18px,
+            var(--wood-grain-a) 21px,
+            transparent 21px,
+            transparent 44px,
+            var(--wood-grain-b) 44px,
+            var(--wood-grain-b) 48px
+        ),
+        repeating-linear-gradient(
+            182deg,
+            rgba(86, 56, 28, 0.03) 0px,
+            transparent 6px,
+            rgba(255, 238, 214, 0.035) 12px,
+            transparent 22px
+        ),
+        radial-gradient(ellipse at 18% 22%, rgba(255, 236, 210, 0.22), transparent 55%),
+        radial-gradient(ellipse at 85% 78%, rgba(112, 76, 42, 0.2), transparent 60%);
+}
+
+/* Sculpted wooden sidebar rail */
+[data-theme="neumorphism"] aside {
+    background-color: var(--color-surface);
+    border-right: 1px solid rgba(112, 78, 46, 0.22);
+    box-shadow:
+        6px 0 16px rgba(96, 68, 40, 0.28),
+        inset -1px 0 0 rgba(255, 240, 220, 0.35);
+}
+
+/* Raised extruded wooden panels, cards & buttons */
 [data-theme="neumorphism"] main section > div.border,
+[data-theme="neumorphism"] main header,
 [data-theme="neumorphism"] main button[class*="bg-(--color-surface)"] {
     border-color: transparent;
-    box-shadow: 6px 6px 12px #b8c2d1, -6px -6px 12px #ffffff;
+    background-image: linear-gradient(
+        145deg,
+        rgba(247, 224, 198, 0.34) 0%,
+        rgba(200, 168, 130, 0.05) 52%,
+        rgba(128, 92, 56, 0.16) 100%
+    );
+    box-shadow:
+        7px 7px 14px rgba(108, 78, 48, 0.56),
+        -6px -6px 13px rgba(242, 218, 190, 0.68),
+        inset 1px 1px 1px rgba(255, 244, 228, 0.45),
+        inset -1px -1px 2px rgba(112, 78, 46, 0.22);
+    transition: box-shadow 180ms ease, transform 180ms ease;
 }
 
-/* Carved inset active state (nav tab, pressed button, toggle track) */
+/* Accent/primary wooden-inlay buttons */
+[data-theme="neumorphism"] main button[class*="bg-(--color-accent)"] {
+    background-image: linear-gradient(145deg, #b85826 0%, #8f3d14 100%);
+    box-shadow:
+        4px 4px 10px rgba(84, 52, 24, 0.55),
+        -3px -3px 8px rgba(242, 218, 190, 0.45),
+        inset 1px 1px 1px rgba(255, 224, 192, 0.38);
+}
+
+[data-theme="neumorphism"] main button[class*="bg-(--color-surface)"]:hover {
+    transform: translateY(-1px);
+    box-shadow:
+        9px 9px 18px rgba(102, 72, 42, 0.58),
+        -7px -7px 15px rgba(246, 224, 198, 0.72),
+        inset 1px 1px 1px rgba(255, 246, 232, 0.5);
+}
+
+/* Carved inset active state (nav tab, pressed button, active card) */
 [data-theme="neumorphism"] aside nav a[aria-current="page"],
-[data-theme="neumorphism"] main button[class*="bg-(--color-surface)"]:active {
-    background-color: #e0e5ec;
-    box-shadow: inset 4px 4px 8px #b8c2d1, inset -4px -4px 8px #ffffff;
+[data-theme="neumorphism"] main button[class*="bg-(--color-surface)"]:active,
+[data-theme="neumorphism"] main button[class*="bg-(--color-accent)"]:active {
+    transform: translateY(0);
+    background-image: linear-gradient(
+        145deg,
+        rgba(116, 84, 52, 0.16) 0%,
+        rgba(200, 168, 130, 0.04) 55%,
+        rgba(245, 222, 196, 0.28) 100%
+    );
+    box-shadow:
+        inset 4px 4px 9px rgba(96, 68, 40, 0.58),
+        inset -3px -3px 7px rgba(242, 218, 190, 0.65);
 }
 
+/* Recessed carved input wells (search bar, text inputs, textareas) */
+[data-theme="neumorphism"] form[role="search"],
+[data-theme="neumorphism"] main input[type="text"],
+[data-theme="neumorphism"] main input[type="number"],
+[data-theme="neumorphism"] main textarea {
+    border-color: transparent;
+    background-color: #bfa07b;
+    box-shadow:
+        inset 4px 4px 8px rgba(92, 64, 36, 0.52),
+        inset -3px -3px 7px rgba(242, 218, 190, 0.62);
+}
+
+/* Subtle carved frame around artwork */
+[data-theme="neumorphism"] main img,
+[data-theme="neumorphism"] footer img {
+    box-shadow:
+        4px 4px 10px rgba(84, 58, 32, 0.5),
+        -2px -2px 6px rgba(245, 222, 196, 0.45);
+}
+
+/* Sculpted wooden bottom console bar */
 [data-theme="neumorphism"] footer[aria-label="Player"] {
-    border-top: none;
-    box-shadow: 0 -6px 14px rgba(184, 194, 209, 0.55), inset 0 2px 4px #ffffff;
+    border-top: 1px solid rgba(255, 240, 220, 0.35);
+    background-color: #c5a47d;
+    background-image:
+        repeating-linear-gradient(
+            91deg,
+            transparent 0px,
+            transparent 24px,
+            var(--wood-grain-a) 24px,
+            var(--wood-grain-a) 27px
+        ),
+        linear-gradient(180deg, rgba(248, 228, 204, 0.32) 0%, rgba(110, 78, 46, 0.14) 100%);
+    box-shadow: var(--shadow-player);
+}
+
+/* Sculpted slider grooves */
+[data-theme="neumorphism"] footer input[type="range"]::-webkit-slider-runnable-track {
+    box-shadow:
+        inset 1px 1px 3px rgba(84, 58, 32, 0.55),
+        inset -1px -1px 2px rgba(248, 228, 204, 0.48);
+}
+
+[data-theme="neumorphism"] footer input[type="range"]::-webkit-slider-thumb {
+    box-shadow:
+        2px 2px 5px rgba(72, 48, 26, 0.6),
+        -1px -1px 3px rgba(255, 238, 218, 0.7);
+}
+
+/* Carved scrollbar */
+[data-theme="neumorphism"] ::-webkit-scrollbar-track {
+    background: rgba(102, 72, 42, 0.12);
+    border-radius: 999px;
+}
+
+[data-theme="neumorphism"] ::-webkit-scrollbar-thumb {
+    background: linear-gradient(145deg, #a88259, #7c5938);
+    border: 2px solid var(--wood-base);
+    box-shadow: inset 1px 1px 1px rgba(255, 234, 208, 0.35);
 }

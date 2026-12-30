@@ -1,0 +1,106 @@
+/* Y2K / Futurism: liquid chrome, glossy aqua bubbles, iridescent sheen & retro-futuristic curves */
+[data-theme="y2k"] {
+    color-scheme: light;
+
+    --color-bg: #dbe6f7;
+    --color-surface: rgba(244, 248, 255, 0.72);
+    --color-surface-elevated: rgba(255, 255, 255, 0.88);
+    --color-surface-hover: rgba(196, 224, 255, 0.65);
+    --color-border: #8da9cf;
+    --color-border-subtle: rgba(124, 156, 204, 0.55);
+
+    --color-primary: #10203d;
+    --color-secondary: #2e4978;
+    --color-muted: #56709e;
+    --color-text-primary: #10203d;
+    --color-text-secondary: #2e4978;
+    --color-text-muted: #56709e;
+
+    --color-accent: #1d6fff;
+    --color-accent-soft: rgba(29, 111, 255, 0.16);
+    --color-accent-contrast: #ffffff;
+
+    --color-danger: #d92662;
+    --color-success: #00a389;
+
+    --shadow-popover:
+        0 12px 30px rgba(24, 64, 138, 0.25),
+        inset 0 2px 1px rgba(255, 255, 255, 0.95);
+    --shadow-player:
+        0 -8px 22px rgba(24, 64, 138, 0.18),
+        inset 0 2px 0 rgba(255, 255, 255, 0.95);
+
+    --radius-sm: 14px;
+    --radius-md: 20px;
+    --radius-lg: 28px;
+    --radius-artwork: 14px;
+}
+
+/* Iridescent silver-sky radial backdrop with subtle futuristic coordinate grid */
+[data-theme="y2k"] body,
+[data-theme="y2k"] #root {
+    background-color: #d6e4fa;
+    background-image:
+        radial-gradient(circle at 12% 18%, rgba(255, 196, 240, 0.65), transparent 42%),
+        radial-gradient(circle at 86% 12%, rgba(120, 224, 255, 0.72), transparent 44%),
+        radial-gradient(circle at 75% 88%, rgba(176, 162, 255, 0.58), transparent 48%),
+        linear-gradient(135deg, #eef4ff 0%, #c8daf4 48%, #dce7ff 100%);
+}
+
+[data-theme="y2k"] aside {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(198, 218, 248, 0.62) 100%);
+    border-right: 1px solid rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    box-shadow: 4px 0 18px rgba(32, 72, 148, 0.14), inset -1px 0 0 rgba(120, 152, 204, 0.45);
+}
+
+/* Glossy aqua gel pill on active navigation */
+[data-theme="y2k"] aside nav a[aria-current="page"] {
+    color: #ffffff;
+    background: linear-gradient(180deg, #74c0ff 0%, #1f74ff 52%, #0052d4 100%);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 999px;
+    box-shadow:
+        0 4px 12px rgba(29, 111, 255, 0.4),
+        inset 0 2px 3px rgba(255, 255, 255, 0.75);
+}
+
+/* Metallic chrome panels */
+[data-theme="y2k"] main section > div.border,
+[data-theme="y2k"] main header {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.92) 0%, rgba(214, 228, 248, 0.76) 55%, rgba(240, 246, 255, 0.86) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px) saturate(150%);
+    -webkit-backdrop-filter: blur(12px) saturate(150%);
+    box-shadow:
+        0 8px 20px rgba(24, 64, 138, 0.14),
+        inset 0 2px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -1px 2px rgba(102, 138, 198, 0.3);
+}
+
+/* Chrome-pill secondary & aqua-gel primary buttons */
+[data-theme="y2k"] main button[class*="bg-(--color-surface)"] {
+    border-radius: 999px;
+    border: 1px solid rgba(130, 160, 210, 0.7);
+    background: linear-gradient(180deg, #ffffff 0%, #dbe6f6 52%, #f4f8ff 100%);
+    box-shadow: 0 3px 8px rgba(24, 64, 138, 0.16), inset 0 1px 0 #ffffff;
+}
+
+[data-theme="y2k"] main button[class*="bg-(--color-accent)"] {
+    border-radius: 999px;
+    background: linear-gradient(180deg, #7ec6ff 0%, #1d6fff 50%, #4b32ff 100%);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow:
+        0 5px 14px rgba(29, 111, 255, 0.42),
+        inset 0 2px 2px rgba(255, 255, 255, 0.78);
+}
+
+/* Brushed metallic console bar */
+[data-theme="y2k"] footer[aria-label="Player"] {
+    border-top: 1px solid rgba(255, 255, 255, 0.95);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(206, 222, 246, 0.82) 55%, rgba(232, 240, 255, 0.9) 100%);
+    backdrop-filter: blur(18px) saturate(165%);
+    -webkit-backdrop-filter: blur(18px) saturate(165%);
+    box-shadow: var(--shadow-player);
+}

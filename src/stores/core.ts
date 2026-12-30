@@ -25,7 +25,11 @@ export type ThemeId =
   | "neumorphism"
   | "flat"
   | "cyberpunk"
-  | "liquid-glass";
+  | "liquid-glass"
+  | "y2k"
+  | "anti-design"
+  | "sketch"
+  | "terminal";
 
 const VALID_THEMES: ThemeId[] = [
   "midnight",
@@ -36,6 +40,10 @@ const VALID_THEMES: ThemeId[] = [
   "flat",
   "cyberpunk",
   "liquid-glass",
+  "y2k",
+  "anti-design",
+  "sketch",
+  "terminal",
 ];
 const rawSavedTheme = localStorage.getItem(THEME_KEY) as ThemeId | null;
 const savedTheme: ThemeId =
