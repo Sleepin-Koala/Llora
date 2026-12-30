@@ -118,7 +118,7 @@ export function AppLayout() {
     grid-rows-[minmax(0,1fr)_var(--layout-player-height)] 
     h-screen bg-bg">
 
-      <div className="col-start-1 row-start-1 border-r-2 border-accent">
+      <div className="col-start-1 row-start-1">
         <Sidebar />
       </div>
 

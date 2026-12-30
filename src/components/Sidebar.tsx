@@ -36,7 +36,7 @@ export function Sidebar() {
 
   
   return (
-    <aside className="flex flex-col min-h-0 pt-(--space-6) pb-(--space-6) pr-(--space-4) pl-[var(--space-6)] bg-[var(--color-bg)] border-r border-solid border-r-[var(--color-border-subtle)]">
+    <aside className="flex h-full flex-col min-h-0 pt-(--space-6) pb-(--space-6) border-r-2 border-accent pr-(--space-4) pl-[var(--space-6)] bg-[var(--color-bg)] border-r border-solid border-r-[var(--color-border-subtle)]">
       {/* Brand Header */}
       <a className="grid grid-cols-[auto_1fr] items-center gap-x-[var(--space-2)] pt-[var(--space-1)] pb-[var(--space-8)] px-[var(--space-2)] rounded-[var(--radius-sm)]">
         <span className="w-2 h-2 rounded-full bg-[var(--color-accent)]" aria-hidden="true" />
