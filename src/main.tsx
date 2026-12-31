@@ -13,6 +13,7 @@ import EditTagView from "./components/EditTagView";
 import SettingsView from "./components/SettingsView";
 import SearchView from "./components/SearchView";
 import LyricsView from "./components/LyricsView";
+import AnalyticsView from "./components/AnalyticsView";
 
 
 
@@ -65,6 +66,10 @@ const router = createBrowserRouter([
       {
         path: NavigationPath.Lyrics,
         Component: LyricsView
+      },
+      {
+        path: NavigationPath.analytics,
+        Component: AnalyticsView
       }
     ]
   }

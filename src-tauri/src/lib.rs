@@ -43,6 +43,7 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             files::scan_folder::scan_folder,
             files::tagger::set_tags::set_tags,
+            database::select::get_analytics::get_analytics,
             files::tagger::get_lyrics::get_lyrics,
             audio::commands::play_music,
             audio::commands::pause_music,

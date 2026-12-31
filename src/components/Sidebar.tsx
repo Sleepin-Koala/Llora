@@ -1,5 +1,5 @@
 import {
-  // ChartNoAxesColumn,
+  ChartNoAxesColumn,
   Disc3,
   // Home,
   Library,
@@ -28,7 +28,7 @@ export function Sidebar() {
   { section: NavigationPath.Albums, label: "Albums", icon: Disc3 },
   { section: NavigationPath.Artists, label: "Artists", icon: Mic2 },
   // { section: NavigationPath.playsists, label: "Playlists", icon: ListMusic },
-  // { section: NavigationPath.analytics, label: "Analytics", icon: ChartNoAxesColumn },
+  { section: NavigationPath.analytics, label: "Analytics", icon: ChartNoAxesColumn },
   { section: NavigationPath.settings, label: "Settings", icon: Settings },
 ];
 
