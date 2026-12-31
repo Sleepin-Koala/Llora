@@ -2,7 +2,7 @@ use std::{fs, path::Path};
 
 
 pub fn listdir(path : &str) -> Option<Vec<String>> {
-    let p = path.clone();
+    let p = path;
     let mut list = Vec::new();
     let files = fs::read_dir(path).ok()?;
 

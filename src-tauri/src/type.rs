@@ -1,6 +1,7 @@
 use lofty::picture::Picture;
 use rodio::MixerDeviceSink;
 use rodio::Player;
+use serde::Serialize;
 
 #[derive(Debug)]
 pub struct TrackMetadata {
@@ -13,7 +14,8 @@ pub struct TrackMetadata {
 
     pub duration_secs: u64,
     pub file_path: String,
-    pub artwork : Option<Picture>
+    pub artwork : Option<Picture>,
+    pub genre : String
 }
 
 #[derive(serde::Serialize)]
@@ -36,6 +38,25 @@ pub struct TrackItem {
 }
 
 pub struct AudioState {
+
+
     pub sink : MixerDeviceSink,
     pub player : Player,
+}
+
+
+#[derive(Serialize)]
+pub struct LyricWord {
+    pub start_ms: Option<u32>,
+    pub end_ms: Option<u32>,
+    pub text: Option<String>,
+}
+
+#[derive(Serialize)]
+pub struct LyricLine {
+    pub start_ms: Option<u32>,
+    pub end_ms: Option<u32>,          // Some(...) in TTML, None in LRC/SYLT
+    pub text: Option<String>,
+    pub is_background: Option<bool>,          // true for x-bg vocals
+    pub words: Option<Vec<LyricWord>> // Some(...) for word-timed TTML, None otherwise
 }

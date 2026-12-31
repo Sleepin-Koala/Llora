@@ -2,7 +2,7 @@ use rodio::{MixerDeviceSink, Player};
 use std::sync::Mutex;
 
 mod r#type;
-use crate::r#type::AudioState;
+use crate::{files::tagger::get_lyrics::get_lyrics, r#type::AudioState};
 
 pub mod database;
 pub mod cache;
@@ -20,6 +20,7 @@ pub fn run() {
 
     let player: Player = Player::connect_new(&sink.mixer());
     let engine: AudioState = AudioState { sink, player };
+    get_lyrics("/home/sr/Music/Crowns for Kings (Feat. Black Thought).mp3".to_string());
 
     #[cfg(target_os = "linux")]
     let mpris_handle = audio::mpris::MprisHandle::new();
@@ -43,8 +44,6 @@ pub fn run() {
             files::scan_folder::scan_folder,
             files::tagger::set_tags::set_tags,
             files::tagger::get_lyrics::get_lyrics,
-            files::tagger::get_lyrics::get_raw_lyrics,
-            files::tagger::get_lyrics::read_lyrics_file,
             audio::commands::play_music,
             audio::commands::pause_music,
             audio::commands::resume_music,
@@ -58,10 +57,13 @@ pub fn run() {
             audio::commands::get_player_status,
             audio::commands::increment_play_count,
             audio::commands::split_artist,
+
+
             #[cfg(target_os = "linux")]
             audio::mpris::command::mpris_update_metadata,
             #[cfg(target_os = "linux")]
             audio::mpris::command::mpris_update_status
+            
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
