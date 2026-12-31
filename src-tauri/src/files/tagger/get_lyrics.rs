@@ -2,7 +2,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::files::tagger::{get_id2v3_tags, get_lofty_tag};
 use crate::r#type::LyricLine;
-use crate::utils::{format_sylt_as_lrc, is_ttml, parse_lrc, parse_sylt, parse_ttml};
+use crate::utils::{is_ttml, parse_sylt, parse_ttml};
 
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
