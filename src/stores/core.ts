@@ -12,6 +12,7 @@ export enum NavigationPath {
   Artist = "/artist/:name",
   EditTag = "/edit-tag/:id",
   playsists = "/playlists",
+  analytics = "/analytics",
   Lyrics = "/lyrics",
   settings = "/settings",
 }
@@ -29,7 +30,15 @@ export type ThemeId =
   | "y2k"
   | "anti-design"
   | "sketch"
-  | "terminal";
+  | "terminal"
+  | "vaporwave"
+  | "frutiger-aero"
+  | "pixel-retro"
+  | "glitch"
+  | "maximalism"
+  | "material"
+  | "claymorphism"
+  | "minimalist";
 
 const VALID_THEMES: ThemeId[] = [
   "midnight",
@@ -44,6 +53,14 @@ const VALID_THEMES: ThemeId[] = [
   "anti-design",
   "sketch",
   "terminal",
+  "vaporwave",
+  "frutiger-aero",
+  "pixel-retro",
+  "glitch",
+  "maximalism",
+  "material",
+  "claymorphism",
+  "minimalist",
 ];
 const rawSavedTheme = localStorage.getItem(THEME_KEY) as ThemeId | null;
 const savedTheme: ThemeId =

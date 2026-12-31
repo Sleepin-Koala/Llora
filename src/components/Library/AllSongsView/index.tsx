@@ -16,8 +16,10 @@ export default function LibraryView() {
   const tracks = TracksStore((p) => p.musics);
   const updateMusics = TracksStore((p) => p.updateMusics);
   const currentTrack = usePlayerStore((p) => p.current_track);
+
   const groupLetters = useSettingsStore((s) => s.groupByLetter);
   const toggleGroupByLetter = useSettingsStore((s) => s.toggleGroupByLetter);
+
   const savedPath = useSettingsStore((s) => s.musicFolder);
   const setMusicFolder = useSettingsStore((s) => s.setMusicFolder);
 

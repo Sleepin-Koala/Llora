@@ -1,0 +1,80 @@
+/* Frutiger Aero: bright sunlit sky blue, glossy aqua gel, fresh lime & translucent glass */
+[data-theme="frutiger-aero"] {
+    color-scheme: light;
+
+    --color-bg: #d9f1ff;
+    --color-surface: rgba(255, 255, 255, 0.78);
+    --color-surface-elevated: rgba(255, 255, 255, 0.92);
+    --color-surface-hover: rgba(190, 236, 255, 0.72);
+    --color-border: rgba(26, 138, 214, 0.45);
+    --color-border-subtle: rgba(26, 138, 214, 0.26);
+
+    --color-primary: #0b2d45;
+    --color-secondary: #1e4f6e;
+    --color-muted: #3d7594;
+    --color-text-primary: #0b2d45;
+    --color-text-secondary: #1e4f6e;
+    --color-text-muted: #3d7594;
+
+    --color-accent: #14963c;
+    --color-accent-soft: rgba(20, 150, 60, 0.14);
+    --color-accent-contrast: #ffffff;
+
+    --color-danger: #d93025;
+    --color-success: #14963c;
+
+    --shadow-popover: 0 12px 28px rgba(14, 92, 148, 0.22), inset 0 2px 0 rgba(255, 255, 255, 0.95);
+    --shadow-player: 0 -6px 20px rgba(14, 92, 148, 0.18), inset 0 2px 0 rgba(255, 255, 255, 0.92);
+
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 22px;
+    --radius-artwork: 10px;
+}
+
+[data-theme="frutiger-aero"] body,
+[data-theme="frutiger-aero"] #root {
+    background-color: #cfefff;
+    background-image:
+        radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.92), transparent 36%),
+        radial-gradient(circle at 82% 85%, rgba(124, 224, 118, 0.55), transparent 44%),
+        radial-gradient(circle at 75% 22%, rgba(72, 198, 255, 0.5), transparent 42%),
+        linear-gradient(180deg, #98dcff 0%, #e4f8ff 52%, #cbf2b8 100%);
+}
+
+[data-theme="frutiger-aero"] aside {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(208, 242, 255, 0.65));
+    border-right: 1px solid rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+}
+
+[data-theme="frutiger-aero"] aside nav a[aria-current="page"] {
+    color: #ffffff;
+    background: linear-gradient(180deg, #7be66d 0%, #1ea83a 52%, #137f2c 100%);
+    border: 1px solid rgba(255, 255, 255, 0.88);
+    box-shadow: 0 4px 12px rgba(20, 150, 60, 0.35), inset 0 2px 2px rgba(255, 255, 255, 0.7);
+}
+
+[data-theme="frutiger-aero"] main section > div.border,
+[data-theme="frutiger-aero"] main header {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(232, 248, 255, 0.75));
+    border: 1px solid rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px) saturate(150%);
+    -webkit-backdrop-filter: blur(12px) saturate(150%);
+    box-shadow: 0 6px 18px rgba(14, 92, 148, 0.14), inset 0 2px 1px rgba(255, 255, 255, 0.95);
+}
+
+[data-theme="frutiger-aero"] main button[class*="bg-(--color-accent)"] {
+    background: linear-gradient(180deg, #62ccff 0%, #0e88e8 52%, #0066cc 100%);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 4px 12px rgba(14, 136, 232, 0.38), inset 0 2px 2px rgba(255, 255, 255, 0.78);
+}
+
+[data-theme="frutiger-aero"] footer[aria-label="Player"] {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(208, 240, 255, 0.82));
+    border-top: 1px solid rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(16px) saturate(165%);
+    -webkit-backdrop-filter: blur(16px) saturate(165%);
+    box-shadow: var(--shadow-player);
+}

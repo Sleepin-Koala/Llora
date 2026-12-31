@@ -1,9 +1,9 @@
 import { ArrowDown, ArrowUp, RotateCcw } from "lucide-react";
 import {
   DEFAULT_LYRICS_PRIORITY,
-  LyricsSource,
   useSettingsStore,
 } from "../../../stores/settingsStore";
+import { LyricsSource } from "../../../types/type";
 
 const SOURCE_META: Record<LyricsSource, { label: string; hint: string }> = {
   ttml: { label: "TTML", hint: "Rich XML timed lyrics" },

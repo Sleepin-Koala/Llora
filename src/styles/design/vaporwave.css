@@ -1,0 +1,74 @@
+/* Vaporwave: sunset magenta-violet-cyan gradient, glowing retro horizon grid & pastel neon */
+[data-theme="vaporwave"] {
+    color-scheme: dark;
+
+    --color-bg: #1a0933;
+    --color-surface: rgba(45, 16, 84, 0.72);
+    --color-surface-elevated: rgba(68, 22, 118, 0.85);
+    --color-surface-hover: rgba(255, 113, 206, 0.18);
+    --color-border: rgba(255, 113, 206, 0.48);
+    --color-border-subtle: rgba(1, 205, 254, 0.28);
+
+    --color-primary: #fff0fc;
+    --color-secondary: #ff9de2;
+    --color-muted: #9deaff;
+    --color-text-primary: #fff0fc;
+    --color-text-secondary: #ff9de2;
+    --color-text-muted: #8fe8ff;
+
+    --color-accent: #ff71ce;
+    --color-accent-soft: rgba(255, 113, 206, 0.2);
+    --color-accent-contrast: #1a0933;
+
+    --color-danger: #ff4d7d;
+    --color-success: #05ffa1;
+
+    --shadow-popover: 0 0 22px rgba(255, 113, 206, 0.35), 0 0 8px rgba(1, 205, 254, 0.3);
+    --shadow-player: 0 -2px 18px rgba(255, 113, 206, 0.28);
+
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --radius-artwork: 6px;
+}
+
+[data-theme="vaporwave"] body,
+[data-theme="vaporwave"] #root {
+    background-color: #1a0933;
+    background-image:
+        linear-gradient(rgba(1, 205, 254, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 113, 206, 0.08) 1px, transparent 1px),
+        radial-gradient(circle at 80% 18%, rgba(255, 184, 108, 0.28), transparent 40%),
+        linear-gradient(165deg, #2b0b52 0%, #16072b 55%, #0c1f3d 100%);
+    background-size: 32px 32px, 32px 32px, 100% 100%, 100% 100%;
+}
+
+[data-theme="vaporwave"] aside {
+    background: linear-gradient(180deg, rgba(38, 12, 72, 0.88), rgba(14, 24, 56, 0.88));
+    border-right: 1px solid rgba(1, 205, 254, 0.38);
+}
+
+[data-theme="vaporwave"] aside nav a[aria-current="page"] {
+    background: linear-gradient(90deg, rgba(255, 113, 206, 0.32), rgba(1, 205, 254, 0.24));
+    border: 1px solid #ff71ce;
+    color: #fff0fc;
+    box-shadow: 0 0 14px rgba(255, 113, 206, 0.35);
+}
+
+[data-theme="vaporwave"] main h1,
+[data-theme="vaporwave"] main h2 {
+    text-shadow: 2px 2px 0 rgba(1, 205, 254, 0.55), 0 0 14px rgba(255, 113, 206, 0.45);
+}
+
+[data-theme="vaporwave"] main section > div.border,
+[data-theme="vaporwave"] main header {
+    border: 1px solid rgba(1, 205, 254, 0.35);
+    box-shadow: 0 8px 24px rgba(10, 4, 28, 0.5), inset 0 1px 0 rgba(255, 113, 206, 0.25);
+    backdrop-filter: blur(10px);
+}
+
+[data-theme="vaporwave"] footer[aria-label="Player"] {
+    background: linear-gradient(90deg, rgba(34, 10, 62, 0.92), rgba(12, 32, 66, 0.92));
+    border-top: 1px solid #01cdfe;
+    box-shadow: var(--shadow-player);
+}

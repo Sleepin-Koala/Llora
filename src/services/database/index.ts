@@ -1,5 +1,6 @@
 import { invoke } from "@tauri-apps/api/core";
 import { TrackItem } from "../../types/Track";
+import { AnalyticsSummary } from "../../components/AnalyticsView/types";
 
 export type LyricsEditorMode = "unsynced" | "synced" | "ttml";
 
@@ -39,5 +40,9 @@ export const DatabaseService = {
 
   async readLyricsFile(path: string): Promise<string> {
     return await invoke<string>("read_lyrics_file", { path });
+  },
+
+  async getAnalytics(): Promise<AnalyticsSummary> {
+    return await invoke<AnalyticsSummary>("get_analytics");
   },
 };

@@ -1,0 +1,71 @@
+/* Material Design (Material 3): clean tonal surfaces, pill indicators & gentle layered elevation */
+[data-theme="material"] {
+    color-scheme: light;
+
+    --color-bg: #fef7ff;
+    --color-surface: #f3edf7;
+    --color-surface-elevated: #ebe4f2;
+    --color-surface-hover: #e6dff0;
+    --color-border: #cac4d0;
+    --color-border-subtle: #e0dae7;
+
+    --color-primary: #1d1b20;
+    --color-secondary: #49454f;
+    --color-muted: #6f6a78;
+    --color-text-primary: #1d1b20;
+    --color-text-secondary: #49454f;
+    --color-text-muted: #6f6a78;
+
+    --color-accent: #6750a4;
+    --color-accent-soft: #eaddff;
+    --color-accent-contrast: #ffffff;
+
+    --color-danger: #b3261e;
+    --color-success: #2e7d32;
+
+    --shadow-popover: 0 4px 14px rgba(29, 27, 32, 0.14), 0 1px 3px rgba(29, 27, 32, 0.12);
+    --shadow-player: 0 -2px 10px rgba(29, 27, 32, 0.08);
+
+    --radius-sm: 12px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-artwork: 12px;
+}
+
+[data-theme="material"] aside {
+    background-color: #f3edf7;
+    border-right: none;
+}
+
+[data-theme="material"] aside nav a[aria-current="page"] {
+    background-color: #e8def8;
+    color: #1d192b;
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+[data-theme="material"] aside nav a[aria-current="page"]::before {
+    display: none;
+}
+
+[data-theme="material"] main section > div.border,
+[data-theme="material"] main header {
+    background-color: #f7f2fa;
+    border-color: transparent;
+    box-shadow: 0 1px 3px rgba(29, 27, 32, 0.12), 0 1px 2px rgba(29, 27, 32, 0.08);
+}
+
+[data-theme="material"] main button[class*="bg-(--color-accent)"] {
+    border-radius: 999px;
+    box-shadow: 0 1px 4px rgba(103, 80, 164, 0.35);
+}
+
+[data-theme="material"] main button[class*="bg-(--color-surface)"] {
+    border-radius: 999px;
+}
+
+[data-theme="material"] footer[aria-label="Player"] {
+    background-color: #f3edf7;
+    border-top: 1px solid #e0dae7;
+    box-shadow: var(--shadow-player);
+}

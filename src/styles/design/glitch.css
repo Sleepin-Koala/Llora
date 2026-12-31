@@ -1,0 +1,91 @@
+/* Glitch: dark void canvas with cyan/magenta RGB chromatic split & sharp signal fractures */
+[data-theme="glitch"] {
+    color-scheme: dark;
+
+    --color-bg: #08080c;
+    --color-surface: #0f0f17;
+    --color-surface-elevated: #171724;
+    --color-surface-hover: #1e1c2e;
+    --color-border: rgba(255, 0, 92, 0.52);
+    --color-border-subtle: rgba(0, 240, 255, 0.25);
+
+    --color-primary: #f7f7ff;
+    --color-secondary: #d4d4ec;
+    --color-muted: #8b8ba8;
+    --color-text-primary: #f7f7ff;
+    --color-text-secondary: #d4d4ec;
+    --color-text-muted: #8b8ba8;
+
+    --color-accent: #ff005c;
+    --color-accent-soft: rgba(0, 240, 255, 0.14);
+    --color-accent-contrast: #ffffff;
+
+    --color-danger: #ff2a54;
+    --color-success: #00ffa6;
+
+    --font-mono: "IBM Plex Mono", "SFMono-Regular", monospace;
+
+    --shadow-popover: -3px 0 0 rgba(0, 240, 255, 0.75), 3px 0 0 rgba(255, 0, 92, 0.75), 0 10px 24px rgba(0, 0, 0, 0.7);
+    --shadow-player: 0 -2px 0 #00f0ff, 0 -4px 0 rgba(255, 0, 92, 0.55);
+
+    --radius-sm: 2px;
+    --radius-md: 2px;
+    --radius-lg: 4px;
+    --radius-artwork: 2px;
+}
+
+[data-theme="glitch"] body,
+[data-theme="glitch"] #root {
+    background-color: #08080c;
+    background-image:
+        repeating-linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.025) 0px,
+            rgba(255, 255, 255, 0.025) 1px,
+            transparent 1px,
+            transparent 4px
+        ),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.04) 0%, transparent 12%, transparent 88%, rgba(255, 0, 92, 0.05) 100%);
+}
+
+[data-theme="glitch"] aside {
+    background-color: #0a0a10;
+    border-right: 1px solid rgba(0, 240, 255, 0.45);
+    box-shadow: 2px 0 0 rgba(255, 0, 92, 0.35);
+}
+
+[data-theme="glitch"] aside nav a[aria-current="page"] {
+    background-color: #171724;
+    border: 1px solid #00f0ff;
+    color: #f7f7ff;
+    box-shadow: -3px 0 0 #00f0ff, 3px 0 0 #ff005c;
+    text-shadow: -1px 0 #00f0ff, 1px 0 #ff005c;
+}
+
+[data-theme="glitch"] main h1,
+[data-theme="glitch"] main h2 {
+    text-shadow: -2px 0 #00f0ff, 2px 0 #ff005c;
+    letter-spacing: 0.02em;
+}
+
+[data-theme="glitch"] main section > div.border,
+[data-theme="glitch"] main header {
+    border: 1px solid rgba(0, 240, 255, 0.4);
+    box-shadow: -2px 0 0 rgba(0, 240, 255, 0.35), 2px 0 0 rgba(255, 0, 92, 0.35);
+}
+
+[data-theme="glitch"] main button[class*="bg-(--color-surface)"]:hover {
+    border-color: #ff005c;
+    box-shadow: -3px 0 0 #00f0ff, 3px 0 0 #ff005c;
+}
+
+[data-theme="glitch"] main img,
+[data-theme="glitch"] footer img {
+    box-shadow: -2px 0 0 rgba(0, 240, 255, 0.55), 2px 0 0 rgba(255, 0, 92, 0.55);
+}
+
+[data-theme="glitch"] footer[aria-label="Player"] {
+    background-color: #0b0b12;
+    border-top: 1px solid #00f0ff;
+    box-shadow: var(--shadow-player);
+}
