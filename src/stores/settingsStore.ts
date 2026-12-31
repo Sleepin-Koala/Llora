@@ -2,9 +2,8 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { TrackItem } from "../types/Track";
 import { AjustingType } from "../utils/ajustSound";
+import { LyricsSize, LyricsSource } from "../types/type";
 
-export type LyricsSize = "compact" | "normal" | "large";
-export type LyricsSource = "ttml" | "sylt" | "uslt";
 
 export const DEFAULT_LYRICS_PRIORITY: LyricsSource[] = ["ttml", "sylt", "uslt"];
 
@@ -117,3 +116,4 @@ export const useSettingsStore = create<SettingsState>()(
     }
   )
 );
+

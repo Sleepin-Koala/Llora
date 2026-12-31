@@ -1,17 +1,23 @@
 export type LyricsMode = "karaoke" | "share";
+export type LyricsTab = "synced" | "uslt";
 
-export type SyncedLine = [number, string];
-
-export type LyricsData = SyncedLyricsData | UnSyncedLyricsData;
-
-export interface SyncedLyricsData {
-  kind: "Synced";
-  data: SyncedLine[];
+export interface LyricWord {
+  start_ms: number | null;
+  end_ms: number | null;
+  text: string | null;
 }
 
-export interface UnSyncedLyricsData {
-  kind: "Plain";
-  data: string;
+export interface LyricLine {
+  start_ms: number | null;
+  end_ms: number | null;
+  text: string | null;
+  is_background: boolean | null;
+  words: LyricWord[] | null;
+}
+
+export interface LyricsData {
+  plain: string | null;
+  synced: LyricLine[] | null;
 }
 
 export interface LyricsSelectionData {
@@ -21,7 +27,7 @@ export interface LyricsSelectionData {
 }
 
 export interface SyncedLyricsProps {
-  data: SyncedLine[];
+  data: LyricLine[];
 }
 
 export interface PlainLyricsProps {
@@ -30,6 +36,7 @@ export interface PlainLyricsProps {
 
 export interface LyricsFrameProps {
   lyricsData: LyricsData | null;
+  activeTab: LyricsTab;
 }
 
 export interface ShareLyricsViewProps {

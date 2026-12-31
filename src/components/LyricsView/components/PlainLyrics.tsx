@@ -1,38 +1,19 @@
-import { LyricsSize, useSettingsStore } from "../../../stores/settingsStore";
+import {useSettingsStore } from "../../../stores/settingsStore";
 import { PlainLyricsProps } from "../types";
 
-const SIZE_CLASSES: Record<LyricsSize, string> = {
+
+export type LyricsSize = "compact" | "normal" | "large"
+
+export const SIZE_CLASSES: Record<LyricsSize, string> = {
   compact: "text-(length:--text-base)",
   normal: "text-(length:--text-lg)",
   large: "text-2xl",
 };
 
-function looksLikeTtml(raw: string): boolean {
-  const lower = raw.toLowerCase();
-  return (
-    (lower.includes("<tt") || lower.includes("http://www.w3.org/ns/ttml")) &&
-    (lower.includes("</p>") || lower.includes("</tt:p>"))
-  );
-}
 
 function parsePlainLyricsLines(raw: string): string[] {
   const trimmed = raw.trim();
   if (!trimmed) return [];
-
-  if (looksLikeTtml(trimmed)) {
-    const doc = new DOMParser().parseFromString(trimmed, "text/xml");
-    const hasError = doc.getElementsByTagName("parsererror").length > 0;
-    if (!hasError) {
-      const paragraphs = Array.from(doc.getElementsByTagName("*")).filter(
-        (el) => el.localName.toLowerCase() === "p"
-      );
-      if (paragraphs.length > 0) {
-        return paragraphs
-          .map((p) => (p.textContent ?? "").replace(/\s+/g, " ").trim())
-          .filter(Boolean);
-      }
-    }
-  }
 
   return trimmed
     .split(/\r?\n/)
