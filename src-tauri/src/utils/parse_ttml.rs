@@ -1,3 +1,9 @@
+use roxmltree::Document;
+use crate::{r#type::{LyricLine, LyricWord}};
+
+
+
+
 fn parse_ttml_time(raw: &str) -> Option<u32> {
     let val = raw.trim();
     if let Some(ms_str) = val.strip_suffix("ms") {
@@ -115,28 +121,6 @@ fn strip_xml_tags(input: &str) -> String {
         .join(" ")
 }
 
-fn find_next_p_tag(cursor: &str) -> Option<(usize, &'static str, &'static str)> {
-    let candidates = [("<tt:p", "</tt:p>"), ("<p", "</p>")];
-    let mut best: Option<(usize, &'static str, &'static str)> = None;
-
-    for (open, close) in candidates {
-        let mut search_from = 0;
-        while let Some(rel) = cursor[search_from..].find(open) {
-            let idx = search_from + rel;
-            let after = &cursor[idx + open.len()..];
-            let next_char = after.chars().next();
-            if matches!(next_char, Some(c) if c.is_whitespace() || c == '>') {
-                if best.is_none_or(|(best_idx, _, _)| idx < best_idx) {
-                    best = Some((idx, open, close));
-                }
-                break;
-            }
-            search_from = idx + open.len();
-        }
-    }
-    best
-}
-
 fn first_span_begin(inner: &str) -> Option<u32> {
     let mut cursor = inner;
     while let Some(pos) = cursor.find("span") {
@@ -155,36 +139,6 @@ fn first_span_begin(inner: &str) -> Option<u32> {
     None
 }
 
-fn extract_paragraphs(raw: &str) -> Vec<(Option<u32>, String)> {
-    let mut result = Vec::new();
-    let mut cursor = raw;
-
-    while let Some((p_start, open_tag, close_tag)) = find_next_p_tag(cursor) {
-        let after_open = &cursor[p_start + open_tag.len()..];
-        let Some(tag_end) = after_open.find('>') else {
-            break;
-        };
-        let attrs = &after_open[..tag_end];
-        if attrs.trim_end().ends_with('/') {
-            cursor = &after_open[tag_end + 1..];
-            continue;
-        }
-        let body_and_rest = &after_open[tag_end + 1..];
-        let Some(close_idx) = body_and_rest.find(close_tag) else {
-            break;
-        };
-        let inner = &body_and_rest[..close_idx];
-        let begin = extract_attr(attrs, "begin")
-            .and_then(parse_ttml_time)
-            .or_else(|| first_span_begin(inner));
-        let text = strip_xml_tags(inner);
-        result.push((begin, text));
-
-        cursor = &body_and_rest[close_idx + close_tag.len()..];
-    }
-
-    result
-}
 
 pub fn is_ttml(raw: &str) -> bool {
     let lower = raw.to_ascii_lowercase();
@@ -192,24 +146,40 @@ pub fn is_ttml(raw: &str) -> bool {
         && (lower.contains("</p>") || lower.contains("</tt:p>"))
 }
 
-pub fn parse_ttml(raw: &str) -> Vec<(u32, String)> {
-    let mut result: Vec<(u32, String)> = extract_paragraphs(raw)
-        .into_iter()
-        .filter_map(|(begin, text)| Some((begin?, text)))
-        .collect();
-    result.sort_by_key(|(ms, _)| *ms);
-    result
+pub fn parse_ttml(raw: &str) -> Result<(Vec<LyricLine>) , String>{
+    let dox = Document::parse(raw).map_err(|op| op.to_string())?;
+
+    let mut lines: Vec<LyricLine> = Vec::new();
+
+
+    for p in  dox.descendants().filter(|p|p.has_tag_name("p")) {
+
+        let mut words: Vec<LyricWord> = Vec::new();
+
+        for w in p.descendants().filter(|s|s.has_tag_name("span")) {
+            let t = LyricWord {
+                start_ms : w.attribute("begin")
+                .map(|f| f.parse::<u32>().unwrap()),
+
+                end_ms : w.attribute("end").map(|f| f.parse::<u32>().unwrap()),
+                text : w.text().map(|g|g.to_string())
+            };
+            words.push(t);
+        }
+
+        let ll = LyricLine{
+            start_ms : p.attribute("begin").map(|f| f.parse::<u32>().unwrap()),
+            end_ms : p.attribute("end").map(|f| f.parse::<u32>().unwrap()),
+            text : p.text().map(|g|g.to_string()),
+            is_background : Some(false),
+            words : Some(words)
+        };
+
+        lines.push(ll);
+    }
+
+    Ok(lines)
+
+
 }
 
-pub fn parse_ttml_plain(raw: &str) -> Option<String> {
-    let lines: Vec<String> = extract_paragraphs(raw)
-        .into_iter()
-        .map(|(_, text)| text)
-        .filter(|text| !text.is_empty())
-        .collect();
-    if lines.is_empty() {
-        None
-    } else {
-        Some(lines.join("\n"))
-    }
-}

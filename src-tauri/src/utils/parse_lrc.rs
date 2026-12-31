@@ -1,3 +1,5 @@
+use crate::r#type::LyricLine;
+
 
 fn parse_lrc_timestamp(token: &str) -> Option<u32> {
     let (mins_str, secs_part) = token.split_once(':')?;
@@ -16,6 +18,24 @@ fn parse_lrc_timestamp(token: &str) -> Option<u32> {
     };
     Some((mins * 60 + secs) * 1000 + millis)
 }
+
+
+pub fn parse_sylt(sylt : Vec<(u32, String)>) -> Result<Vec<LyricLine> , String> {
+    let mut lines: Vec<LyricLine> = Vec::new(); 
+
+    for line in sylt {
+        lines.push(LyricLine{
+            start_ms : Some(line.0),
+            end_ms : None,
+            text : Some(line.1),
+            is_background : None,
+            words : None
+        });
+    }
+    Ok(lines)
+}
+
+
 
 pub fn parse_lrc(raw: &str) -> Vec<(u32, String)> {
     let mut lines = Vec::new();
